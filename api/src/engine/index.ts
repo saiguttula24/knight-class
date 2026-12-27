@@ -1,9 +1,11 @@
-import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Worker } from 'node:worker_threads';
 import { Chess } from 'chess.js';
 import type { Evaluation, Score } from '../contract';
+import files from './stockfish-19-lite-single.json';
 
 export interface Engine {
   /** Score and best play for a position, from White's side. One search at a time, others wait. */
@@ -12,18 +14,18 @@ export interface Engine {
   close(): void;
 }
 
-// The first place is right from src/engine and from dist/engine, the second one if a host packs all code into one file.
-// The paths are written out in full, because Vercel looks for such paths to find out which files the function needs.
-const PLACES = [
-  { program: join(__dirname, '../../engine/stockfish-19-lite-single.js'), network: join(__dirname, '../../engine/stockfish-19-lite-single.wasm') },
-  { program: join(process.cwd(), 'engine/stockfish-19-lite-single.js'), network: join(process.cwd(), 'engine/stockfish-19-lite-single.wasm') },
-];
-
-function findEngine(): string {
-  const place = PLACES.find(({ program, network }) => existsSync(program) && existsSync(network));
-  if (!place) throw new Error(`The engine files are missing. They should be here: ${PLACES.map(({ program }) => dirname(program)).join(' or ')}`);
-  return place.program;
+/**
+ * The engine runs from two real files. Hosts such as Vercel only take along what the code imports, so the files travel as JSON
+ * and are unpacked into a folder of their own, once for every server.
+ */
+function unpackEngine(): string {
+  const folder = mkdtempSync(join(tmpdir(), 'knight-class-')), program = join(folder, 'stockfish-19-lite-single.js');
+  writeFileSync(program, Buffer.from(files.program, 'base64'));
+  writeFileSync(join(folder, 'stockfish-19-lite-single.wasm'), Buffer.from(files.network, 'base64'));
+  process.once('exit', () => rmSync(folder, { recursive: true, force: true }));
+  return program;
 }
+let unpacked: string | undefined;
 
 const LONGEST_SEARCH = 5000;
 /** The engine stops by itself after the longest search. Whoever needs this much longer hangs. */
@@ -51,7 +53,7 @@ export function createEngine({ file, longest = LONGEST_SEARCH, patience = PATIEN
   let previous: Promise<unknown> = Promise.resolve();
 
   function start(): Worker {
-    const started = new Worker(file ?? findEngine(), { stdin: true, stdout: true });
+    const started = new Worker(file ?? (unpacked ??= unpackEngine()), { stdin: true, stdout: true });
     const forget = () => {
       if (worker === started) worker = undefined;
     };

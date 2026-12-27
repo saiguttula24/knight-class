@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, afterEach, describe, mock, test } from 'node:test';
 import { createEngine, readInfo } from '../src/engine';
+import files from '../src/engine/stockfish-19-lite-single.json';
 import { missedFork } from './helpers/scenes';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -15,6 +16,12 @@ const STALEMATE = '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1';
 describe('the engine', () => {
   const engine = createEngine();
   after(() => engine.close());
+
+  test('is the same one as in the browser', () => {
+    const inBrowser = (ending: string) => readFileSync(join(__dirname, '../../web/public/engine/stockfish-19-lite-single.' + ending));
+    assert.ok(Buffer.from(files.program, 'base64').equals(inBrowser('js')));
+    assert.ok(Buffer.from(files.network, 'base64').equals(inBrowser('wasm')));
+  });
 
   test('finds a mate and counts it from the side of White', async () => {
     assert.deepEqual(await engine.evaluate(SCHOLAR, { depth: 8 }), { score: { mate: 1 }, line: ['f3f7'], depth: 8 });

@@ -74,4 +74,4 @@ To work without any AI, start the stand-in with `npx tsx scripts/stand-in.ts` an
 
 ## License
 
-Knight Class is free software under the [GNU General Public License 3.0](LICENSE), because it contains Stockfish.js, which has the same license. The engine files in `api/engine/` and `web/public/engine/` are unchanged copies from the npm package [stockfish](https://www.npmjs.com/package/stockfish) 19.0.2. Their source code is at [github.com/nmrugg/stockfish.js](https://github.com/nmrugg/stockfish.js).
+Knight Class is free software under the [GNU General Public License 3.0](LICENSE), because it contains Stockfish.js, which has the same license. The engine files in `web/public/engine/` are unchanged copies from the npm package [stockfish](https://www.npmjs.com/package/stockfish) 19.0.2, and `api/src/engine/stockfish-19-lite-single.json` holds the same two files as Base64, because a host like Vercel only takes along what the code imports. Their source code is at [github.com/nmrugg/stockfish.js](https://github.com/nmrugg/stockfish.js).
