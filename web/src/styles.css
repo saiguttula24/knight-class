@@ -1,0 +1,248 @@
+@import '@fontsource-variable/besley/wght.css';
+@import '@fontsource-variable/libre-franklin/wght.css';
+
+/*
+  One unit is one square of the board. On a wide screen the page is 16 squares wide and the board fills
+  the left half from the top edge. On a narrow one the board is as wide as the screen.
+*/
+:root {
+  --dark: #2c6650;
+  --light: #f3eeda;
+  --ink: #10201a;
+  --signal: #f6b83c;
+
+  --u: round(up, min(100vw / 8, 62vh / 8), 1px);
+  --serif: 'Besley Variable', Georgia, serif;
+  --sans: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --text: 1.0625rem;
+  --m: 1.375rem;
+  --l: 1.75rem;
+  --h1: 2rem;
+  --xl: clamp(2.5rem, 13vw, 4.5rem);
+  --edge: max(1rem, calc(var(--u) / 2));
+  --press: max(2.75rem, calc(var(--u) / 2));
+
+  color-scheme: dark;
+}
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) {
+  :root {
+    --u: round(down, clamp(44px, min(100vw / 16, 100vh / 9.5), 128px), 1px);
+    --text: clamp(1.0625rem, calc(var(--u) * 0.2), 1.1875rem);
+    --m: calc(var(--text) * 1.4);
+    --l: clamp(1.75rem, calc(var(--u) * 0.46), 3rem);
+    --h1: clamp(2rem, calc(var(--u) * 0.62), 4.25rem);
+    --xl: clamp(2.5rem, calc(var(--u) * 0.78), 5.5rem);
+    --edge: var(--u);
+  }
+  html:has(.analysis, .lesson) {
+    scroll-padding-top: 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: clip;
+  background: var(--dark);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* On a narrow screen the board stays at the top of a lesson. What gets the focus must not hide behind it. */
+html:has(.analysis, .lesson) {
+  scroll-padding-top: calc(var(--u) * 8 + 1rem);
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--dark);
+  color: var(--light);
+  font: 400 var(--text) / 1.55 var(--sans);
+  font-feature-settings: 'tnum' 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1,
+h2 {
+  font-size: var(--l);
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: var(--h1);
+  line-height: 1.05;
+}
+h3 {
+  font-size: var(--m);
+  line-height: 1.25;
+}
+h4 {
+  font-size: var(--text);
+  line-height: 1.55;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 0.16em;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Marigold on the green, and a dark line inside it for the places where the ground is light */
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* ---------------------------------------------------------------- what many parts share */
+
+/* A word for people who do not see the page */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons are squares of the board: flat, with corners. The marigold one is the thing to do next. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--press);
+  padding: 0.35em 1.15em;
+  border: 2px solid var(--light);
+  background: none;
+  color: var(--light);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+.button.next {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--ink);
+}
+.button.next:hover {
+  border-color: var(--light);
+  background: var(--light);
+}
+.button:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--light);
+  cursor: default;
+}
+
+/* A button that reads like a link */
+.quiet {
+  min-height: var(--press);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline 0.08em;
+  text-underline-offset: 0.22em;
+}
+.quiet:hover {
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 0.16em;
+}
+
+/* A move inside a text. On the board the last move is marigold, and so is the move in the text that shows it. */
+.move {
+  margin: var(--move-shift, -0.1em) -0.06em;
+  padding: var(--move-pad, 0.1em) 0.14em;
+  border: 0;
+  background: none;
+  font-family: var(--serif);
+  font-weight: var(--move-weight, 600);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: var(--move-line, underline dotted 0.08em);
+  text-underline-offset: 0.24em;
+}
+.move:hover,
+.move[aria-pressed='true'] {
+  background: var(--signal);
+  color: var(--ink);
+  text-decoration: none;
+}
+.move app-piece {
+  margin-right: 0.02em;
+  font-size: 1.28em;
+  vertical-align: -0.2em;
+}
+.keep {
+  white-space: nowrap;
+}
+
+/* What the page says about the position that is on the board right now */
+.says-now {
+  padding-left: calc(var(--u) / 4);
+  border-left: calc(var(--u) / 8) solid var(--signal);
+}
+
+/* A light square cut into the page, for the few things that must not be missed */
+.cut {
+  padding: calc(var(--u) / 4) calc(var(--u) / 3);
+  background: var(--light);
+  color: var(--ink);
+}
+
+.serif {
+  font-family: var(--serif);
+}

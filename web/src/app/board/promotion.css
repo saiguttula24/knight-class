@@ -1,0 +1,23 @@
+:host {
+  display: grid;
+  background: var(--signal);
+}
+button {
+  width: var(--square);
+  height: var(--square);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--square);
+  line-height: 0;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  button:hover {
+    background: var(--light);
+  }
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}

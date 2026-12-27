@@ -1,0 +1,100 @@
+<h2 class="headline serif" id="moment" tabindex="-1">
+  <span class="number">{{ number() }}</span>
+  <span class="keep"><app-move [move]="facts().played.moves[0]" [line]="facts().played" [index]="0" /><span class="mark">{{ facts().mark }}</span></span>
+  <span class="spoken">, {{ markName() }}</span>
+</h2>
+
+@if (step().step !== 'answer') {
+  @if (step().step === 'question') {
+    <p class="question serif">{{ explanation().hint }}</p>
+  }
+
+  <div class="turn">
+    @if (store.isAway()) {
+      <p>The board shows another position now.</p>
+      <button type="button" class="button next" (click)="store.showLesson()">Back to my move</button>
+    } @else {
+      @switch (step().step) {
+        @case ('question') {
+          <p class="your-move">
+            <strong class="tag serif">Your move</strong>
+            Find a better move for {{ pupil() }} on the board.
+          </p>
+          <form class="typed" (submit)="playTyped($event)">
+            <label for="typed-move">Or type it</label>
+            <input
+              id="typed-move"
+              name="move"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="24"
+              [value]="typed()"
+              (input)="typed.set($any($event.target).value)"
+            />
+            <button type="submit" class="button">Play</button>
+          </form>
+          @if (typedProblem()) {
+            <p role="alert">{{ typedProblem() }}</p>
+          }
+        }
+        @case ('checking') {
+          <p class="verdict says-now serif">The engine looks at your move.</p>
+        }
+        @case ('tried') {
+          <p class="verdict says-now serif"><app-words [text]="verdict()" [lines]="verdictLines()" /></p>
+          <button type="button" class="button next" (click)="store.tryAgain()">Try again</button>
+        }
+      }
+    }
+    @if (step().step !== 'checking') {
+      <button type="button" class="button" (click)="store.showAnswer()">Show me</button>
+    }
+  </div>
+} @else {
+  <p class="verdict says-now serif"><app-words [text]="verdict()" [lines]="verdictLines()" /></p>
+
+  <h3 class="title"><app-words [text]="explanation().title" [lines]="problemLines()" /></h3>
+
+  <section aria-labelledby="what-went-wrong">
+    <h4 id="what-went-wrong">What went wrong</h4>
+    <p><app-words [text]="explanation().problem" [lines]="problemLines()" /> {{ loss() }}</p>
+    <app-line [line]="facts().played" label="What can follow after the move of the game, move by move" />
+  </section>
+
+  <section aria-labelledby="better">
+    <h4 id="better">Better</h4>
+    <p><app-words [text]="explanation().better" [lines]="betterLines()" /></p>
+    <app-line [line]="facts().better" label="The better line, move by move" />
+  </section>
+
+  @if (explanation().tried.length > 0) {
+    <section aria-labelledby="also-tried">
+      <h4 id="also-tried">Other moves you might think of</h4>
+      @for (line of explanation().tried; track $index) {
+        <p><app-words [text]="sayTriedByCoach(line, facts())" [lines]="[line]" /></p>
+        <app-line [line]="line" label="A line the coach tried, move by move" />
+      }
+    </section>
+  }
+
+  <aside class="cut remember" aria-labelledby="remember">
+    <h4 id="remember">Remember</h4>
+    <p class="serif">{{ explanation().remember }}</p>
+  </aside>
+
+  <app-ask />
+
+  <button type="button" class="button next" (click)="next()">{{ isLast() ? 'Look back at the whole game' : 'Next moment' }}</button>
+}
+
+<p class="spoken" aria-live="polite">{{ spoken() }}</p>
+@if (store.heldBack()) {
+  <p class="by">The coach has finished writing. This text is still the code's, so that it does not change while you read.</p>
+  <button type="button" class="button" (click)="store.showCoachWords()">Read the coach's words</button>
+} @else {
+  <p class="by">{{ whoWrote() }}</p>
+}
+@if (store.coach().state === 'writing') {
+  <p class="working" role="status">{{ store.coachStep() }}.</p>
+}

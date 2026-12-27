@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "bom1"
+  ],
+  "services": {
+    "website": {
+      "root": "web/",
+      "framework": "angular",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    },
+    "api": {
+      "root": "api/",
+      "framework": "express",
+      "entrypoint": "src/app.ts",
+      "buildCommand": "npm run build",
+      "functions": {
+        "src/app.ts": {
+          "includeFiles": "engine/**",
+          "maxDuration": 120
+        }
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "website"
+      }
+    }
+  ]
+}

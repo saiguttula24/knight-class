@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) / 4);
+}
+h2 {
+  outline: none;
+  box-shadow: none;
+}
+.practice {
+  font-size: var(--m);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.agent {
+  display: grid;
+  gap: 0.6em;
+  margin-top: calc(var(--u) / 4);
+  padding-top: calc(var(--u) / 4);
+  border-top: 2px solid var(--light);
+}
+.agent h4 {
+  margin-top: 0.6em;
+}
+.model {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+/* Like a score sheet: the number or the sign stands in the margin, half a square wide */
+.sheet {
+  display: grid;
+  gap: 0.6em;
+}
+.sheet li {
+  display: grid;
+  grid-template-columns: max(2.25rem, calc(var(--u) / 2)) minmax(0, 1fr);
+}
+.margin {
+  font-weight: 700;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) / 4);
+  margin-top: calc(var(--u) / 4);
+}

@@ -1,0 +1,807 @@
+{
+  "evaluations": [
+    {"score":{"cp":29},"line":["e2e4","e7e5","g1f3","b8c6","d2d4","e5d4","f3d4","g8f6","d4c6","b7c6","e4e5","d8e7","d1e2","f6d5","c2c4","d5b6","b1c3","e7e6"],"depth":18},
+    {"score":{"cp":32},"line":["e7e5","g1f3","b8c6","d2d4","e5d4","f3d4","g8f6","d4c6","b7c6","e4e5","d8e7","d1e2","f6d5","c2c4","c8a6","b2b3","a8d8"],"depth":18},
+    {"score":{"cp":34},"line":["g1f3","b8c6","d2d4","e5d4","f3d4","g8f6","d4c6","b7c6","e4e5","d8e7","d1e2","f6d5","c2c4","d5b6","b1c3","c8b7","c1d2","e8c8","e1c1","f7f6"],"depth":18},
+    {"score":{"cp":33},"line":["b8c6","d2d4","e5d4","f3d4","g8f6","d4c6","b7c6","e4e5","d8e7","d1e2","f6d5","c2c4","d5b6","b2b3","d7d5","e5d6","c7d6","c1b2","d6d5","b1d2"],"depth":18},
+    {"score":{"cp":29},"line":["d2d4","e5d4","f3d4","g8f6","d4c6","b7c6","e4e5","d8e7","d1e2","f6d5","g2g3","f7f6","c2c4","c8a6","b2b3","f6e5","b1d2"],"depth":18},
+    {"score":{"cp":14},"line":["g8f6","d2d3","f8c5","b1c3","e8g8","c1g5","h7h6","g5f6","d8f6","c3d5","f6d8","c2c3","a7a6","g2g4","b7b5","c4b3","c6a5"],"depth":18},
+    {"score":{"cp":13},"line":["c2c3","g8f6","d2d4","e5d4","c3d4","c5b4","c1d2","f6e4","d2b4","c6b4","c4f7","e8f7","d1b3","f7e8","b3b4","d8e7","b4e7","e8e7","e1g1","h8e8","f1e1","e7f8","b1a3","c7c6","d4d5","e4f6","e1e8","f6e8","a1e1","c6d5"],"depth":18},
+    {"score":{"cp":18},"line":["g8f6","c2c3","d7d6","e1g1","e8g8","h2h3","c5b6","f1e1","c6a5","b1d2","a5c4","d2c4","c8e6"],"depth":18},
+    {"score":{"cp":16},"line":["b1c3","h7h6","e1g1","e8g8","h2h3","f8e8","a2a3","a7a6","c3d5"],"depth":18},
+    {"score":{"cp":10},"line":["h7h6","e1g1","a7a6","c1e3","c5e3","f2e3","d7d6","a2a3","e8g8","c4b3","c8e6","c3d5","e6d5","e4d5","c6e7","e3e4","e7g6","d1d2"],"depth":18},
+    {"score":{"cp":13},"line":["c1g5","h7h6","g5f6","d8f6","c3d5","f6d8","c2c3","a7a6","d3d4","e5d4","c3d4","c5a7","e1g1","c6e7","d5e7","d8e7","d1d3","d7d6","h2h3","c7c6","a1e1"],"depth":18},
+    {"score":{"cp":20},"line":["h7h6","g5f6","d8f6","c3d5","f6d8","c2c3","a7a5","d3d4","c5a7","e1g1","d7d6","h2h3","c8e6","c4b3","b7b5"],"depth":18},
+    {"score":{"cp":10},"line":["g5h4","c5e7","a2a4","a7a5","e1g1","d7d6","h4g3","c8g4","h2h3","g4h5","g3h2","c6d4","g2g4","d4f3","d1f3","h5g6","f3g2","c7c6","g1h1","f6h7","c4b3","e7h4"],"depth":18},
+    {"score":{"cp":19},"line":["d8f6","c3d5","f6d8","c2c3","a7a5","e1g1","d7d6","d3d4","c5a7","h2h3","c8e6","f1e1","e5d4","c3d4","c6e7","d5e7","d8e7","a1c1","c7c6"],"depth":18},
+    {"score":{"cp":23},"line":["c3d5","f6d8","c2c3","a7a5","h2h3","c5a7","e1g1","d7d6","d3d4","e5d4","c3d4","c6e7","d5f4","c7c6","c4d3","d6d5","e4e5","c8f5","d3f5","e7f5","d1d2","f5h4"],"depth":18},
+    {"score":{"cp":16},"line":["f6d8","c2c3","a7a6","d3d4","e5d4","c3d4","c5a7","e1g1","c6e7","f1e1","d7d6","d5e3","b7b5","c4b3","c8b7","d1c2","c7c5","d4c5","d6c5"],"depth":18},
+    {"score":{"cp":107},"line":["e1g1","a8b8","d5c7","d7d6","c2c3","c6e7","c7d5","e7d5","c4d5","c8g4","g1h1","g6h5"],"depth":18},
+    {"score":{"cp":104},"line":["d7d6","d5c7","a8b8","c2c3","c6e7","a2a4","c8g4","a4a5","g4h3","f3e1","b7b5","c7b5","h3d7","b5c7","b8b2","d1c1","b2b7","c7a6","f8c8","a1b1","b7b1"],"depth":18},
+    {"score":{"cp":103},"line":["d5c7","a8b8","c2c3","c6e7","a2a4","a7a6","c7d5","e7d5","c4d5","c5a7","b2b4","c8e6","d1b3","e6h3","f3h4"],"depth":18},
+    {"score":{"cp":62},"line":["c5b6","a2a4","c8e6","b2b4","a7a5","b4b5","e6d5","c4d5","c6e7","d5b7","a8b8","b7c6","e7c6","b5c6","g6e6","f1e1","f7f5","a1b1","e6a2","d3d4","f5e4","e1e4","a2d5"],"depth":18},
+    {"score":{"cp":70},"line":["a2a4","f8e8","f3h4","g6g5","g2g3","c8h3","h4g2","h3g4","d1c2","g5h5","b2b4","a7a5","d5b6","c7b6","b4a5","c6a5"],"depth":18},
+    {"score":{"cp":78},"line":["g8h8","b2b4","a7a5","b4b5","c6b8","d5b6","c7b6","f3d2","c8h3","d1f3","h3e6","c4e6","g6e6","d2c4"],"depth":18},
+    {"score":{"cp":635},"line":["d5e7","g8h8","e7g6","f7g6","f3d2","a5c4","d2c4","b6f2","f1f2","f8f2","g1f2","c8e6","c4d2","g6g5","d1f1","h8g8"],"depth":18},
+    {"score":{"cp":-6},"line":["a7b6","c4a2","c8h3","f3e1","h3e6","a2e6","f7e6","e1f3","a5c6","f1e1","f8f7","e1e3","a8f8","h2h3"],"depth":18},
+    {"score":{"cp":2},"line":["c4a2","c8h3","f3e1","g8h8","b2b4","a5c6","a2d5","h3g4","f2f3","g4e6","d5e6","f7e6"],"depth":18},
+    {"score":{"cp":-3},"line":["c8h3","f3e1","h3e6","a2e6","f7e6","b2b4","a5c6","a1a2","f8f7","d1b3","a8f8","a4a5","b6a5","b4a5","c6d8"],"depth":18},
+    {"score":{"cp":10},"line":["f1e1","a5c6","e1e3","g4e6","a2e6","f7e6","b2b4","g6f6","h2h4","f6f7","d1b3","c6b8","d3d4","b8d7","a4a5","b6a5","a1a5","f7g6"],"depth":18},
+    {"score":{"cp":-166},"line":["g4h3","f3e1","h3g4","f2f3","g4e6","a2e6","f7e6","b2b4","a5c6","d1b3","g8h7","b3c4","f8d8","b4b5","d6d5","e4d5","e6d5","c4g4","c6e7","g4g6","e7g6","d3d4","e5d4","c3d4","g6f4","e1c2","d8e8"],"depth":18},
+    {"score":{"cp":-179},"line":["f3e1","a5c6","d3d4","h3d7","f2f3","e5d4","c3d4","a8a5","e1c2","b6b5","a4b5","a5b5","a2c4","b5b2","f1f2","g6f6","f3f4","c6e7","d1e1","b2b6","e4e5","d6e5","f4e5","f6g6","c2e3"],"depth":18},
+    {"score":{"cp":-233},"line":["g6g5","d1f3","h3g4","f3g3","g4e2","g3g5","h6g5","f1e1","e2d3","h4f5","g7g6","f5e7","g8g7","e7d5","a8c8","d5e7","c8d8","e7d5","d8d7"],"depth":18},
+    {"score":{"cp":-191},"line":["b2b4","a5c6","d1f3","h3d7","f3g3","g5g3","f2g3","c6e7","a2b3","d7e6","b3e6","f7e6","h4f3","g7g5","f1b1","e7c6","f3d2","g8g7"],"depth":18},
+    {"score":{"cp":-234},"line":["h3g4","f3g3","g4e2","g3g5","h6g5","f1e1","e2d3","h4f5","d3c4","f5e7","g8h7","e7d5","f8c8","a2c4","a5c4","d5e7","c8d8","b2b3","c4a5","a1a3","d8d7","e7d5","h7g6","b3b4"],"depth":18},
+    {"score":{"cp":-123},"line":["a2e6","f7e6","f3h3","f8f6","h4f3","g5g6","b2b4","a5c6","a1a2","f6f4","f1a1","a8f8","f3h2","c6d8","a4a5","b6b5","h3e3","g6f7"],"depth":18},
+    {"score":{"cp":-125},"line":["f7e6","f3h3","g5f6","b2b4","a5c6","h3g4","c6e7","g2g3","f8f7","g4h5","a8f8","a1a2","g8h7","h4g2","e7c6","a2a1","g7g5"],"depth":18},
+    {"score":{"cp":-133},"line":["f3h3","g5f6","b2b4","a5c6","h3g4","c6e7","g2g3","f8f7","a1a2","a8f8","g4h5","g7g5","h4g2","f6f3","h5f3","f7f3","g2e3"],"depth":18},
+    {"score":{"cp":-122},"line":["f8f6","h4f3","g5g6","b2b4","a5c6","f3h2","f6f4","f1e1","c6d8","a4a5","b6b5","h3g3","g6h5","e1e3","d8f7","c3c4","c7c6","c4b5","c6b5","g3h3"],"depth":18},
+    {"score":{"cp":178},"line":["h4g6","f4f7","g6f8","a8f8","b2b4","a5c6","h3g4","g8h7","g2g3","f7e7","g4e2","e7f6","e2h5","c6d8","a4a5","b6a5","b4a5","d8f7"],"depth":18},
+    {"score":{"cp":171},"line":["f4f7","g6f8","a8f8","b2b4","a5c6","a1a2","g8h7","h3g4","f7e8","a4a5","f8f4","g4e2","b6b5","a5a6"],"depth":18},
+    {"score":{"cp":249},"line":["g6f8","a8f8","h3e6","g8h7","a1e1","f8f6","e6h3","g5d2","e1e3","a5b3","e3f3","f6f3","h3f3","b3c1","d3d4","e5d4","g1h2","c1e2"],"depth":18},
+    {"score":{"cp":264},"line":["a8f8","h3e6","g8h7","a1e1","f8f6","e6h3","g5d2","e1e3","a5b3","e3f3","f6f3","h3f3","b3c1","g1h2","c1e2","d3d4","e2f4"],"depth":18},
+    {"score":{"cp":258},"line":["h3e6","g8h7","a1e1","f8f6","e6h3","g5d2","e1e3","a5b3","e3f3","f6f3","h3f3","b3c1","g1h2","c1e2","b2b4","h7h8","d3d4","e5d4","c3d4","e2d4"],"depth":18},
+    {"score":{"cp":260},"line":["a5c6","h3e6","g8h7","e6h3","c6e7","h3g3","g5h5","f2f4","e5f4","f1f4","h5e5","a1f1","f8f4","f1f4","e5c3","g1h2","e7g6","f4g4","c3f6","d3d4","f6d4","g4g6"],"depth":18},
+    {"score":{"cp":217},"line":["h3e6","g8h7","e6h3","c6e7","h3g3","g5h5","f2f4","e5f4","f1f4","h5e5","a1f1","f8f4","f1f4","e5c3","f4f7","e7g6","g1h2","b6b5","a4a5","c3b4","f7c7","b4a5","g3d6","b5b4","d6c5","b7b5","c5a7","a5a7","c7a7","g6e5","d3d4"],"depth":18},
+    {"score":{"cp":212},"line":["g8h7","a1e1","f8f6","e6d7","f6g6","g2g3","g5d2","b4b5","d2d3","e1e3","c6b8","d7f5","d3c4","f1d1"],"depth":18},
+    {"score":{"cp":322},"line":["a1e1","c6d8","e6d7","h8h7","e1e3","f8f7","d7h3","f7f4","e3f3","d8e6","f3f4","e6f4","h3f5","g5f5","e4f5","f4d3","a4a5","b6b5","f1d1"],"depth":18},
+    {"score":{"cp":254},"line":["h8h7","h3g3","g5d2","f1c1","d2e2","g3e3","e2h5","c1f1","f8f4","e3h3","h5g5","a4a5","b6a5","b4a5","c6d8","f1d1"],"depth":18},
+    {"score":{"cp":288},"line":["h3g3","g5f6","g3g4","e7g6","g2g3","h8h7","a4a5","b6a5","b4a5","f6f7","a1b1","f7a2","b1b7","f8f7","b7a7","d6d5","a5a6","g6f4","g3f4","f7f4","g4h3","d5e4","g1h1"],"depth":18},
+    {"score":{"cp":162},"line":["b6a5","h3g3","g5h5","f2f4","a5b4","c3b4","e7c6","f4e5","f8f1","a1f1","c6d4","g3e3","d6e5","e3h3","h5g5","f1f7","c7c6","f7b7","g5f4","g1h1","h8h7","b7d7","f4f2"],"depth":18},
+    {"score":{"cp":171},"line":["h3g3","g5h5","g3h2","h5e2","a5b6","c7b6","a1e1","e2c2","g2g3","c2c3","h2h5","h8h7","h5g4","c3b4","e1c1","f8f7","c1b1"],"depth":18},
+    {"score":{"cp":85},"line":["g6f4","h3f3","c7b6","a1e1","f8f6","d3d4","h8h7","d4e5","d6e5","e1e3","f4d5","e4d5","f6f3","e3f3","e5e4","f3e3","g5d5","f1e1","d5c6","e3e4","c6c3","e1d1","c3b2"],"depth":18},
+    {"score":{"cp":80},"line":["h3f3","c7b6","a1e1","f8f6","d3d4","h8h7","d4e5","d6e5","e1e3","f4d5","e4d5","f6f3","e3f3","g5d2","f3e3","d2d5","f1e1","d5c4","e1c1","c4d5"],"depth":18},
+    {"score":{"cp":-532},"line":["f4e2","g1h2","e2g3","f2g3","g5h5","h2g1","f8f1","a1f1","c7b6","b4b5","h5e2","f1f3","d6d5","e4d5","e2e1","g1h2","e1c3","g3g4","c3b3"],"depth":18},
+    {"score":{"cp":-564},"line":["g1h2","e2g3","f2g3","g5h5","h2g1","f8f1","a1f1","c7b6","c3c4","b6b5","c4b5","h8h7","b5b6","d6d5","e4d5","h5g4","g1h2","g4b4","f1f7","b4b6","f7g7","h7g7"],"depth":18},
+    {"score":{"cp":-580},"line":["e2g3","f2g3","g5h5","h2g1","f8f1","a1f1","c7b6","c3c4","h5e2","f1f3","e2e1","g1h2","e1b4","g3g4","h8h7","g4g5","h6h5","f3f1","h7g6"],"depth":18},
+    {"score":{"cp":-658},"line":["f2g3","f8f1","a1f1","g5h5","h2g1","c7b6","b4b5","h5e2","f1f3","e2e1","g1h2","e1c3","g3g4","c3d2","g4g5","d2g5","f3f5","g5d2"],"depth":18}
+  ],
+  "lesson": {
+    "id": "5fbb9714-94e1-423c-a7c8-3ec44ab73507",
+    "createdAt": "2026-12-27T15:36:33.719Z",
+    "side": "white",
+    "moments": [
+      {
+        "facts": {
+          "ply": 23,
+          "mark": "??",
+          "chanceBefore": 91.19853621643293,
+          "chanceAfter": 49.44771046316657,
+          "move": {
+            "ply": 23,
+            "color": "white",
+            "san": "Nxb6",
+            "uci": "d5b6",
+            "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2Np3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 1 12",
+            "after": "r1b2rk1/ppp2pp1/1N1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 12"
+          },
+          "balance": "Both sides have the same material.",
+          "played": {
+            "kind": "played",
+            "moves": [
+              {
+                "san": "Nxb6",
+                "uci": "d5b6",
+                "color": "white",
+                "text": "The knight takes the bishop on b6.",
+                "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2Np3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 1 12",
+                "after": "r1b2rk1/ppp2pp1/1N1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 12"
+              },
+              {
+                "san": "axb6",
+                "uci": "a7b6",
+                "color": "black",
+                "text": "The pawn on a7 takes the knight on b6.",
+                "before": "r1b2rk1/ppp2pp1/1N1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 12",
+                "after": "r1b2rk1/1pp2pp1/1p1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 13"
+              },
+              {
+                "san": "Ba2",
+                "uci": "c4a2",
+                "color": "white",
+                "text": "The bishop goes to a2.",
+                "before": "r1b2rk1/1pp2pp1/1p1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 13",
+                "after": "r1b2rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N2/BP3PPP/R2Q1RK1 b - - 1 13"
+              },
+              {
+                "san": "Bh3",
+                "uci": "c8h3",
+                "color": "black",
+                "text": "The bishop goes to h3.",
+                "before": "r1b2rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N2/BP3PPP/R2Q1RK1 b - - 1 13",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N1b/BP3PPP/R2Q1RK1 w - - 2 14"
+              },
+              {
+                "san": "Ne1",
+                "uci": "f3e1",
+                "color": "white",
+                "text": "The knight goes to e1.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N1b/BP3PPP/R2Q1RK1 w - - 2 14",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP3b/BP3PPP/R2QNRK1 b - - 3 14"
+              }
+            ],
+            "score": {
+              "cp": -6
+            },
+            "chance": 49.44771046316657,
+            "ideas": []
+          },
+          "better": {
+            "kind": "better",
+            "moves": [
+              {
+                "san": "Ne7+",
+                "uci": "d5e7",
+                "color": "white",
+                "text": "The knight goes to e7 with check.",
+                "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2Np3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 1 12",
+                "after": "r1b2rk1/ppp1Npp1/1b1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 2 12"
+              },
+              {
+                "san": "Kh8",
+                "uci": "g8h8",
+                "color": "black",
+                "text": "The king goes to h8.",
+                "before": "r1b2rk1/ppp1Npp1/1b1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 2 12",
+                "after": "r1b2r1k/ppp1Npp1/1b1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 3 13"
+              },
+              {
+                "san": "Nxg6+",
+                "uci": "e7g6",
+                "color": "white",
+                "text": "The knight takes the queen on g6 with check.",
+                "before": "r1b2r1k/ppp1Npp1/1b1p2qp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 3 13",
+                "after": "r1b2r1k/ppp2pp1/1b1p2Np/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 13"
+              },
+              {
+                "san": "fxg6",
+                "uci": "f7g6",
+                "color": "black",
+                "text": "The pawn on f7 takes the knight on g6.",
+                "before": "r1b2r1k/ppp2pp1/1b1p2Np/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 13",
+                "after": "r1b2r1k/ppp3p1/1b1p2pp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 14"
+              }
+            ],
+            "score": {
+              "cp": 635
+            },
+            "chance": 91.19853621643293,
+            "ideas": [
+              {
+                "idea": "fork",
+                "text": "White's knight on e7 attacks Black's king on g8 and the queen on g6 at the same time. That is a fork."
+              },
+              {
+                "idea": "wins-material",
+                "text": "White wins a queen for a knight."
+              },
+              {
+                "idea": "check",
+                "text": "Ne7+ is check, so Black has to answer it at once."
+              }
+            ],
+            "material": "White wins a queen for a knight."
+          },
+          "dangers": []
+        },
+        "explanation": {
+          "ply": 23,
+          "title": "A chance to win a queen",
+          "hint": "Which of your pieces can attack two things at the same time?",
+          "problem": "You take the bishop on b6. Black answers axb6. You miss a chance to win a queen for a knight.",
+          "better": "Play Ne7+. The knight attacks the king on g8 and the queen on g6 at the same time. That is a fork. You win a queen for a knight.",
+          "remember": "Look at checks, captures and attacks first, in every position.",
+          "tried": [
+            {
+              "kind": "tried",
+              "moves": [
+                {
+                  "san": "Nxe5",
+                  "uci": "f3e5",
+                  "color": "white",
+                  "text": "The knight takes the pawn on e5.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2Np3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 1 12",
+                  "after": "r1b2rk1/ppp2pp1/1b1p2qp/n2NN3/P1B1P3/2PP4/1P3PPP/R2Q1RK1 b - - 0 12"
+                },
+                {
+                  "san": "Qg5",
+                  "uci": "g6g5",
+                  "color": "black",
+                  "text": "The queen goes to g5.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2NN3/P1B1P3/2PP4/1P3PPP/R2Q1RK1 b - - 0 12",
+                  "after": "r1b2rk1/ppp2pp1/1b1p3p/n2NN1q1/P1B1P3/2PP4/1P3PPP/R2Q1RK1 w - - 1 13"
+                },
+                {
+                  "san": "Nf3",
+                  "uci": "e5f3",
+                  "color": "white",
+                  "text": "The knight goes to f3.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p3p/n2NN1q1/P1B1P3/2PP4/1P3PPP/R2Q1RK1 w - - 1 13",
+                  "after": "r1b2rk1/ppp2pp1/1b1p3p/n2N2q1/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 2 13"
+                }
+              ],
+              "score": {
+                "cp": 292
+              },
+              "chance": 74.55783621617914,
+              "ideas": [
+                {
+                  "idea": "wins-material",
+                  "text": "White wins a pawn."
+                }
+              ],
+              "material": "White wins a pawn."
+            },
+            {
+              "kind": "tried",
+              "moves": [
+                {
+                  "san": "Nf6+",
+                  "uci": "d5f6",
+                  "color": "white",
+                  "text": "The knight goes to f6 with check.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p2qp/n2Np3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 1 12",
+                  "after": "r1b2rk1/ppp2pp1/1b1p1Nqp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 2 12"
+                },
+                {
+                  "san": "Qxf6",
+                  "uci": "g6f6",
+                  "color": "black",
+                  "text": "The queen takes the knight on f6.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p1Nqp/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 2 12",
+                  "after": "r1b2rk1/ppp2pp1/1b1p1q1p/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 13"
+                },
+                {
+                  "san": "Bd5",
+                  "uci": "c4d5",
+                  "color": "white",
+                  "text": "The bishop goes to d5.",
+                  "before": "r1b2rk1/ppp2pp1/1b1p1q1p/n3p3/P1B1P3/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 13",
+                  "after": "r1b2rk1/ppp2pp1/1b1p1q1p/n2Bp3/P3P3/2PP1N2/1P3PPP/R2Q1RK1 b - - 1 13"
+                }
+              ],
+              "score": {
+                "cp": -522
+              },
+              "chance": 12.763361113561187,
+              "ideas": [
+                {
+                  "idea": "hanging-piece",
+                  "text": "White's knight on f6 is attacked by Black's queen on g6 and the pawn on g7 and not protected."
+                },
+                {
+                  "idea": "wins-material",
+                  "text": "Black wins a knight."
+                }
+              ],
+              "material": "Black wins a knight."
+            }
+          ],
+          "by": "coach"
+        }
+      },
+      {
+        "facts": {
+          "ply": 27,
+          "mark": "??",
+          "chanceBefore": 50.92041601288086,
+          "chanceAfter": 35.177974567765595,
+          "move": {
+            "ply": 27,
+            "color": "white",
+            "san": "h3",
+            "uci": "h2h3",
+            "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2Q1RK1 w - - 2 14",
+            "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N1P/BP3PP1/R2Q1RK1 b - - 0 14"
+          },
+          "balance": "Both sides have the same material.",
+          "played": {
+            "kind": "played",
+            "moves": [
+              {
+                "san": "h3",
+                "uci": "h2h3",
+                "color": "white",
+                "text": "The pawn goes to h3.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2Q1RK1 w - - 2 14",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N1P/BP3PP1/R2Q1RK1 b - - 0 14"
+              },
+              {
+                "san": "Bxh3",
+                "uci": "g4h3",
+                "color": "black",
+                "text": "The bishop takes the pawn on h3.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N1P/BP3PP1/R2Q1RK1 b - - 0 14",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N1b/BP3PP1/R2Q1RK1 w - - 0 15"
+              },
+              {
+                "san": "Ne1",
+                "uci": "f3e1",
+                "color": "white",
+                "text": "The knight goes to e1.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP1N1b/BP3PP1/R2Q1RK1 w - - 0 15",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P3/2PP3b/BP3PP1/R2QNRK1 b - - 1 15"
+              }
+            ],
+            "score": {
+              "cp": -166
+            },
+            "chance": 35.177974567765595,
+            "ideas": [
+              {
+                "idea": "pin",
+                "text": "White's pawn on g2 cannot take back on h3. It is pinned to the king on g1 by Black's queen on g6."
+              },
+              {
+                "idea": "hanging-piece",
+                "text": "White's pawn on h3 is attacked by Black's bishop on g4, and nothing can take back."
+              },
+              {
+                "idea": "wins-material",
+                "text": "Black wins a pawn."
+              }
+            ],
+            "material": "Black wins a pawn."
+          },
+          "better": {
+            "kind": "better",
+            "moves": [
+              {
+                "san": "Re1",
+                "uci": "f1e1",
+                "color": "white",
+                "text": "The rook goes to e1.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2Q1RK1 w - - 2 14",
+                "after": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2QR1K1 b - - 3 14"
+              },
+              {
+                "san": "Nc6",
+                "uci": "a5c6",
+                "color": "black",
+                "text": "The knight goes to c6.",
+                "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2QR1K1 b - - 3 14",
+                "after": "r4rk1/1pp2pp1/1pnp2qp/4p3/P3P1b1/2PP1N2/BP3PPP/R2QR1K1 w - - 4 15"
+              },
+              {
+                "san": "Re3",
+                "uci": "e1e3",
+                "color": "white",
+                "text": "The rook goes to e3.",
+                "before": "r4rk1/1pp2pp1/1pnp2qp/4p3/P3P1b1/2PP1N2/BP3PPP/R2QR1K1 w - - 4 15",
+                "after": "r4rk1/1pp2pp1/1pnp2qp/4p3/P3P1b1/2PPRN2/BP3PPP/R2Q2K1 b - - 5 15"
+              },
+              {
+                "san": "Be6",
+                "uci": "g4e6",
+                "color": "black",
+                "text": "The bishop goes to e6.",
+                "before": "r4rk1/1pp2pp1/1pnp2qp/4p3/P3P1b1/2PPRN2/BP3PPP/R2Q2K1 b - - 5 15",
+                "after": "r4rk1/1pp2pp1/1pnpb1qp/4p3/P3P3/2PPRN2/BP3PPP/R2Q2K1 w - - 6 16"
+              },
+              {
+                "san": "Bxe6",
+                "uci": "a2e6",
+                "color": "white",
+                "text": "The bishop takes the bishop on e6.",
+                "before": "r4rk1/1pp2pp1/1pnpb1qp/4p3/P3P3/2PPRN2/BP3PPP/R2Q2K1 w - - 6 16",
+                "after": "r4rk1/1pp2pp1/1pnpB1qp/4p3/P3P3/2PPRN2/1P3PPP/R2Q2K1 b - - 0 16"
+              },
+              {
+                "san": "fxe6",
+                "uci": "f7e6",
+                "color": "black",
+                "text": "The pawn on f7 takes the bishop on e6.",
+                "before": "r4rk1/1pp2pp1/1pnpB1qp/4p3/P3P3/2PPRN2/1P3PPP/R2Q2K1 b - - 0 16",
+                "after": "r4rk1/1pp3p1/1pnpp1qp/4p3/P3P3/2PPRN2/1P3PPP/R2Q2K1 w - - 0 17"
+              }
+            ],
+            "score": {
+              "cp": 10
+            },
+            "chance": 50.92041601288086,
+            "ideas": []
+          },
+          "dangers": []
+        },
+        "explanation": {
+          "ply": 27,
+          "title": "The pawn goes to a dangerous square",
+          "hint": "Who can take your pawn after h3?",
+          "problem": "You play h3. The bishop on g4 takes the pawn on h3. You lose a pawn. Your pawn on g2 cannot take back because it is pinned to the king on g1 by the queen on g6.",
+          "better": "Play Re1. The rook is safe. You can play Re3 and keep the game about equal.",
+          "remember": "Look at the square before you look at the plan. Who attacks it, who protects it?",
+          "tried": [
+            {
+              "kind": "tried",
+              "moves": [
+                {
+                  "san": "Nxe5",
+                  "uci": "f3e5",
+                  "color": "white",
+                  "text": "The knight takes the pawn on e5.",
+                  "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2Q1RK1 w - - 2 14",
+                  "after": "r4rk1/1pp2pp1/1p1p2qp/n3N3/P3P1b1/2PP4/BP3PPP/R2Q1RK1 b - - 0 14"
+                },
+                {
+                  "san": "dxe5",
+                  "uci": "d6e5",
+                  "color": "black",
+                  "text": "The pawn on d6 takes the knight on e5.",
+                  "before": "r4rk1/1pp2pp1/1p1p2qp/n3N3/P3P1b1/2PP4/BP3PPP/R2Q1RK1 b - - 0 14",
+                  "after": "r4rk1/1pp2pp1/1p4qp/n3p3/P3P1b1/2PP4/BP3PPP/R2Q1RK1 w - - 0 15"
+                },
+                {
+                  "san": "f3",
+                  "uci": "f2f3",
+                  "color": "white",
+                  "text": "The pawn goes to f3.",
+                  "before": "r4rk1/1pp2pp1/1p4qp/n3p3/P3P1b1/2PP4/BP3PPP/R2Q1RK1 w - - 0 15",
+                  "after": "r4rk1/1pp2pp1/1p4qp/n3p3/P3P1b1/2PP1P2/BP4PP/R2Q1RK1 b - - 0 15"
+                }
+              ],
+              "score": {
+                "cp": -479
+              },
+              "chance": 14.632550766597731,
+              "ideas": [
+                {
+                  "idea": "hanging-piece",
+                  "text": "White's knight on e5 is attacked by Black's pawn on d6 and not protected."
+                },
+                {
+                  "idea": "wins-material",
+                  "text": "Black wins a knight for a pawn."
+                }
+              ],
+              "material": "Black wins a knight for a pawn."
+            },
+            {
+              "kind": "tried",
+              "moves": [
+                {
+                  "san": "Bxf7+",
+                  "uci": "a2f7",
+                  "color": "white",
+                  "text": "The bishop takes the pawn on f7 with check.",
+                  "before": "r4rk1/1pp2pp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/BP3PPP/R2Q1RK1 w - - 2 14",
+                  "after": "r4rk1/1pp2Bp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 14"
+                },
+                {
+                  "san": "Rxf7",
+                  "uci": "f8f7",
+                  "color": "black",
+                  "text": "The rook takes the bishop on f7.",
+                  "before": "r4rk1/1pp2Bp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/1P3PPP/R2Q1RK1 b - - 0 14",
+                  "after": "r5k1/1pp2rp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 15"
+                },
+                {
+                  "san": "Nh4",
+                  "uci": "f3h4",
+                  "color": "white",
+                  "text": "The knight goes to h4.",
+                  "before": "r5k1/1pp2rp1/1p1p2qp/n3p3/P3P1b1/2PP1N2/1P3PPP/R2Q1RK1 w - - 0 15",
+                  "after": "r5k1/1pp2rp1/1p1p2qp/n3p3/P3P1bN/2PP4/1P3PPP/R2Q1RK1 b - - 1 15"
+                },
+                {
+                  "san": "Qh5",
+                  "uci": "g6h5",
+                  "color": "black",
+                  "text": "The queen goes to h5.",
+                  "before": "r5k1/1pp2rp1/1p1p2qp/n3p3/P3P1bN/2PP4/1P3PPP/R2Q1RK1 b - - 1 15",
+                  "after": "r5k1/1pp2rp1/1p1p3p/n3p2q/P3P1bN/2PP4/1P3PPP/R2Q1RK1 w - - 2 16"
+                },
+                {
+                  "san": "f3",
+                  "uci": "f2f3",
+                  "color": "white",
+                  "text": "The pawn goes to f3.",
+                  "before": "r5k1/1pp2rp1/1p1p3p/n3p2q/P3P1bN/2PP4/1P3PPP/R2Q1RK1 w - - 2 16",
+                  "after": "r5k1/1pp2rp1/1p1p3p/n3p2q/P3P1bN/2PP1P2/1P4PP/R2Q1RK1 b - - 0 16"
+                },
+                {
+                  "san": "Be6",
+                  "uci": "g4e6",
+                  "color": "black",
+                  "text": "The bishop goes to e6.",
+                  "before": "r5k1/1pp2rp1/1p1p3p/n3p2q/P3P1bN/2PP1P2/1P4PP/R2Q1RK1 b - - 0 16",
+                  "after": "r5k1/1pp2rp1/1p1pb2p/n3p2q/P3P2N/2PP1P2/1P4PP/R2Q1RK1 w - - 1 17"
+                },
+                {
+                  "san": "f4",
+                  "uci": "f3f4",
+                  "color": "white",
+                  "text": "The pawn goes to f4.",
+                  "before": "r5k1/1pp2rp1/1p1pb2p/n3p2q/P3P2N/2PP1P2/1P4PP/R2Q1RK1 w - - 1 17",
+                  "after": "r5k1/1pp2rp1/1p1pb2p/n3p2q/P3PP1N/2PP4/1P4PP/R2Q1RK1 b - - 0 17"
+                },
+                {
+                  "san": "Qxh4",
+                  "uci": "h5h4",
+                  "color": "black",
+                  "text": "The queen takes the knight on h4.",
+                  "before": "r5k1/1pp2rp1/1p1pb2p/n3p2q/P3PP1N/2PP4/1P4PP/R2Q1RK1 b - - 0 17",
+                  "after": "r5k1/1pp2rp1/1p1pb2p/n3p3/P3PP1q/2PP4/1P4PP/R2Q1RK1 w - - 0 18"
+                }
+              ],
+              "score": {
+                "cp": -552
+              },
+              "chance": 11.583180176076446,
+              "ideas": [
+                {
+                  "idea": "trapped-piece",
+                  "text": "White's knight on h4 is attacked and has no safe square to go to. It is trapped."
+                },
+                {
+                  "idea": "hanging-piece",
+                  "text": "White's bishop on f7 is attacked by Black's rook on f8, the queen on g6 and the king on g8 and not protected."
+                },
+                {
+                  "idea": "wins-material",
+                  "text": "Black wins a bishop and a knight for a pawn."
+                }
+              ],
+              "material": "Black wins a bishop and a knight for a pawn."
+            }
+          ],
+          "by": "coach"
+        }
+      },
+      {
+        "facts": {
+          "ply": 51,
+          "mark": "??",
+          "chanceBefore": 57.31136939018821,
+          "chanceAfter": 12.358976412903045,
+          "move": {
+            "ply": 51,
+            "color": "white",
+            "san": "Qg3",
+            "uci": "h3g3",
+            "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 w - - 1 26",
+            "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP2Q1/5PP1/R4RK1 b - - 2 26"
+          },
+          "balance": "White has a rook and a pawn for a knight.",
+          "played": {
+            "kind": "played",
+            "moves": [
+              {
+                "san": "Qg3",
+                "uci": "h3g3",
+                "color": "white",
+                "text": "The queen goes to g3.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 w - - 1 26",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP2Q1/5PP1/R4RK1 b - - 2 26"
+              },
+              {
+                "san": "Ne2+",
+                "uci": "f4e2",
+                "color": "black",
+                "text": "The knight goes to e2 with check.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP2Q1/5PP1/R4RK1 b - - 2 26",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2Q1/4nPP1/R4RK1 w - - 3 27"
+              },
+              {
+                "san": "Kh2",
+                "uci": "g1h2",
+                "color": "white",
+                "text": "The king goes to h2.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2Q1/4nPP1/R4RK1 w - - 3 27",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2Q1/4nPPK/R4R2 b - - 4 27"
+              },
+              {
+                "san": "Nxg3",
+                "uci": "e2g3",
+                "color": "black",
+                "text": "The knight takes the queen on g3.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2Q1/4nPPK/R4R2 b - - 4 27",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2n1/5PPK/R4R2 w - - 0 28"
+              },
+              {
+                "san": "fxg3",
+                "uci": "f2g3",
+                "color": "white",
+                "text": "The pawn on f2 takes the knight on g3.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2n1/5PPK/R4R2 w - - 0 28",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2P1/6PK/R4R2 b - - 0 28"
+              },
+              {
+                "san": "Qh5+",
+                "uci": "g5h5",
+                "color": "black",
+                "text": "The queen goes to h5 with check.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2P3/2PP2P1/6PK/R4R2 b - - 0 28",
+                "after": "5r1k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6PK/R4R2 w - - 1 29"
+              },
+              {
+                "san": "Kg1",
+                "uci": "h2g1",
+                "color": "white",
+                "text": "The king goes to g1.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6PK/R4R2 w - - 1 29",
+                "after": "5r1k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/R4RK1 b - - 2 29"
+              },
+              {
+                "san": "Rxf1+",
+                "uci": "f8f1",
+                "color": "black",
+                "text": "The rook takes the rook on f1 with check.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/R4RK1 b - - 2 29",
+                "after": "7k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/R4rK1 w - - 0 30"
+              },
+              {
+                "san": "Rxf1",
+                "uci": "a1f1",
+                "color": "white",
+                "text": "The rook takes the rook on f1.",
+                "before": "7k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/R4rK1 w - - 0 30",
+                "after": "7k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/5RK1 b - - 0 30"
+              },
+              {
+                "san": "cxb6",
+                "uci": "c7b6",
+                "color": "black",
+                "text": "The pawn on c7 takes the pawn on b6.",
+                "before": "7k/1pp3p1/1P1p3p/4p2q/1P2P3/2PP2P1/6P1/5RK1 b - - 0 30",
+                "after": "7k/1p4p1/1p1p3p/4p2q/1P2P3/2PP2P1/6P1/5RK1 w - - 0 31"
+              }
+            ],
+            "score": {
+              "cp": -532
+            },
+            "chance": 12.358976412903045,
+            "ideas": [
+              {
+                "idea": "fork",
+                "text": "Black's knight on e2 attacks White's king on g1 and the queen on g3 at the same time. That is a fork."
+              },
+              {
+                "idea": "wins-material",
+                "text": "Black wins a queen and a pawn for a knight."
+              },
+              {
+                "idea": "check",
+                "text": "Ne2+ is check, so White has to answer it at once."
+              }
+            ],
+            "material": "Black wins a queen and a pawn for a knight."
+          },
+          "better": {
+            "kind": "better",
+            "moves": [
+              {
+                "san": "Qf3",
+                "uci": "h3f3",
+                "color": "white",
+                "text": "The queen goes to f3.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 w - - 1 26",
+                "after": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP1Q2/5PP1/R4RK1 b - - 2 26"
+              },
+              {
+                "san": "cxb6",
+                "uci": "c7b6",
+                "color": "black",
+                "text": "The pawn on c7 takes the pawn on b6.",
+                "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP1Q2/5PP1/R4RK1 b - - 2 26",
+                "after": "5r1k/1p4p1/1p1p3p/4p1q1/1P2Pn2/2PP1Q2/5PP1/R4RK1 w - - 0 27"
+              },
+              {
+                "san": "Rae1",
+                "uci": "a1e1",
+                "color": "white",
+                "text": "The rook on a1 goes to e1.",
+                "before": "5r1k/1p4p1/1p1p3p/4p1q1/1P2Pn2/2PP1Q2/5PP1/R4RK1 w - - 0 27",
+                "after": "5r1k/1p4p1/1p1p3p/4p1q1/1P2Pn2/2PP1Q2/5PP1/4RRK1 b - - 1 27"
+              }
+            ],
+            "score": {
+              "cp": 80
+            },
+            "chance": 57.31136939018821,
+            "ideas": [
+              {
+                "idea": "hanging-piece",
+                "text": "White's pawn on b6 is attacked by Black's pawn on c7 and not protected."
+              },
+              {
+                "idea": "wins-material",
+                "text": "Black wins a pawn."
+              }
+            ],
+            "material": "Black wins a pawn."
+          },
+          "dangers": [
+            "Your queen on h3 is attacked by Black's knight on f4, which is worth less.",
+            "Your pawn on b6 is attacked by Black's pawn on c7 and not protected.",
+            "Black's pawn on c7 is attacked by your pawn on b6 and not protected."
+          ]
+        },
+        "explanation": {
+          "ply": 51,
+          "title": "Black attacks two pieces at once",
+          "hint": "After Qg3, which two of your pieces can Black attack with one move?",
+          "problem": "You play Qg3. Black plays Ne2+. The knight on e2 attacks the king on g1 and the queen on g3 at the same time. That is a fork.",
+          "better": "Play Qf3. The queen is safe. You lose a pawn, but you are a little better.",
+          "remember": "After your move, ask if one answer can hit two targets.",
+          "tried": [
+            {
+              "kind": "tried",
+              "moves": [
+                {
+                  "san": "bxc7",
+                  "uci": "b6c7",
+                  "color": "white",
+                  "text": "The pawn on b6 takes the pawn on c7.",
+                  "before": "5r1k/1pp3p1/1P1p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 w - - 1 26",
+                  "after": "5r1k/1pP3p1/3p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 b - - 0 26"
+                },
+                {
+                  "san": "Nxh3+",
+                  "uci": "f4h3",
+                  "color": "black",
+                  "text": "The knight takes the queen on h3 with check.",
+                  "before": "5r1k/1pP3p1/3p3p/4p1q1/1P2Pn2/2PP3Q/5PP1/R4RK1 b - - 0 26",
+                  "after": "5r1k/1pP3p1/3p3p/4p1q1/1P2P3/2PP3n/5PP1/R4RK1 w - - 0 27"
+                },
+                {
+                  "san": "Kh1",
+                  "uci": "g1h1",
+                  "color": "white",
+                  "text": "The king goes to h1.",
+                  "before": "5r1k/1pP3p1/3p3p/4p1q1/1P2P3/2PP3n/5PP1/R4RK1 w - - 0 27",
+                  "after": "5r1k/1pP3p1/3p3p/4p1q1/1P2P3/2PP3n/5PP1/R4R1K b - - 1 27"
+                }
+              ],
+              "score": {
+                "cp": -618
+              },
+              "chance": 9.317031936972208,
+              "ideas": [
+                {
+                  "idea": "pin",
+                  "text": "White's pawn on g2 cannot take back on h3. It is pinned to the king on g1 by Black's queen on g5."
+                },
+                {
+                  "idea": "hanging-piece",
+                  "text": "White's queen on h3 is attacked by Black's knight on f4, which is worth less."
+                },
+                {
+                  "idea": "wins-material",
+                  "text": "Black wins a queen for a pawn."
+                },
+                {
+                  "idea": "check",
+                  "text": "Nxh3+ is check, so White has to answer it at once."
+                }
+              ],
+              "material": "Black wins a queen for a pawn."
+            }
+          ],
+          "by": "coach"
+        }
+      }
+    ],
+    "summary": "Three moves cost you the most: Nxb6 on move 12, h3 on move 14 and Qg3 on move 26. The most expensive one was Qg3. On that move your opponent had a trick that wins material. Before move 12 you were winning.",
+    "practice": "Solve ten easy puzzles with forks and pins, and look for the piece that does two things at once.",
+    "steps": [
+      "Looking at 12. Nxb6, 14. h3 and 26. Qg3",
+      "Trying 12. Nxe5 with the engine",
+      "Trying 12. Nf6+ with the engine",
+      "Trying 14. Nxe5 with the engine",
+      "Trying 14. Bxf7+ with the engine",
+      "Trying 26. bxc7 with the engine",
+      "Trying 26. Rae1 with the engine",
+      "Checking 23 sentences against the lines of the engine",
+      "Sending 1 sentence back for a correction",
+      "Checking the corrected sentences",
+      "Removed 1 sentence that did not pass the check"
+    ],
+    "removed": [
+      {
+        "text": "The knight on f4 attacks the queen on g3.",
+        "reason": "The knight on f4 never attacks the queen on g3 in these lines."
+      }
+    ],
+    "model": "@cf/zai-org/glm-4.7-flash"
+  }
+}

@@ -1,0 +1,87 @@
+@if (lesson().moments.length === 0) {
+  <h2 id="moment" tabindex="-1">No big mistakes by {{ pupil() }}</h2>
+  <p>
+    The engine found no move of {{ pupil() }} that gave away ten points or more of the chance to win. You can still go through the game
+    with the curve under the board.
+  </p>
+  <div class="ways">
+    <button type="button" class="button next" (click)="store.switchSide()">Look at {{ opponent() }}'s moves</button>
+    <a class="button" href="#">Choose another game</a>
+  </div>
+} @else {
+  <h2 id="moment" tabindex="-1">The whole game</h2>
+  @if (store.about()) {
+    <p>{{ store.about() }}</p>
+  }
+  <p>{{ lesson().summary }}</p>
+
+  <aside class="cut" aria-labelledby="practice">
+    <h4 id="practice">Practice this</h4>
+    <p class="serif practice">{{ lesson().practice }}</p>
+  </aside>
+
+  <section class="agent" aria-labelledby="agent">
+    <h3 id="agent">What the agent did</h3>
+    <p>{{ whoWrote() }}</p>
+
+    @if (lesson().model) {
+      <p>
+        The model is <span class="model">{{ lesson().model }}</span
+        >. It gets the facts of the engine, can try moves with it, and writes. It cannot change a move or a number.
+      </p>
+    }
+
+    @if (lesson().steps.length > 0) {
+      <h4>Step by step</h4>
+      <ol class="sheet">
+        @for (step of lesson().steps; track $index) {
+          <li>
+            <span class="margin serif" aria-hidden="true">{{ $index + 1 }}.</span>
+            <p>{{ step }}</p>
+          </li>
+        }
+      </ol>
+    }
+
+    @if (tried().length > 0) {
+      <h4>Moves it tried with the engine</h4>
+      <ul class="sheet">
+        @for (one of tried(); track $index) {
+          <li>
+            <span class="margin serif" aria-hidden="true">!?</span>
+            <div>
+              <p>Instead of {{ one.at }}:</p>
+              <app-line [line]="one.line" label="A line the agent tried, move by move" />
+            </div>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (lesson().model) {
+      <h4>Sentences the check threw out</h4>
+      @if (lesson().removed.length === 0) {
+        <p>None. Every sentence of the coach passed the check.</p>
+      } @else {
+        <ul class="sheet">
+          @for (sentence of lesson().removed; track $index) {
+            <li>
+              <span class="margin serif" aria-hidden="true">??</span>
+              <div>
+                <p class="serif">“{{ sentence.text }}”</p>
+                <p>{{ sentence.reason }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+
+  <div class="ways">
+    <a class="button next" href="#">Choose another game</a>
+    @if (isOwnGame()) {
+      <button type="button" class="button" (click)="store.switchSide()">Look at {{ opponent() }}'s moves</button>
+    }
+  </div>
+}

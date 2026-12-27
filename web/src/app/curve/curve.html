@@ -1,0 +1,47 @@
+<div class="signs">
+  @for (sign of signs(); track $index) {
+    <button
+      type="button"
+      class="sign serif"
+      [class.current]="$index === current()"
+      [style.left.px]="sign.left"
+      [style.width.px]="sign.size"
+      [attr.aria-label]="sign.label"
+      [attr.aria-current]="$index === current() ? 'step' : null"
+      (click)="momentChosen.emit($index)"
+    >
+      {{ sign.mark }}
+    </button>
+  }
+</div>
+<div
+  #strip
+  class="strip"
+  role="slider"
+  aria-label="Who was winning. Go through the game."
+  aria-valuemin="0"
+  [class.usable]="usable()"
+  [attr.tabindex]="usable() ? 0 : null"
+  [attr.aria-disabled]="!usable()"
+  [attr.aria-valuemax]="positions() - 1"
+  [attr.aria-valuenow]="index()"
+  [attr.aria-valuetext]="words()"
+  (keydown)="onKey($event)"
+  (pointerdown)="onPointer($event)"
+  (pointermove)="onPointer($event)"
+>
+  <svg [attr.viewBox]="'0 0 ' + positions() + ' 100'" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="black" height="100" [attr.width]="shape().reached" />
+    <path class="white" [attr.d]="shape().path" />
+    <line class="middle" x1="0" y1="50" y2="50" [attr.x2]="shape().reached" />
+    @for (ply of ticks(); track ply) {
+      <line class="tick" y1="0" y2="100" [attr.x1]="ply" [attr.x2]="ply" />
+    }
+  </svg>
+  @if (isComplete()) {
+    <span class="side of-black" aria-hidden="true">Black</span>
+    <span class="side of-white" aria-hidden="true">White</span>
+  }
+  <span class="thumb" [style.left.%]="thumb()" [style.width.%]="100 / positions()"></span>
+</div>
+<p class="words"><strong class="serif">Who was winning</strong> <span>{{ words() }}</span></p>

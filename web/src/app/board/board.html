@@ -1,0 +1,99 @@
+<div class="board">
+  <p class="unseen" [id]="descriptionId">{{ description() }}</p>
+  <p class="unseen" aria-live="polite">{{ announcement() }}</p>
+
+  <div
+    #squares
+    class="squares"
+    role="grid"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="descriptionId"
+    (keydown)="walk($event)"
+    (mousedown)="$event.preventDefault()"
+  >
+    @for (row of rows(); track $index) {
+      <div role="row">
+        @for (square of row; track square.name) {
+          <div role="gridcell">
+            <button
+              type="button"
+              class="square"
+              [class]="square.target"
+              [class.light]="square.isLight"
+              [class.last]="square.isLast"
+              [class.own]="square.isOwn"
+              [class.held]="square.name === held()"
+              [class.over]="square.target && square.name === drag()?.over"
+              [attr.data-square]="square.name"
+              [attr.aria-label]="square.label"
+              [attr.aria-pressed]="square.name === held() || null"
+              [tabindex]="square.name === focused() ? 0 : -1"
+              (focus)="focused.set(square.name)"
+              (click)="click($event, square.name)"
+              (pointerdown)="grab($event, square.name)"
+            >
+              @if (square.rank) {
+                <span class="rank" aria-hidden="true">{{ square.rank }}</span>
+              }
+              @if (square.file) {
+                <span class="file" aria-hidden="true">{{ square.file }}</span>
+              }
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="pieces" aria-hidden="true" (transitionend)="dropped.set(null)">
+    @for (piece of drawnPieces(); track piece.id) {
+      <app-piece
+        large
+        class="piece"
+        [piece]="piece.letter"
+        [color]="piece.color"
+        [class.moved]="piece.hasMoved"
+        [class.dropped]="piece.id === dropped()"
+        [class.lifted]="piece.isLifted"
+        [class.touched]="piece.isTouched"
+        [class.target]="piece.isTarget"
+        [style.--x]="piece.x"
+        [style.--y]="piece.y"
+        [style.--slide.ms]="piece.slide"
+        animate.leave="taken"
+      />
+    }
+  </div>
+
+  <svg class="arrows" viewBox="0 0 8 8" aria-hidden="true">
+    @for (arrow of drawnArrows(); track $index) {
+      <g [attr.class]="arrow.kind">
+        <path class="shaft" [attr.d]="arrow.shaft" [attr.stroke-width]="arrow.width" />
+        <path class="head" [attr.d]="arrow.head" />
+      </g>
+    }
+  </svg>
+
+  @for (mark of drawnMarks(); track $index) {
+    <span
+      class="mark"
+      aria-hidden="true"
+      [class.good]="mark.sign === '!'"
+      [style.--x]="mark.x"
+      [style.--y]="mark.y"
+      >{{ mark.sign }}</span
+    >
+  }
+
+  @if (drawnPromotion(); as promotion) {
+    <div class="behind-promotion" (click)="putBack()"></div>
+    <app-promotion
+      [class.upwards]="promotion.y === 7"
+      [style.--x]="promotion.x"
+      [color]="movable()!"
+      [upwards]="promotion.y === 7"
+      [takesFocus]="promotion.byKeyboard"
+      (chosen)="choose($event)"
+    />
+  }
+</div>

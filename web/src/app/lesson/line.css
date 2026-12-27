@@ -1,0 +1,53 @@
+:host {
+  display: block;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+}
+.moves {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+  font-weight: 600;
+  --move-pad: 0.5em;
+  --move-shift: 0;
+}
+li {
+  white-space: nowrap;
+}
+.number {
+  font-weight: 400;
+}
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--press);
+  height: var(--press);
+  padding: 0;
+  border: 2px solid var(--light);
+  background: none;
+}
+.step svg {
+  width: 0.7em;
+  height: 0.7em;
+  fill: currentColor;
+}
+.step:hover:not(:disabled) {
+  background: var(--light);
+  color: var(--ink);
+}
+.step:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+.step:disabled svg {
+  opacity: 0.5;
+}
+.says:empty {
+  display: none;
+}

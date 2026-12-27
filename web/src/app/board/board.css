@@ -1,0 +1,229 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  /* A piece that is dragged over the edge must not make the page scroll. */
+  contain: layout;
+}
+.board {
+  --square: round(down, 12.5cqi, 1px);
+  position: relative;
+  width: calc(8 * var(--square));
+  height: calc(8 * var(--square));
+  margin-inline: auto;
+  color: var(--light);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------------------------------------------------------------- squares */
+
+.squares {
+  display: grid;
+  grid-template-columns: repeat(8, var(--square));
+  grid-auto-rows: var(--square);
+}
+[role='row'],
+[role='gridcell'] {
+  display: contents;
+}
+.square {
+  --paint: var(--dark);
+  --contrast: var(--light);
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--contrast);
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.light {
+  --paint: var(--light);
+  --contrast: var(--dark);
+  background: var(--light);
+}
+.last {
+  background: color-mix(in srgb, var(--signal) 45%, var(--paint));
+  color: var(--ink);
+}
+.held,
+.over {
+  background: color-mix(in srgb, var(--signal) 75%, var(--paint));
+  color: var(--ink);
+}
+.own {
+  cursor: grab;
+  touch-action: none;
+}
+.own:active {
+  cursor: grabbing;
+}
+.step,
+.capture {
+  cursor: pointer;
+}
+.step::after,
+.capture::after {
+  content: '';
+  position: absolute;
+  inset: 37%;
+  border-radius: 50%;
+  background: var(--contrast);
+  opacity: 0.55;
+}
+.capture::after {
+  inset: 4%;
+  background: none;
+  border: calc(var(--square) * 0.07) solid var(--contrast);
+}
+.over::after {
+  display: none;
+}
+.square:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 3px var(--ink),
+    inset 0 0 0 6px var(--signal);
+}
+.rank,
+.file {
+  position: absolute;
+  font-size: clamp(9px, var(--square) * 0.18, 14px);
+  font-weight: 600;
+  line-height: 1;
+}
+.rank {
+  top: 4%;
+  left: 5%;
+}
+.file {
+  right: 4%;
+  bottom: 3%;
+}
+
+/* ---------------------------------------------------------------- pieces */
+
+.pieces,
+.arrows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pieces {
+  isolation: isolate;
+}
+.piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: var(--square);
+  translate: calc(var(--x) * 100%) calc(var(--y) * 100%);
+  transition:
+    translate var(--slide) cubic-bezier(0.3, 0.1, 0.2, 1),
+    transform 120ms ease-out,
+    opacity 120ms;
+}
+.moved {
+  z-index: 1;
+}
+.dropped {
+  transition-duration: 90ms;
+}
+.lifted {
+  z-index: 2;
+  transition-duration: 0ms, 120ms, 0ms;
+  transform: translateY(-5%) scale(1.12);
+}
+/* The finger must not hide the piece. */
+.touched {
+  transform: translateY(-60%) scale(1.5);
+}
+.target {
+  opacity: 0.35;
+}
+.taken {
+  animation: taken 80ms 120ms ease-in both;
+}
+@keyframes taken {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- arrows and marks */
+
+.shaft {
+  fill: none;
+  stroke: currentColor;
+}
+.head {
+  fill: currentColor;
+}
+.played {
+  color: var(--ink);
+}
+.better,
+.idea {
+  color: var(--signal);
+}
+.idea .shaft {
+  stroke-dasharray: 0.2 0.12;
+}
+.mark {
+  position: absolute;
+  top: calc(var(--y) * var(--square));
+  right: calc((7 - var(--x)) * var(--square));
+  display: grid;
+  place-items: center;
+  min-width: calc(var(--square) * 0.34);
+  height: calc(var(--square) * 0.36);
+  padding-inline: calc(var(--square) * 0.05);
+  box-sizing: border-box;
+  background: var(--ink);
+  color: var(--light);
+  font-family: var(--serif, inherit);
+  font-size: calc(var(--square) * 0.29);
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.good {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- promotion */
+
+.behind-promotion {
+  position: absolute;
+  inset: 0;
+}
+app-promotion {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) * var(--square));
+}
+app-promotion.upwards {
+  top: auto;
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    transition: none;
+  }
+  .taken {
+    animation: none;
+  }
+}

@@ -1,0 +1,51 @@
+<h4>
+  @if (store.whyNoQuestions()) {
+    Ask the coach about this moment
+  } @else {
+    <label for="question">Ask the coach about this moment</label>
+  }
+</h4>
+
+<div class="talk" aria-live="polite">
+  @for (exchange of exchanges(); track $index) {
+    <p class="asked serif">“{{ exchange.question }}”</p>
+    @if (exchange.answer; as answer) {
+      <p><app-words [text]="answer.text" [lines]="[...answer.tried, ...knownLines()]" /></p>
+      @for (line of answer.tried; track $index) {
+        <app-line [line]="line" label="The line the coach tried for this answer, move by move" />
+      }
+      @if (answer.steps.length > 0) {
+        <details>
+          <summary>What the agent did for this answer</summary>
+          <ol class="steps">
+            @for (step of answer.steps; track $index) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+        </details>
+      }
+    } @else if (exchange.problem) {
+      <p>{{ exchange.problem }}</p>
+    } @else {
+      <p class="working">{{ exchange.step }}.</p>
+    }
+  }
+</div>
+
+@if (store.whyNoQuestions(); as why) {
+  <p>{{ why }}</p>
+} @else {
+  <form (submit)="ask($event)">
+    <input
+      id="question"
+      name="question"
+      autocomplete="off"
+      maxlength="200"
+      placeholder="Why not take the pawn?"
+      [value]="question()"
+      (input)="question.set($any($event.target).value)"
+    />
+    <button type="submit" class="button" [disabled]="isWaiting()">Ask</button>
+  </form>
+  <p>You can ask {{ left() }} more {{ left() === 1 ? 'question' : 'questions' }} today. The coach only talks about this game.</p>
+}
