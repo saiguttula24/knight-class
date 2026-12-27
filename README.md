@@ -1,6 +1,6 @@
 # Knight Class
 
-To try it, [run it on your own computer](#run-it-on-your-computer).
+**[Try it: knight-class.vercel.app](https://knight-class.vercel.app)**
 
 You paste in a chess game. A chess engine finds the moves that decided it, and an AI agent explains them like a teacher: first a question, then you try the better move on the board, then the answer in plain words.
 
