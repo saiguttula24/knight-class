@@ -25,13 +25,20 @@ describe('an answer that arrives in pieces', () => {
   });
 
   it('reads one event per line, also when a line is cut in the middle', async () => {
-    const events = await all(readEvents(streamOf('{"type":"step","text":"One"}\n{"type":"st', 'ep","text":"Two"}\n')));
+    const events = await all(
+      readEvents(streamOf('{"type":"step","text":"One"}\n{"type":"st', 'ep","text":"Two"}\n')),
+    );
 
-    expect(events).toEqual([{ type: 'step', text: 'One' }, { type: 'step', text: 'Two' }]);
+    expect(events).toEqual([
+      { type: 'step', text: 'One' },
+      { type: 'step', text: 'Two' },
+    ]);
   });
 
   it('reads the last event if the answer does not end with a new line', async () => {
-    expect(await all(readEvents(streamOf('{"type":"step","text":"One"}')))).toEqual([{ type: 'step', text: 'One' }]);
+    expect(await all(readEvents(streamOf('{"type":"step","text":"One"}')))).toEqual([
+      { type: 'step', text: 'One' },
+    ]);
   });
 
   it('keeps letters whole that arrive in two pieces', async () => {

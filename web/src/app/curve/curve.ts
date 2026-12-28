@@ -1,9 +1,27 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import type { Game, MomentFacts } from '../../../../api/src/contract';
 import { MARK_NAME, sayMove, sayStanding } from '../lesson/words';
 import { drawShare, indexAt, placeSigns } from './shape';
 
-const KEYS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -10, PageUp: 10, Home: -1000, End: 1000 };
+const KEYS: Record<string, number> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowDown: -1,
+  ArrowUp: 1,
+  PageDown: -10,
+  PageUp: 10,
+  Home: -1000,
+  End: 1000,
+};
 
 /**
  * Who was winning, position by position: the light part is White's share, the dark part Black's.
@@ -35,7 +53,9 @@ export class Curve {
   protected readonly shape = computed(() => drawShare(this.padded()));
   protected readonly isComplete = computed(() => this.shape().reached === this.positions());
   protected readonly thumb = computed(() => (this.index() / this.positions()) * 100);
-  protected readonly words = computed(() => sayStanding(this.game(), this.index(), this.shares()[this.index()]));
+  protected readonly words = computed(() =>
+    sayStanding(this.game(), this.index(), this.shares()[this.index()]),
+  );
 
   protected readonly signs = computed(() => {
     const [width, moments] = [this.width(), this.moments()];
@@ -51,7 +71,9 @@ export class Curve {
   });
   protected readonly ticks = computed(() => this.moments().map(({ ply }) => ply));
 
-  private readonly padded = computed(() => Array.from({ length: this.positions() }, (_, index) => this.shares()[index]));
+  private readonly padded = computed(() =>
+    Array.from({ length: this.positions() }, (_, index) => this.shares()[index]),
+  );
 
   constructor() {
     queueMicrotask(() => this.measure());

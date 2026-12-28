@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { Chess, type Square } from 'chess.js';
-import { explainWithoutAi, findFacts, readGame, summarizeWithoutAi } from '../../src/chess';
-import type { MomentFacts } from '../../src/contract';
+import { chanceToWin, describeMove, explainWithoutAi, findFacts, readGame, summarizeWithoutAi } from '../../src/chess';
+import { hintOf } from '../../src/chess/lesson/hint';
+import { viewOf } from '../../src/chess/lesson/topic';
+import type { Evaluation, GameMove, MomentFacts } from '../../src/contract';
 import { SAMPLES } from './samples';
 
 const LESSONS = SAMPLES.map(({ name, moves, moments }) => {
@@ -127,6 +129,104 @@ describe('a lesson without AI', () => {
     assert.equal(explainWithoutAi(factsOf('Short', 'Qf6+')).hint, "What is Black's best answer to Qf6+?");
   });
 
+  test('does not name the best move in the hint when the facts are about this move', () => {
+    const { better, ...facts } = factsOf('Short', 'Qf6+');
+    const about = viewOf({ ...facts, better, played: better, move: { ply: facts.ply, ...better.moves[0]! } });
+    assert.equal(hintOf('position', about, 0), 'What would Black like to do next, and which move makes that harder?');
+  });
+
+  test('does not praise a move that has let a bigger chance go', () => {
+    const small = momentIn('5rk1/p3qppp/8/3p4/n7/8/PP3PPP/3Q1RK1 w - - 0 24', [270, 'd1d5 a7a5 d5b3'], [900, 'd1a4 a7a6 f1d1']);
+    assert.match(explainWithoutAi(small).problem, /You are still clearly better, but less than before\.$/);
+  });
+
+  test('does not call it a missed chance if the move wins just as much', () => {
+    const takesToo = momentIn('r5k1/pp2qppp/8/3p4/8/1BN1P3/PP3PPP/3Q2K1 w - - 0 20', [150, 'c3d5 e7d6 e3e4'], [400, 'b3d5 a8d8 d1f3']);
+    const { title, problem } = explainWithoutAi(takesToo);
+    assert.equal(title, 'Part of the advantage is gone');
+    assert.match(problem, /before this move you were clearly better, and now you are a little better\.$/);
+  });
+
+  test('does not call a rook for a knight and a pawn a missed win, because that is a trade', () => {
+    const trade = momentIn('1r4k1/p4ppp/5r2/3N4/8/8/1P3PPP/3R2K1 w - - 0 24', [-400, 'd1d4 g8f8 g2g3 h7h6'], [-100, 'd5f6 g7f6 h2h3 b8b2']);
+    assert.equal(trade.better.material, 'White wins a rook for a knight and a pawn.');
+    assert.equal(explainWithoutAi(trade).title, 'A difficult position gets harder');
+  });
+
+  test('names the new queen in the title, and not the knight that the pawn takes', () => {
+    const { title, better } = explainWithoutAi(momentIn('2n5/1P4k1/8/p7/8/8/5PPP/6K1 w - - 0 40', [-250, 'h2h3 c8a7 g1f1 a5a4'], [1300, 'b7c8q a5a4 c8a6 a4a3']));
+    assert.equal(title, 'A chance to get a new queen');
+    assert.match(better, /You get a new queen and win a knight\.$/);
+  });
+
+  test('does not call it greedy to take something that is taken back at once', () => {
+    const swap = momentIn('r1b3k1/5ppp/1pp5/p7/1P6/4P3/5PPP/R4RK1 w - - 0 20', [40, 'b4a5 b6a5 f1c1 a8b8 c1c6'], [320, 'b4b5 c8b7 b5c6 b7c6']);
+    const { title, problem } = explainWithoutAi(swap);
+    assert.equal(title, 'The advantage is gone');
+    assert.match(problem, /^Black answers bxa5\. .* before this move you were clearly better, and now the game is about equal\.$/);
+  });
+
+  test('names a trick only if the answer brings it, and not one that follows many moves later', () => {
+    const opens = momentIn('r1bqk2r/pp1n1ppp/4p3/3pN3/3P4/3B4/PPP2PPP/R1BQ1RK1 b kq - 0 10', [900, 'f7f6 d1h5 g7g6 e5g6 h7g6 h5h8 d7f8 d3g6 e8d7'], [30, 'd7e5 d4e5 e8g8']);
+    const { title, problem } = explainWithoutAi(opens);
+    assert.equal(title, 'This move costs a rook and two pawns');
+    assert.equal(problem, 'White answers Qh5+. It gives check. After hxg6 comes Qxh8+, which takes your rook. In the end you lose a rook and two pawns and get only a knight for it.');
+    assert.match(explainWithoutAi(factsOf('poisoned', 'Qxb2')).problem, /^White answers Nxd5\. Later comes Nc7\+\. The knight on c7 attacks your king/);
+  });
+
+  test('says why the pupil cannot take back, if the board shows it', () => {
+    const problem = (fen: string, line: string, better: string) => {
+      const loses = fen.includes(' w ') ? -600 : 600;
+      return explainWithoutAi(momentIn(fen, [loses, line], [0, better])).problem;
+    };
+    const pinned = 'r3k2r/pppq1ppp/1bn5/1B6/8/5N2/PPP2PPP/R2Q1RK1 b kq - 0 12';
+    assert.match(problem(pinned, 'b6d4 d1d4 e8c8 d4g7', 'd7d1 f1d1'), / If your knight on c6 takes back, White's bishop on b5 takes your queen on d7\. /);
+    const forked = '2r3k1/pp3ppp/8/3p4/5n2/2N5/PP3PPP/2R3K1 w - - 0 25';
+    assert.match(problem(forked, 'a2a3 c8c3 c1f1 f4e2', 'c3b5 c8c1'), / If your pawn on b2 takes back, Ne2\+ attacks your king on g1 and the rook on c1 at the same time\. /);
+    const mated = '4r1k1/5ppp/4b3/3N4/8/8/P4PPP/3R2K1 w - - 0 25';
+    assert.match(problem(mated, 'a2a3 e6d5 g2g3 d5f3', 'd5c3 e6c4'), / If your rook on d1 takes back, Re1# is checkmate\. /);
+    assert.doesNotMatch(problem(forked, 'a2a3 c8c3 b2c3 f4e2', 'c3b5 c8c1'), /takes back,/);
+  });
+
+  test('says why the opponent cannot take back after the better move', () => {
+    const pinned = '6k1/5ppp/4q3/5p2/4b1P1/8/5P1P/4R1K1 w - - 0 30';
+    const { better } = explainWithoutAi(momentIn(pinned, [-400, 'h2h3 f5g4 h3g4 g7g6'], [-150, 'g4f5 e6c6 f2f3 e4d5']));
+    assert.match(better, /The pawn on g4 takes the pawn on f5\. If Black's bishop on e4 takes back, your rook on e1 takes Black's queen on e6\. /);
+  });
+
+  test('says what follows if the better move does not save the piece in danger either', () => {
+    const pinsTheRook = momentIn('r3k1r1/p2b4/2p2pN1/nB6/3PP3/8/PK4PP/2R4R w q - 0 22', [-145, 'b5c4 g8g6 h2h4'], [145, 'b5e2 g8g6 e2h5 e8f7 h2h4']);
+    const { problem, better } = explainWithoutAi(pinsTheRook);
+    assert.match(problem, /Bc4 does not help it, and Black takes it with Rxg6\./);
+    assert.match(better, /^Be2 was \w+\. If Black takes your knight on g6 with Rxg6, you answer Bh5\. It attacks Black's rook on g6\. You stay a little better\.$/);
+  });
+
+  /** The last of these moves, which begin in any position, and what an engine could have found before and after it */
+  const lastOf = (start: string, line: string, played: Evaluation, better: Evaluation) => {
+    const moves: GameMove[] = [];
+    for (const uci of line.split(' ')) moves.push({ ply: moves.length + 1, ...describeMove(moves.at(-1)?.after ?? start, uci) });
+    const [chanceBefore, chanceAfter] = [better, played].map(({ score }) => chanceToWin(score, moves.at(-1)!.color));
+    const moment = { ply: moves.length, mark: '??' as const, chanceBefore: chanceBefore!, chanceAfter: chanceAfter! };
+    return explainWithoutAi(findFacts({ moves }, moment, played, better));
+  };
+
+  test('does not blame a move for what was lost in the exchange before it', () => {
+    const played = { score: { cp: -539 }, line: ['e8e7', 'a1e1', 'e7d7'], depth: 16 };
+    const better = { score: { mate: 3 }, line: ['b7c8', 'e7d8', 'a1e1', 'e8f8', 'c8d8'], depth: 16 };
+    const { title, problem } = lastOf('2rqk2r/1Q2bppp/3p4/3P4/1pP2P2/1P6/P5PP/R3R1K1 w - - 3 25', 'e1e7 d8e7 b7e7', played, better);
+    assert.equal(title, 'There was a checkmate');
+    assert.equal(problem, 'You could force checkmate, and Qxe7+ lets the chance go. Now Black is clearly better.');
+  });
+
+  test('does not ask to take back if the move takes something bigger', () => {
+    const start = 'r2qkb1r/1pp4p/2n3p1/3bNp1Q/2Bpn3/8/PPPP1PPP/R1B1R1K1 w kq - 0 11';
+    const better = { score: { cp: 260 }, line: ['h5g6', 'e8d7', 'c4d5'], depth: 16 };
+    const takesTheRook = lastOf(start, 'e5g6 h7g6 h5h8', { score: { cp: -160 }, line: ['d5c4', 'f2f3'], depth: 16 }, better);
+    assert.match(takesTheRook.problem, /^Qxh8 misses a chance\. Black's pawn on g6 is attacked by your queen on h5 and not protected\./);
+    const goesAway = lastOf(start, 'e5g6 h7g6 h5h3', { score: { cp: -500 }, line: ['d5c4', 'f2f3'], depth: 16 }, better);
+    assert.match(goesAway.problem, /^Black has just taken your knight with the pawn, and Qh3 does not take back\./);
+  });
+
   test('gives advice that fits the mistake', () => {
     assert.equal(explainWithoutAi(factsOf('Englund', 'Qxb2')).remember, 'Before you take something, ask what your opponent gets for it.');
     assert.equal(explainWithoutAi(factsOf('Englund', 'Bc3')).title, 'The rook has no safe square');
@@ -139,6 +239,16 @@ describe('a lesson without AI', () => {
     assert.equal(told.problem, 'After Qf7 Black has no legal move and is not in check. That is stalemate, and the game is a draw. You were winning before it.');
   });
 });
+
+/** A made-up moment in any position, with lines and scores that an engine could have found */
+function momentIn(fen: string, played: [cp: number, line: string], better: [cp: number, line: string]): MomentFacts {
+  const read = ([cp, line]: [number, string]) => ({ score: { cp }, depth: 16, line: line.split(' ') });
+  const [answer, best] = [read(played), read(better)];
+  const { text, ...move } = describeMove(fen, answer.line[0]!);
+  const [chanceBefore, chanceAfter] = [best, answer].map(({ score }) => chanceToWin(score, move.color));
+  const moment = { ply: 1, mark: '??' as const, chanceBefore: chanceBefore!, chanceAfter: chanceAfter! };
+  return findFacts({ moves: [{ ply: 1, ...move }] }, moment, { ...answer, line: answer.line.slice(1) }, best);
+}
 
 /** A made-up moment: facts can come from any position, not only from a whole game. */
 function stalemate(): MomentFacts {
@@ -171,6 +281,7 @@ describe('every lesson', () => {
       for (const text of texts) {
         assert.match(text, /^\S.{8,440}\S$/);
         assert.doesNotMatch(text, /undefined|NaN| {2}|centipawn|engine score|—|;|!/);
+        assert.doesNotMatch(text, /\bcheck\. It gives check/);
       }
       const [best] = facts.better.moves;
       assert.ok(best && !told.hint.includes(best.san), 'the hint names the move');
@@ -192,18 +303,34 @@ describe('every lesson', () => {
 });
 
 describe('the summary', () => {
-  test('names the moves, what they have in common and one thing to practice', () => {
-    const { summary, practice } = summarizeWithoutAi([factsOf('beginner', 'Nd4')], 'black');
-    assert.equal(summary, 'One move cost you the most: Nd4 on move 9. On that move something on the board needed an answer, and it did not get one. Before move 9 you were a little better.');
+  const summarize = (name: string, ...moves: string[]) => {
+    const moments = moves.map((san) => factsOf(name, san));
+    return summarizeWithoutAi(moments, moments[0]!.move.color);
+  };
+
+  test('of one move says what it changed, and nothing about the rest of the game', () => {
+    const { summary, practice } = summarize('beginner', 'Nd4');
+    assert.equal(summary, 'One move stands out: Nd4 on move 9. Before it you were a little better, and after it White is clearly better. Something on the board needed an answer, and it did not get one.');
     assert.match(practice, /^After every move of your opponent/);
+    assert.equal(summarize('Noah', 'Rb8').summary, 'One small slip stands out: Rb8 on move 14. There was a stronger move, and your position got worse.');
+  });
+
+  test('of several moves says what they have in common, or which one was the worst', () => {
+    assert.equal(
+      summarize('last row', 'Qxb7', 'Bh5', 'h4').summary,
+      'Three moves cost you the most: Qxb7 on move 19, Bh5 on move 20 and h4 on move 38. In two of them your opponent had an answer that wins material. Before move 19 you were winning.',
+    );
+    assert.equal(
+      summarize('Légal', 'g6', 'Bxd1').summary,
+      'Two moves cost you the most: g6 on move 4 and Bxd1 on move 5. The most expensive one was Bxd1. On that move your king was in more danger than it looked. Before move 4 the game was about equal.',
+    );
   });
 
   test('says only what is true for every mistake of its kind', () => {
-    const said = (name: string, san: string) => summarizeWithoutAi([factsOf(name, san)], factsOf(name, san).move.color).summary;
-    assert.match(said('Englund', 'Qxb2'), /On that move there was a stronger move, and your position got worse\./);
-    assert.match(said('fishing pole', 'hxg4'), /On that move there was a stronger move, and your position got worse\./);
-    assert.match(said('castle long', 'Nxe4'), /On that move your opponent had an answer that wins material\./);
-    assert.match(said('Lasker', 'Bxb4'), /On that move something on the board needed an answer, and it did not get one\./);
+    assert.match(summarize('Englund', 'Qxb2').summary, / There was a stronger move, and your position got worse\.$/);
+    assert.match(summarize('fishing pole', 'hxg4').summary, / There was a stronger move, and your position got worse\.$/);
+    assert.match(summarize('castle long', 'Nxe4').summary, / Your opponent had an answer that wins material\.$/);
+    assert.match(summarize('Lasker', 'Bxb4').summary, / Something on the board needed an answer, and it did not get one\.$/);
   });
 
   test('has something to say about a game without mistakes', () => {

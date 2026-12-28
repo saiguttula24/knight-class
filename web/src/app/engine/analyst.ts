@@ -1,7 +1,13 @@
-import { Injectable, signal } from '@angular/core';
-import { chanceToWin, describeLine, describeMove, pickMoments, withHindsight } from '../../../../api/src/chess';
+import { inject, Injectable, signal } from '@angular/core';
+import {
+  chanceToWin,
+  describeLine,
+  describeMove,
+  pickMoments,
+  withHindsight,
+} from '../../../../api/src/chess';
 import type { Evaluation, Game, Line } from '../../../../api/src/contract';
-import { Engine } from './engine';
+import { SharedEngine } from './shared-engine';
 
 export interface Progress {
   /** Positions that have an evaluation */
@@ -25,7 +31,7 @@ const CLEARLY_WON = 90;
 /** Lets the engine look at games and at the moves a pupil tries. */
 @Injectable({ providedIn: 'root' })
 export class Analyst {
-  private readonly engine = new Engine();
+  private readonly engine = inject(SharedEngine);
   private readonly state = signal<Progress | null>(null);
   readonly progress = this.state.asReadonly();
   private latest?: AbortSignal;

@@ -2,32 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Knight Class: which move lost the game?</title>
+    <title>Knight Class: win back the chess games you lost</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Paste a chess game. An engine finds the moves that decided it, and an AI coach explains them like a teacher: first a question, then your own try, then the answer."
+      content="Your lost games from Chess.com or Lichess, right at the moment when you were winning. Play on from there and win them back. No account, no ads."
     />
-    <meta name="theme-color" content="#2c6650" />
+    <meta name="theme-color" content="#773892" />
+    <link
+      rel="preload"
+      href="fonts/besley-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/libre-franklin-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Everybody needs the chess engine after the first king, so it comes while they look at that one. -->
+    <link rel="prefetch" href="engine/stockfish-19-lite-single.wasm" as="fetch" crossorigin />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <link rel="canonical" href="https://knight-class.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Knight Class" />
     <meta property="og:url" content="https://knight-class.vercel.app/" />
-    <meta property="og:title" content="Knight Class: which move lost the game?" />
+    <meta property="og:title" content="Lost a chess game? Win it back." />
     <meta
       property="og:description"
-      content="An engine finds the moves that decided your chess game, and an AI coach explains them like a teacher. Try the first position on the board."
+      content="Play on from the moment when you were winning. This time your king stands up again."
     />
     <meta property="og:image" content="https://knight-class.vercel.app/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A chess board cut into a green page, with one move marked as a mistake" />
+    <meta
+      property="og:image:alt"
+      content="Big squares of a purple chess board with the words: Lost a game? Win it back. On the left the white king lies and the black one stands, on the right it is the other way round."
+    />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <app-root></app-root>
-    <noscript>Knight Class runs a chess engine in your browser, and that needs JavaScript.</noscript>
+    <noscript
+      >Knight Class runs a chess engine in your browser, and that needs JavaScript.</noscript
+    >
   </body>
 </html>

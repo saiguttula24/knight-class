@@ -21,6 +21,7 @@
               [class]="square.target"
               [class.light]="square.isLight"
               [class.last]="square.isLast"
+              [class.glow]="square.isGlowing"
               [class.own]="square.isOwn"
               [class.held]="square.name === held()"
               [class.over]="square.target && square.name === drag()?.over"

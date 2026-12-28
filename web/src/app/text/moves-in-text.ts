@@ -10,7 +10,8 @@ export interface MoveInText {
 }
 export type TextPart = string | MoveInText;
 
-const SAN = /(?:O-O(?:-O)?|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBN])?|[a-h][1-8](?:=[QRBN])?)[+#]?/g;
+const SAN =
+  /(?:O-O(?:-O)?|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBN])?|[a-h][1-8](?:=[QRBN])?)[+#]?/g;
 const PART_OF_A_WORD = /[A-Za-z0-9]/;
 const BARE_SQUARE = /^[a-h][1-8]$/;
 /** "the pawn on e5" names a square, "plays e5" names a move */

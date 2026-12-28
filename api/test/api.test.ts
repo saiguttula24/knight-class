@@ -54,9 +54,9 @@ describe('a lesson', () => {
     assert.deepEqual(types.slice(0, 3), ['step', 'facts', 'step']);
     const end = events.at(-1)!;
     assert.ok(end.type === 'lesson');
-    assert.equal(end.left, 2);
+    assert.equal(end.left, 5);
     assert.deepEqual(end.lesson.moments.map(({ facts, explanation }) => [facts.move.san, facts.better.moves[0]?.san, explanation.by]), [['Nxb6', 'Ne7+', 'coach'], ['h3', 'Re1', 'coach']]);
-    assert.deepEqual(await getStatus(), { available: true, left: { lessons: 2, questions: 10 } });
+    assert.deepEqual(await getStatus(), { available: true, left: { lessons: 5, questions: 10 } });
   });
 
   test('is refused with a reason if the game or the moves make no sense', async () => {
@@ -72,24 +72,24 @@ describe('a lesson', () => {
       assert.ok(response.status >= 400 && response.status < 500, String(message));
       assert.match(await readMessage(response), message);
     }
-    assert.equal((await getStatus()).left.lessons, 3);
+    assert.equal((await getStatus()).left.lessons, 6);
   });
 
   test('is not given for good moves, but counts, because the engine had to work', async () => {
     await start();
     const end = await last(await post('/api/lessons', { ...lesson, plies: [1] }));
     assert.deepEqual(end, { type: 'error', text: 'The engine sees no mistake in these moves, so there is nothing to explain.' });
-    assert.equal((await getStatus()).left.lessons, 2);
+    assert.equal((await getStatus()).left.lessons, 5);
   });
 
-  test('comes three times a day for every visitor', async () => {
+  test('comes six times a day for every visitor', async () => {
     let now = new Date('2026-12-27T20:00:00Z');
     await start({ now: () => now, store: createMemoryStore(() => now) });
-    for (const left of [2, 1, 0]) assert.equal((await last(await post('/api/lessons', lesson)) as { left: number }).left, left);
-    assert.match((await last(await post('/api/lessons', lesson)) as { text: string }).text, /used your 3 lessons for today/);
+    for (const left of [5, 4, 3, 2, 1, 0]) assert.equal((await last(await post('/api/lessons', lesson)) as { left: number }).left, left);
+    assert.match((await last(await post('/api/lessons', lesson)) as { text: string }).text, /used your 6 lessons for today/);
     assert.equal((await last(await post('/api/lessons', lesson, '198.51.100.1'))).type, 'lesson');
     now = new Date('2026-12-28T00:00:01Z');
-    assert.equal((await getStatus()).left.lessons, 3);
+    assert.equal((await getStatus()).left.lessons, 6);
   });
 
   test('does not count if the AI or the engine fails', async () => {
@@ -98,12 +98,12 @@ describe('a lesson', () => {
     assert.ok(events.some(({ type }) => type === 'facts'), 'the visitor still gets the facts');
     assert.match(end.text, /could not finish this lesson\. It does not count/);
     assert.doesNotMatch(JSON.stringify(events), /secret/);
-    assert.equal((await getStatus()).left.lessons, 3);
+    assert.equal((await getStatus()).left.lessons, 6);
     await api.close();
 
     await start({ engine: { evaluate: () => Promise.reject(new Error('The engine files are missing')), close() {} } });
     assert.equal((await last(await post('/api/lessons', lesson))).type, 'error');
-    assert.equal((await getStatus()).left.lessons, 3);
+    assert.equal((await getStatus()).left.lessons, 6);
   });
 
   test('costs nothing more when the visitor leaves', async () => {
@@ -119,7 +119,7 @@ describe('a lesson', () => {
     leave.abort();
     await assert.rejects(response, { name: 'AbortError' });
     if (!signal!.aborted) await once(signal!, 'abort');
-    assert.equal((await getStatus()).left.lessons, 2, 'who leaves has used the lesson');
+    assert.equal((await getStatus()).left.lessons, 5, 'who leaves has used the lesson');
     assert.equal(errors.mock.callCount(), 0);
   });
 });
@@ -148,7 +148,7 @@ describe('the free amount', () => {
   test('stops all lessons when this project has used its share', async () => {
     await start({ createModel: () => async (...request) => ({ ...(await playMode('good').askModel(...request)), units: 600 }) });
     assert.equal((await last(await post('/api/lessons', lesson))).type, 'lesson');
-    assert.deepEqual(await getStatus('198.51.100.1'), { available: false, left: { lessons: 3, questions: 10 } });
+    assert.deepEqual(await getStatus('198.51.100.1'), { available: false, left: { lessons: 6, questions: 10 } });
     const end = await last(await post('/api/questions', question, '198.51.100.1'));
     assert.equal(end.type, 'used-up');
     assert.match((end as { text: string }).text, /midnight UTC/);

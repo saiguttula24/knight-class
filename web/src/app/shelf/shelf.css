@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+/* Every row stands on its own board. The lower edge of a king is the ground, so the boards are drawn exactly there. */
+ul {
+  --board: 4px;
+  --columns: 7;
+  --king: min(88cqi / var(--columns), 4.5rem);
+  --row: calc(var(--king) + 0.7rem + var(--board));
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  background: linear-gradient(to top, var(--ink) var(--board), transparent var(--board)) 0 0 / 100%
+    var(--row);
+}
+.few {
+  --columns: 4;
+  --king: min(80cqi / var(--columns), 9svh, 5rem);
+}
+.many {
+  --columns: 8;
+}
+/* A finger needs 40px. */
+@container (width < 320px) {
+  .many {
+    --columns: 7;
+  }
+}
+@container (width < 280px) {
+  .some,
+  .many {
+    --columns: 6;
+  }
+}
+li button {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--board);
+  border: 0;
+  background: none;
+  font-size: var(--king);
+  line-height: 0;
+}
+@media (hover: hover) {
+  li button:hover {
+    background: color-mix(in srgb, var(--signal) 30%, transparent);
+  }
+}
+li button.chosen {
+  background: var(--signal);
+}
+li button:focus-visible {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--ink);
+}

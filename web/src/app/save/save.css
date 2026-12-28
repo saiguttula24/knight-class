@@ -1,0 +1,88 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 100%;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.story {
+  line-height: 1.3;
+}
+.says {
+  font-size: var(--m);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.stopped {
+  padding-left: 0.6em;
+  border-left: 0.35em solid var(--signal);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+/* The squares can shrink to this size. If there is less room, because the letters are large, the button goes below. */
+app-steps {
+  flex: 1 1 calc(var(--goal) * 1rem + 2.5rem);
+  min-width: 0;
+}
+.button {
+  flex: none;
+  min-width: 7.5rem;
+  padding-inline: 0.5em;
+}
+/* Two ways to go on, when a king was too hard */
+.bar .next {
+  flex: 1;
+}
+.bar:has(.next) {
+  align-items: stretch;
+}
+/* It keeps its place, so that nothing moves when it comes back. */
+.away {
+  visibility: hidden;
+}
+/* A small phone has room for the story of a game or for the move, and the arrow on the board shows the move. */
+@media (max-height: 740px) and (max-aspect-ratio: 6/5), (max-height: 500px) {
+  .story + .says {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+@media (min-aspect-ratio: 6/5) {
+  .says {
+    font-size: var(--l);
+  }
+  .bar {
+    flex-flow: column-reverse nowrap;
+    align-items: stretch;
+    gap: calc(var(--u) * 0.5);
+  }
+  app-steps {
+    flex: none;
+  }
+  .button:not(.next) {
+    align-self: flex-start;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 500px) {
+  .bar {
+    flex-flow: row wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  app-steps {
+    flex: 1 1 calc(var(--goal) * 1rem + 2.5rem);
+  }
+  .button {
+    align-self: auto;
+  }
+}

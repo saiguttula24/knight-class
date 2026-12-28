@@ -1,0 +1,52 @@
+@switch (store.page()) {
+  @case ('missing') {
+    <p>This game is not on your shelf. A game only opens in the browser that knows it.</p>
+    <a class="button next" href="#">{{ hasKings() ? 'To your kings' : 'Save another king' }}</a>
+  }
+  @case ('analysis') {
+    <p class="reading serif">{{ store.reading() }}</p>
+    <p>
+      The engine runs in your browser and looks at every position. Then it picks the moves of
+      {{ pupil() }} that lost the most.
+    </p>
+    @if (store.engineProblem(); as problem) {
+      <p class="says-now" role="alert">{{ problem }}</p>
+    }
+  }
+  @case ('lesson') {
+    @if (store.moments().length > 0) {
+      <nav aria-label="The moments that decided the game">
+        <button
+          type="button"
+          class="stop"
+          aria-label="One step back"
+          [disabled]="store.current() === 0"
+          (click)="store.goTo(store.current() - 1)"
+        >
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1 2 5l5 4z" /></svg>
+        </button>
+        <p class="serif" aria-live="polite">
+          {{
+            store.moment()
+              ? 'Moment ' + (store.current() + 1) + ' of ' + store.moments().length
+              : 'Looking back'
+          }}
+        </p>
+        <button
+          type="button"
+          class="stop"
+          aria-label="One step on"
+          [disabled]="store.isLookingBack()"
+          (click)="store.goTo(store.current() + 1)"
+        >
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="m3 1 5 4-5 4z" /></svg>
+        </button>
+      </nav>
+    }
+    @if (store.moment()) {
+      <app-moment />
+    } @else {
+      <app-recap />
+    }
+  }
+}

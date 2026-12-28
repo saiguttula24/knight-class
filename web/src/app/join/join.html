@@ -1,0 +1,55 @@
+@if (choices().length > 0) {
+  <h2>Which one is you?</h2>
+  <ul class="players">
+    @for (player of choices(); track player.site) {
+      <li>
+        <button type="button" class="button" (click)="choose(player)">
+          {{ sayPlayer(player, now) }}
+        </button>
+      </li>
+    }
+  </ul>
+  <button type="button" class="quiet" (click)="goBack()">None of them</button>
+} @else if (isFirst() && !site()) {
+  <h2>Now one of yours. Where do you play?</h2>
+  <div class="places">
+    <button type="button" class="button" (click)="ask('chess.com')">Chess.com</button>
+    <button type="button" class="button" (click)="ask('lichess')">Lichess</button>
+    <a class="button" href="#play">No account</a>
+  </div>
+  <button type="button" class="quiet" (click)="visit.next()">Save another king first</button>
+} @else {
+  <form (submit)="find($event)">
+    <h2 [class.spoken]="problem()">
+      <label for="player">Your name on {{ place() }}</label>
+    </h2>
+    <p id="player-problem" role="alert">{{ problem() }}</p>
+    <input
+      #field
+      id="player"
+      name="player"
+      autocomplete="username"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      aria-describedby="player-help player-problem"
+      [value]="entry()"
+      (input)="entry.set($any($event.target).value)"
+    />
+    <button type="submit" class="button next" [disabled]="isBusy()">
+      {{ isBusy() ? 'Looking for your games' : 'Find my games' }}
+    </button>
+    <p id="player-help">
+      {{ works() }} Your browser asks {{ site() ? place() : 'both sites' }} directly, and we never
+      see your name.
+    </p>
+  </form>
+  @if (names()) {
+    <p>Your games as {{ names() }} come by themselves. <a href="#about">Is a name wrong?</a></p>
+  }
+  @if (isFirst()) {
+    <button type="button" class="quiet" (click)="goBack()">I play somewhere else</button>
+  } @else {
+    <a class="quiet" href="#play">Play a game here</a>
+  }
+}

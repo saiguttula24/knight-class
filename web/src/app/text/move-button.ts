@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { Line, LineMove } from '../../../../api/src/contract';
-import { LessonStore } from '../lesson/store';
 import { Piece } from '../pieces/piece';
 import { splitSan } from './moves-in-text';
+import { Shown } from './shown';
 
 /**
  * A move inside a text, in figurine notation. Pointing at it or reaching it with the keyboard shows it
@@ -17,11 +17,11 @@ import { splitSan } from './moves-in-text';
       type="button"
       class="move"
       [attr.aria-label]="move().san + '. ' + move().text"
-      [attr.aria-pressed]="isShown()"
+      [attr.aria-pressed]="isPressed()"
       (pointermove)="onPoint($event)"
-      (pointerleave)="store.peek.set(undefined)"
+      (pointerleave)="shown.peek.set(undefined)"
       (focus)="onFocus($event)"
-      (blur)="store.peek.set(undefined)"
+      (blur)="shown.peek.set(undefined)"
       (click)="toggle()"
     >
       @if (figure().piece; as piece) {
@@ -37,9 +37,9 @@ export class MoveButton {
   /** Where the move stands in its line */
   readonly index = input.required<number>();
 
-  protected readonly store = inject(LessonStore);
+  protected readonly shown = inject(Shown);
   protected readonly figure = computed(() => splitSan(this.move().san));
-  protected readonly isShown = computed(() => this.store.isShown(this.line(), this.index()));
+  protected readonly isPressed = computed(() => this.shown.isPressed(this.line(), this.index()));
 
   /**
    * Only a mouse that really moves shows the move. When the page changes under a mouse that rests,
@@ -47,17 +47,18 @@ export class MoveButton {
    */
   protected onPoint(event: PointerEvent): void {
     const hasMoved = event.movementX !== 0 || event.movementY !== 0;
-    if (event.pointerType === 'mouse' && hasMoved && this.store.peek() !== this.move()) this.store.peek.set(this.move());
+    if (event.pointerType === 'mouse' && hasMoved && this.shown.peek() !== this.move())
+      this.shown.peek.set(this.move());
   }
 
   /** A finger that presses the button also focuses it. Only the keyboard should show the move by focus alone. */
   protected onFocus(event: FocusEvent): void {
-    if ((event.target as HTMLElement).matches(':focus-visible')) this.store.peek.set(this.move());
+    if ((event.target as HTMLElement).matches(':focus-visible')) this.shown.peek.set(this.move());
   }
 
   protected toggle(): void {
-    this.store.peek.set(undefined);
-    if (this.isShown()) this.store.showLesson();
-    else this.store.showLine(this.line(), this.index());
+    const isPressed = this.isPressed();
+    this.shown.clear();
+    if (!isPressed) this.shown.press(this.line(), this.index());
   }
 }

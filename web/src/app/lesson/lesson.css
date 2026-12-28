@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+app-moment,
+app-recap {
+  width: 100%;
+}
+.reading {
+  font-size: var(--l);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.stop {
+  display: grid;
+  place-items: center;
+  width: var(--press);
+  height: var(--press);
+  padding: 0;
+  border: 2px solid var(--light);
+  background: none;
+}
+.stop svg {
+  width: 0.7em;
+  height: 0.7em;
+  fill: currentColor;
+}
+.stop:hover:not(:disabled) {
+  background: var(--light);
+  color: var(--ink);
+}
+.stop:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+.stop:disabled svg {
+  opacity: 0.5;
+}

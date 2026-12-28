@@ -22,11 +22,19 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/besley/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "*-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/libre-franklin/files",
+                "output": "fonts"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
+            "styles": ["src/styles.css"],
             "outputPath": {
               "base": "dist",
               "browser": ""

@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100%;
+}
+.now {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: calc(var(--press) + 0.5rem);
+}
+.next {
+  flex: 1;
+}
+.says {
+  flex: 1;
+  font-size: var(--m);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+.search {
+  min-height: 1.5em;
+}

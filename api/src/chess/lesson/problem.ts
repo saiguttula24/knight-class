@@ -5,7 +5,8 @@ import { pinOn } from '../ideas';
 import { compare } from '../material';
 import { purposes } from '../purpose';
 import { NAME, PIECE, capital, pieceOn, pieces, times } from '../words';
-import { from, join, lastOf, mateStory, mover, standing, to, victim, wasStanding, type Sentences } from './phrases';
+import { from, join, lastOf, mateStory, mover, standing, to, victim, victimOn, wasStanding, type Sentences } from './phrases';
+import { whyNotTakeBack } from './take-back';
 import type { Told, Topic, View } from './topic';
 
 /** Why the move of the game was a mistake */
@@ -13,7 +14,8 @@ export function problemOf(topic: Topic, view: View): Sentences {
   const { facts: { move: { san }, chanceBefore, chanceAfter }, me, enemy: color, better, board, move, answer } = view;
   const enemy = NAME[color];
   const reply = answer?.move.san ?? '';
-  const loss = join([laterTrick(view), lossWords(view)]);
+  const noTakingBack = answer && whyNotTakeBack(answer, view.played.study.steps.slice(2), me);
+  const loss = join([noTakingBack, laterTrick(view), lossWords(view)]);
   const takes = `${enemy} takes it with ${reply}.`;
   switch (topic) {
     case 'stalemate':
@@ -28,11 +30,11 @@ export function problemOf(topic: Topic, view: View): Sentences {
     case 'unsafe-square':
       return [move && `On ${to(move)} your ${mover(move)} ${whyInDanger(move.after, move.to, me)}. ${takes}`, loss];
     case 'bad-trade':
-      return [`You take the ${victim(move)} on ${to(move)}, but ${enemy} takes back with ${reply}.`, brokenPin(view), loss];
+      return [`You take the ${victimOn(move)}, but ${enemy} takes back with ${reply}.`, brokenPin(view), loss];
     case 'left-post':
-      return [`Your ${mover(move)} on ${from(move)} protected the ${victim(answer)} on ${to(answer)}. After ${san} it does not do that any more, and ${takes}`, loss];
+      return [`Your ${mover(move)} on ${from(move)} protected the ${victimOn(answer)}. After ${san} it does not do that any more, and ${takes}`, loss];
     case 'opened-line':
-      return [`Your ${mover(move)} leaves ${from(move)} and opens the line from ${enemy}'s ${mover(answer)} to your ${victim(answer)} on ${to(answer)}. ${takes}`, loss];
+      return [`Your ${mover(move)} leaves ${from(move)} and opens the line from ${enemy}'s ${mover(answer)} to your ${victimOn(answer)}. ${takes}`, loss];
     case 'doubtful-gain':
       return [`${san} looks good if you only count the pieces.`, `But ${enemy} answers ${reply}${checksOf(view)}, and ${standing(chanceAfter, me)}.`];
     case 'missed-mate':
@@ -44,7 +46,7 @@ export function problemOf(topic: Topic, view: View): Sentences {
     case 'position':
       return [...replyStory(view), change(view)];
     default:
-      return [...tacticStory(view, topic), lossWords(view)];
+      return [...tacticStory(view, topic), noTakingBack, lossWords(view)];
   }
 }
 
@@ -93,9 +95,10 @@ function tacticStory(view: View, topic: Topic): Sentences {
   if (!found || !step) return [...replyStory(view), biggestCapture(view.played, enemy, 'your')];
   const next = steps[found.at + 2];
   const isCheck = topic === 'discovered-attack' && step.move.san.endsWith('+') && next?.captured;
+  const isNext = found.at === 3;
   return [
-    found.at === 1 ? `${NAME[enemy]} answers ${reply}.`
-      : `After ${facts.move.san} ${NAME[enemy]} answers ${reply}, and ${steps[found.at - 1]?.move.san} is met by ${step.move.san}.`,
+    isNext ? `After ${facts.move.san} ${NAME[enemy]} answers ${reply}, and ${steps[2]?.move.san} is met by ${step.move.san}.` : `${NAME[enemy]} answers ${reply}.`,
+    found.at > 3 && `Later comes ${step.move.san}.`,
     found.text,
     isCheck && `You have to answer the check, and then ${next.move.san} takes your ${victim(next)}.`,
   ];
@@ -131,7 +134,9 @@ function chanceGone({ answer, better, enemy, facts, played, me }: View): string 
 
 function stillOrNow({ chanceBefore, chanceAfter }: MomentFacts, me: Color): string {
   const now = standing(chanceAfter, me);
-  return now === standing(chanceBefore, me) ? `${capital(now.replace(/ (are|is) /, ' $1 still '))}.` : `Now ${now}.`;
+  const still = capital(now.replace(/ (are|is) /, ' $1 still '));
+  if (now === standing(chanceBefore, me)) return `${still}.`;
+  return now.startsWith('you are') ? `${still}, but less than before.` : `Now ${now}.`;
 }
 
 function checksOf({ played, enemy }: View): string {

@@ -154,6 +154,12 @@ describe('counting material', () => {
     assert.deepEqual([queenSacrifice.material, queenSacrifice.ideas], [undefined, []]);
   });
 
+  test('believes in it when the winner is far ahead, although the score grows more slowly than the count', () => {
+    const freeQueen = line('r4k2/1pp2p2/p2b1p2/3P4/b6p/P4P1P/1qP1NP2/1R1Q1R1K w - - 0 21', 'b1b2 a4d7 b2b7 d7h3 f1e1 a8e8', 760);
+    assert.equal(freeQueen.material, 'White wins a queen.');
+    assert.equal(text(freeQueen, 'hanging-piece'), "Black's queen on b2 is attacked by White's rook on b1 and not protected.");
+  });
+
   test('ends the line where everything is settled', () => {
     const long = line('4k3/pppppppp/8/3n4/8/8/PPPPPPPP/3RK3 w - - 0 1', 'c2c4 d5b4 a2a3 b4c6 b2b4 a7a6 d2d4 e7e6 e2e3 f7f5 g2g3 g7g6 h2h3 h7h6', 100);
     assert.ok(long.moves.length <= 6);

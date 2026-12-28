@@ -13,7 +13,13 @@ import { drawParts, findMoves } from './moves-in-text';
       @if ('text' in part) {
         <span>{{ part.text }}</span>
       } @else {
-        <span class="keep"><app-move [move]="part.found.move" [line]="part.found.line" [index]="part.found.index" />{{ part.tail }}</span>
+        <span class="keep"
+          ><app-move
+            [move]="part.found.move"
+            [line]="part.found.line"
+            [index]="part.found.index"
+          />{{ part.tail }}</span
+        >
       }
     }
   `,

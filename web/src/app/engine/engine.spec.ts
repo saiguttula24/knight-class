@@ -15,10 +15,14 @@ class FakeWorker {
     if (command === 'stop') this.finish(1);
   }
   finish(cp: number): void {
-    this.onmessage?.({
-      data: `info depth 12 seldepth 16 multipv 1 score cp ${cp} nodes 12466 nps 593619 hashfull 3 time 21 pv e2e4 e7e5`,
-    });
+    this.say(1, cp, 'e2e4 e7e5');
     this.onmessage?.({ data: 'bestmove e2e4 ponder e7e5' });
+  }
+  /** What the engine thinks of the best move, the second best and so on */
+  say(rank: number, cp: number, line: string): void {
+    this.onmessage?.({
+      data: `info depth 12 seldepth 16 multipv ${rank} score cp ${cp} nodes 12466 nps 593619 hashfull 3 time 21 pv ${line}`,
+    });
   }
   crash(): void {
     this.onerror?.({ message: 'RuntimeError: unreachable', preventDefault: () => {} });
@@ -67,6 +71,53 @@ describe('Engine', () => {
       { cp: 30 },
       { cp: -30 },
     ]);
+  });
+
+  it('compares several moves, the best one first', async () => {
+    const { engine, workers } = setUp();
+    const answer = engine.compare(START, { depth: 3, lines: 2, time: 300 });
+    await settle();
+    expect(workers[0].heard).toEqual([
+      'setoption name MultiPV value 2',
+      `position fen ${START}`,
+      'go depth 3 movetime 300',
+    ]);
+    workers[0].say(1, 30, 'd2d4 d7d5');
+    workers[0].say(2, 20, 'g1f3 g8f6');
+    workers[0].say(2, 25, 'c2c4 c7c5');
+    workers[0].finish(35);
+    expect((await answer).map(({ score, line }) => [score, line[0]])).toEqual([
+      [{ cp: 35 }, 'e2e4'],
+      [{ cp: 25 }, 'c2c4'],
+    ]);
+  });
+
+  it('goes back to one line after that, also after a crash', async () => {
+    const { engine, workers } = setUp();
+    void engine.compare(START, { depth: 3, lines: 2 });
+    void engine.evaluate(AFTER_E4, { depth: 12, time: 300 });
+    await settle();
+    workers[0].finish(30);
+    await settle();
+    expect(workers[0].heard.slice(-3)).toEqual([
+      'setoption name MultiPV value 1',
+      `position fen ${AFTER_E4}`,
+      'go depth 12 movetime 300',
+    ]);
+    workers[0].crash();
+    await settle();
+    expect(workers[1].heard).toEqual([`position fen ${AFTER_E4}`, 'go depth 12 movetime 300']);
+  });
+
+  it('forgets earlier searches only when it is asked to', async () => {
+    const { engine, workers } = setUp();
+    void engine.compare(START, { depth: 1, lines: 1, isFresh: true });
+    await settle();
+    expect(workers[0].heard[0]).toBe('ucinewgame');
+    workers[0].finish(30);
+    void engine.evaluate(START, { depth: 12 });
+    await settle();
+    expect(workers[0].heard.filter((line) => line === 'ucinewgame')).toHaveLength(1);
   });
 
   it('stops a cancelled search and goes on with the next question', async () => {

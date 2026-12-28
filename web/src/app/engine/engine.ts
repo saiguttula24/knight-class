@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js';
 import type { Evaluation } from '../../../../api/src/contract';
-import { readInfo } from './uci';
+import { readInfo, readRank } from './uci';
 
 const PROGRAM = '/engine/stockfish-19-lite-single.js';
 const NETWORK = '/engine/stockfish-19-lite-single.wasm';
@@ -17,21 +17,40 @@ export interface SearchOptions {
   signal?: AbortSignal;
 }
 
+export interface CompareOptions extends SearchOptions {
+  /** How many moves, at most */
+  lines: number;
+  /** True to forget all earlier searches first. Without that, a shallow search knows what a deep one has found. */
+  isFresh?: boolean;
+}
+
 /** Stockfish in a worker. It starts with the first question and answers one question after the other. */
 export class Engine {
   private worker?: Promise<Worker>;
+  /** What the worker was told last, 1 is the default of Stockfish */
+  private lines = 1;
   private previous: Promise<unknown> = Promise.resolve();
   private readonly closing = new AbortController();
 
   constructor(private readonly start = startStockfish) {}
 
   /** Score and best play for a position, from White's side. */
-  evaluate(fen: string, { depth, time = 5000, signal }: SearchOptions): Promise<Evaluation> {
+  async evaluate(fen: string, options: SearchOptions): Promise<Evaluation> {
+    const [best] = await this.compare(fen, { ...options, lines: 1 });
+    return best;
+  }
+
+  /** The best moves of a position, each with its score and what follows, the strongest first. */
+  compare(fen: string, options: CompareOptions): Promise<Evaluation[]> {
     const end = evaluateEnd(fen);
-    if (end) return Promise.resolve(end);
-    const cancelled = AbortSignal.any([this.closing.signal, ...(signal ? [signal] : [])]);
+    if (end) return Promise.resolve([end]);
+    const { time = 5000, isFresh = false } = options;
+    const signal = AbortSignal.any([
+      this.closing.signal,
+      ...(options.signal ? [options.signal] : []),
+    ]);
     const turn = this.previous.then(() =>
-      this.searchTwice(fen, { depth, time, signal: cancelled }),
+      this.searchTwice(fen, { ...options, time, isFresh, signal }),
     );
     this.previous = turn.catch(() => {});
     return turn;
@@ -43,7 +62,7 @@ export class Engine {
   }
 
   /** A crash can have many reasons on a small device. A fresh engine gets one more chance. */
-  private async searchTwice(fen: string, options: Required<SearchOptions>): Promise<Evaluation> {
+  private async searchTwice(fen: string, options: Required<CompareOptions>): Promise<Evaluation[]> {
     try {
       return await this.search(fen, options);
     } catch (error) {
@@ -57,35 +76,52 @@ export class Engine {
     }
   }
 
-  private async search(fen: string, options: Required<SearchOptions>): Promise<Evaluation> {
+  private async search(fen: string, options: Required<CompareOptions>): Promise<Evaluation[]> {
     const { depth, time, signal } = options;
     signal.throwIfAborted();
     try {
       this.worker ??= this.start();
       const worker = await this.worker;
       signal.throwIfAborted();
-      let evaluation: Evaluation | undefined;
+      const found: Evaluation[] = [];
       const stop = () => worker.postMessage('stop');
       signal.addEventListener('abort', stop, { once: true });
       await ask(worker, {
-        commands: [`position fen ${fen}`, `go depth ${depth} movetime ${time}`],
+        commands: [
+          ...this.setUp(options),
+          `position fen ${fen}`,
+          `go depth ${depth} movetime ${time}`,
+        ],
         last: 'bestmove',
         patience: time + PATIENCE,
-        onLine: (line) => (evaluation = readInfo(line, fen) ?? evaluation),
+        onLine: (line) => {
+          const evaluation = readInfo(line, fen);
+          if (evaluation) found[readRank(line) - 1] = evaluation;
+        },
       });
       signal.removeEventListener('abort', stop);
       signal.throwIfAborted();
-      if (!evaluation) throw new Error(`No answer for ${fen}`);
-      return evaluation;
+      if (!found[0]) throw new Error(`No answer for ${fen}`);
+      return found;
     } catch (error) {
       if (!signal.aborted) this.forgetWorker();
       throw error;
     }
   }
 
+  private setUp({ lines, isFresh }: Required<CompareOptions>): string[] {
+    const isNew = lines !== this.lines;
+    this.lines = lines;
+    return [
+      ...(isFresh ? ['ucinewgame'] : []),
+      ...(isNew ? [`setoption name MultiPV value ${lines}`] : []),
+    ];
+  }
+
   private forgetWorker(): void {
     this.worker?.then((worker) => worker.terminate()).catch(() => {});
     this.worker = undefined;
+    this.lines = 1;
   }
 }
 

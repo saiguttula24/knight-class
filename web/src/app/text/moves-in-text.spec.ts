@@ -20,7 +20,9 @@ const line = (kind: Line['kind'], ...sans: string[]): Line => ({
 const played = line('played', 'Qxb2', 'Rb1', 'Qa3', 'Nb5');
 const better = line('better', 'Nf6', 'e5', 'dxe5', 'O-O');
 const sansOf = (text: string, lines = [played, better]) =>
-  findMoves(text, lines).filter((part): part is MoveInText => typeof part !== 'string').map((part) => part.move.san);
+  findMoves(text, lines)
+    .filter((part): part is MoveInText => typeof part !== 'string')
+    .map((part) => part.move.san);
 
 describe('moves in a text', () => {
   it('finds a move and keeps the words around it', () => {
@@ -32,7 +34,9 @@ describe('moves in a text', () => {
   });
 
   it('gives a text without moves back in one piece', () => {
-    expect(findMoves('Count the defenders first.', [played])).toEqual(['Count the defenders first.']);
+    expect(findMoves('Count the defenders first.', [played])).toEqual([
+      'Count the defenders first.',
+    ]);
   });
 
   it('leaves a move alone that no line of the engine has', () => {
@@ -44,7 +48,12 @@ describe('moves in a text', () => {
   });
 
   it('reads captures by pawns, pawn moves and castling', () => {
-    expect(sansOf('Black plays Nf6, and after e5 comes dxe5 and then O-O.')).toEqual(['Nf6', 'e5', 'dxe5', 'O-O']);
+    expect(sansOf('Black plays Nf6, and after e5 comes dxe5 and then O-O.')).toEqual([
+      'Nf6',
+      'e5',
+      'dxe5',
+      'O-O',
+    ]);
   });
 
   it('does not take a square for a move', () => {
@@ -79,11 +88,20 @@ describe('drawing a text', () => {
   it('keeps the full stop after a move with the move, so no line starts with it', () => {
     const drawn = drawParts(findMoves('Better is Nf6. Then e5, and White is fine.', [better]));
 
-    expect(drawn).toMatchObject([{ text: 'Better is ' }, { tail: '.' }, { text: ' Then ' }, { tail: ',' }, { text: ' and White is fine.' }]);
+    expect(drawn).toMatchObject([
+      { text: 'Better is ' },
+      { tail: '.' },
+      { text: ' Then ' },
+      { tail: ',' },
+      { text: ' and White is fine.' },
+    ]);
   });
 
   it('adds nothing to a move that words follow', () => {
-    expect(drawParts(findMoves('Nf6 wins.', [better]))).toMatchObject([{ tail: '' }, { text: ' wins.' }]);
+    expect(drawParts(findMoves('Nf6 wins.', [better]))).toMatchObject([
+      { tail: '' },
+      { text: ' wins.' },
+    ]);
   });
 });
 

@@ -70,5 +70,7 @@ function quietHint({ best, me, enemy, facts, board }: View): string {
   if (purpose?.aim === 'attacks') return `Which of ${name}'s pieces can you attack, so that ${name} has to react?`;
   if (purpose?.aim === 'develops' && atHome > 1) return 'Which of your knights and bishops still stand at home? Bring out the one that helps most.';
   if (purpose?.aim === 'castles') return 'How safe is your king in the middle?';
+  // Without a mistake, the move of the facts is the best one, and its name would give it away.
+  if (best?.move.uci === facts.move.uci) return `What would ${name} like to do next, and which move makes that harder?`;
   return `What is ${name}'s best answer to ${facts.move.san}?`;
 }

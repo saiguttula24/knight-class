@@ -1,0 +1,23 @@
+:host {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+section {
+  display: grid;
+  gap: 0.6em;
+  justify-items: start;
+  max-width: 38rem;
+}
+h2 {
+  font-size: var(--m);
+  line-height: 1.25;
+}
+a {
+  font-weight: 600;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}

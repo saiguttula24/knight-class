@@ -1,0 +1,44 @@
+<div class="story" [class.spoken]="hasWon()">
+  @if (playing.fallen()) {
+    <app-king state="down" arriving [color]="playing.side()" />
+  }
+  <p class="serif" aria-live="polite">{{ says() }}</p>
+</div>
+
+@if (isOver()) {
+  @if (playing.fallen(); as fallen) {
+    @if (fallen.state === 'ready') {
+      <button type="button" class="button next" (click)="save(fallen.id)">Save the king</button>
+    } @else if (fallen.state === 'nothing') {
+      <button type="button" class="button next" (click)="playing.again()">Play again</button>
+    }
+  } @else if (isSaid()) {
+    @if (stronger(); as stronger) {
+      <button type="button" class="button next" (click)="playing.again(stronger.level)">
+        Play somebody stronger
+      </button>
+    }
+    <button type="button" class="button" [class.next]="!stronger()" (click)="playing.again()">
+      Play again
+    </button>
+  }
+} @else if (playing.hasBegun()) {
+  <button type="button" class="quiet" (click)="playing.giveUp()">Give up</button>
+} @else {
+  <fieldset>
+    <legend>How strong is your opponent?</legend>
+    <div class="levels">
+      @for (one of LEVELS; track one.level) {
+        <button
+          type="button"
+          class="button"
+          [class.chosen]="one.level === playing.level()"
+          [attr.aria-pressed]="one.level === playing.level()"
+          (click)="playing.begin(one.level)"
+        >
+          {{ one.name }}
+        </button>
+      }
+    </div>
+  </fieldset>
+}

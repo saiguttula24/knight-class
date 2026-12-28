@@ -55,7 +55,8 @@ function countUnits(model: string, inputTokens: number, outputTokens: number): n
   return (inputTokens * input + outputTokens * output) / 1e6;
 }
 
-const USED_UP = /\b3036\b/;
+/** Cloudflare has used both codes for it */
+const USED_UP = /\b(?:3036|4006)\b/;
 // A lesson has about 800. More than enough, because an answer that is cut off in the middle would be useless.
 const MAX_TOKENS = 2500;
 const TIMEOUT = 45 * 1000;

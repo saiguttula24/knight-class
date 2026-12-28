@@ -115,6 +115,15 @@ describe('a text that is no game', () => {
     const dance = Array.from({ length: 80 }, () => 'Nf3 Nf6 Ng1 Ng8').join(' ');
     assert.match(complaint(() => readGame(dance)), /too long\. Up to 150 moves/);
   });
+
+  test('is done with a text of any length in a moment', () => {
+    const started = performance.now();
+    assert.match(complaint(() => readGame('Nf3 Nf6 Ng1 Ng8 '.repeat(100_000))), /too long/);
+    for (const sign of ['<', 'x', '\\"', ' ']) assert.equal(sans(`[White "${sign.repeat(100_000)}"] 1. e4 e5`), 'e4 e5');
+    for (const sign of ['n', '(', '[', 'n/']) assert.match(complaint(() => readGame(sign.repeat(100_000))), /no moves|single position/);
+    // Less than 200 on a laptop. Tests also run on busy build machines.
+    assert.ok(performance.now() - started < 2000);
+  });
 });
 
 describe('a game from UCI moves', () => {

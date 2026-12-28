@@ -28,6 +28,15 @@ export function purposes(step: Step, me: Color, next?: Step): Purpose[] {
   return all.flatMap(([aim, text]) => (text ? [{ aim, text }] : []));
 }
 
+/** The words of a move and what it is good for, without saying twice that it is check or what it takes */
+export function tellMove(step: Step, me: Color, next?: Step): string[] {
+  const found = purposes(step, me, next);
+  const isTold = found.some(({ aim }) => aim === 'trades' || (aim === 'stops-mate' && step.captured));
+  if (isTold) return found.map(({ text }) => text);
+  const reasons = found.map(({ text }) => text.replace('gives check and attacks', 'attacks'));
+  return [step.move.text, ...reasons.filter((text) => text !== 'It gives check.')];
+}
+
 function stopsMate({ move, color, to, before, after }: Step, me: Color): string | undefined {
   const enemy = other(color);
   const threat = mateInOne(move.before, enemy);

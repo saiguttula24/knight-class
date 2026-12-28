@@ -1,0 +1,43 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.story {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+app-king {
+  font-size: min(6rem, 12svh);
+}
+/* In a narrow column the words go below the king. */
+.story p {
+  flex: 1 1 11rem;
+  font-size: var(--l);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.coach {
+  max-width: 40em;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+/* A small phone has no room for more than the story. */
+@media (max-height: 740px) and (max-aspect-ratio: 6/5), (max-height: 500px) {
+  .coach {
+    display: none;
+  }
+}
+@media (max-width: 350px), (max-height: 640px) and (max-aspect-ratio: 6/5) {
+  .story p {
+    font-size: var(--m);
+  }
+}

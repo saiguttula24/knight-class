@@ -8,7 +8,7 @@
 }
 :host(.black) {
   --body: var(--ink);
-  --line: color-mix(in srgb, var(--light) 62%, var(--ink));
+  --line: color-mix(in srgb, var(--light) 76%, var(--ink));
 }
 :host(.large) {
   width: 1em;
@@ -43,5 +43,5 @@ svg {
   paint-order: normal;
 }
 :host(.black.large) .outline {
-  stroke-width: 1.8;
+  stroke-width: 2.4;
 }

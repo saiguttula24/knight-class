@@ -5,11 +5,13 @@
 //   npm run evals -- --all                   all four lessons and all questions
 //   npm run evals -- --all --save            also keeps every lesson without a mistake as the example on the website
 //   npm run evals -- --lessons               without the questions, or --questions without the lessons
+//   npm run evals -- --single                only the most expensive move of every lesson, like a king that asks for one move
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { teach } from '../src/agent/lesson';
 import { createModel, isModelAvailable, type AskModel } from '../src/agent/model';
 import { answerQuestion } from '../src/agent/question';
+import { getLoss } from '../src/agent/study';
 import { readGame } from '../src/chess';
 import type { ExampleWithLesson } from '../src/contract';
 import { createEngine } from '../src/engine';
@@ -18,7 +20,7 @@ import { saveRecording } from '../scripts/record';
 import { gradeAnswer, gradeLesson, questions } from './grade';
 
 const options = process.argv.slice(2);
-const names = options.filter((option) => !option.startsWith('--')), isAll = options.includes('--all');
+const names = options.filter((option) => !option.startsWith('--')), isAll = options.includes('--all'), isSingle = options.includes('--single');
 const unknown = names.filter((name) => !getExample(name));
 const lessons = options.includes('--questions') ? [] : isAll ? getExamples().map(({ id }) => id) : names.length > 0 ? names : ['knight-forks', 'opera-1858'];
 const asked = options.includes('--lessons') ? [] : isAll ? questions : names.length > 0 ? questions.filter(({ example }) => names.includes(example)) : [0, 2, 3, 4].map((index) => questions[index]!);
@@ -52,8 +54,9 @@ function save(name: string, result: object): void {
 
 async function runLesson({ id, title, pgn, side, evaluations, lesson: { moments } }: ExampleWithLesson): Promise<void> {
   console.log(`\n=== ${title}`);
-  const start = Date.now(), game = readGame(pgn);
-  const { lesson, usage } = await teach({ game, side, facts: moments.map(({ facts }) => facts), engine, askModel: createTalkativeModel(), onStep });
+  const start = Date.now(), game = readGame(pgn), all = moments.map(({ facts }) => facts);
+  const chosen = isSingle ? [...all].sort((a, b) => getLoss(b) - getLoss(a)).slice(0, 1) : all;
+  const { lesson, usage } = await teach({ game, side, facts: chosen, engine, askModel: createTalkativeModel(), onStep });
   for (const { facts, explanation: { title: name, hint, problem, better, remember, tried, by } } of lesson.moments) {
     console.log(`\n  ${facts.move.san}${facts.mark} ${name} (${by})\n    ${[hint, problem, better, remember, ...tried.map(({ moves: [move], material = 'checkmate' }) => `What about ${move?.san}? ${material}`)].join('\n    ')}`);
   }
@@ -61,8 +64,8 @@ async function runLesson({ id, title, pgn, side, evaluations, lesson: { moments 
   printRemoved(lesson.removed);
   const wrong = gradeLesson(game, lesson);
   printGrade(wrong, usage, start);
-  save(id, lesson);
-  if (options.includes('--save') && wrong.length === 0) saveRecording(id, { evaluations, lesson });
+  save(isSingle ? `${id}-single` : id, lesson);
+  if (options.includes('--save') && !isSingle && wrong.length === 0) saveRecording(id, { evaluations, lesson });
 }
 
 async function runQuestion(index: number): Promise<void> {

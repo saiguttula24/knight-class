@@ -1,11 +1,7 @@
 :host {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(var(--u) / 4);
-}
-h2 {
-  outline: none;
-  box-shadow: none;
+  gap: 1.25rem;
 }
 .practice {
   font-size: var(--m);
@@ -15,8 +11,8 @@ h2 {
 .agent {
   display: grid;
   gap: 0.6em;
-  margin-top: calc(var(--u) / 4);
-  padding-top: calc(var(--u) / 4);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 2px solid var(--light);
 }
 .agent h4 {
@@ -33,14 +29,8 @@ h2 {
 }
 .sheet li {
   display: grid;
-  grid-template-columns: max(2.25rem, calc(var(--u) / 2)) minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
 }
 .margin {
   font-weight: 700;
-}
-.ways {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) / 4);
-  margin-top: calc(var(--u) / 4);
 }

@@ -1,7 +1,8 @@
 import type { Color, Idea, Line, MomentFacts } from '../../contract';
-import { attackers, bestExchange, nameOf, other, reach, VALUE, type Board, type Kind } from '../board';
+import { attackers, bestExchange, captureGain, movesFrom, nameOf, other, reach, VALUE, type Board, type Kind } from '../board';
 import { mateInOne, piecesInDanger } from '../danger';
 import { findIdeas, type Found } from '../ideas';
+import { whiteGain } from '../material';
 import { studyAgain, type Step, type Study } from '../study';
 import { PIECE } from '../words';
 
@@ -72,6 +73,16 @@ const kindNamed = (name?: string): Kind | undefined => (Object.keys(PIECE) as Ki
 
 const has = (told: Told, idea: Idea): boolean => told.ideas.some((found) => found.idea === idea);
 
+/** What one side wins in a line, in pawns. Negative if it loses something. */
+export const gainOf = ({ study: { trade } }: Told, side: Color): number => (trade ? whiteGain(trade) * (side === 'white' ? 1 : -1) : 0);
+
+/** Whether the better move wins more than the move of the pupil. A rook for a knight and a pawn is a trade and no win. */
+export function isWinMissed({ better, played, me }: View): boolean {
+  const gain = gainOf(better, me);
+  const isTrade = gain < 2 && /knight|bishop|rook|queen/.test(better.result?.paid ?? '');
+  return !isTrade && gain > Math.max(0, gainOf(played, me));
+}
+
 export function topicOf(view: View): Topic {
   const { facts, me, enemy, played, better, justLost, best, move } = view;
   if (/Stalemate/.test(facts.played.moves[0]?.text ?? '')) return 'stalemate';
@@ -79,29 +90,52 @@ export function topicOf(view: View): Topic {
     if (view.answer && mateInOne(facts.move.before, enemy)?.san === view.answer.move.san) return 'ignored-mate';
     return has(played, 'back-rank') ? 'back-rank' : 'allowed-mate';
   }
-  const loss = played.result?.winner === enemy || played.study.open === enemy ? lossOf(view) : undefined;
-  const couldTakeBack = justLost && best && nameOf(best.to) === justLost.on && move && nameOf(move.to) !== justLost.on;
+  const loss = isLosing(view) ? lossOf(view) : undefined;
+  const couldTakeBack = justLost && best && nameOf(best.to) === justLost.on && move && nameOf(move.to) !== justLost.on && !takesMore(view);
   if (couldTakeBack && better.mateBy !== me) {
     const costOfTheMove = loss === 'unsafe-square' || loss === 'bad-trade' ? bestExchange(move.after, move.to, enemy) : 0;
     if (costOfTheMove <= bestExchange(view.board, best.to, me)) return 'no-take-back';
   }
   if (loss) return loss;
   if (better.mateBy === me) return 'missed-mate';
-  if (better.result?.winner === me) return 'missed-win';
+  if (isWinMissed(view)) return 'missed-win';
   return isGreedy(view) ? 'doubtful-gain' : 'position';
 }
 
-/** The pupil took something, is ahead by the count, and stands worse all the same. */
-function isGreedy({ played: { study }, move, justLost, me }: View): boolean {
-  if (study.doubtful !== me || !move?.captured) return false;
+/** In the middle of an exchange, the result also counts what was gone before the move. An even trade after that costs nothing. */
+function isLosing({ played, enemy, move, answer }: View): boolean {
+  const isEvenTrade = move && answer?.to === move.to && gainOf(played, enemy) <= 0;
+  return played.study.open === enemy || (played.result?.winner === enemy && !isEvenTrade);
+}
+
+/** Taking something bigger is as good as taking back, unless the piece that has just taken goes on. */
+const takesMore = ({ move, answer, justLost }: View): boolean =>
+  !!move?.captured && !!answer && !!justLost && VALUE[move.captured] > VALUE[justLost.piece] && nameOf(answer.from) !== justLost.on;
+
+/** The pupil wins something with the move, is ahead by the count, and stands worse all the same. */
+function isGreedy({ played: { study }, board, move, justLost, me }: View): boolean {
+  if (study.doubtful !== me || !move?.captured || captureGain(board, move.from, move.to) <= 0) return false;
   return justLost?.on !== nameOf(move.to) || VALUE[move.captured] > VALUE[justLost.piece];
+}
+
+const TACTICS = ['fork', 'skewer', 'discovered-attack', 'pin', 'removes-defender', 'promotion'] as const;
+/** The place in the line of the second move after the answer */
+const SOON = 3;
+
+/** An idea that comes late in the line is only the reason if the answer threatens it already. */
+function isComing({ study: { steps }, ideas }: Told, idea: Idea): boolean {
+  const found = ideas.find((one) => one.idea === idea);
+  const [, answer] = steps, step = found && steps[found.at];
+  if (!answer || !step) return false;
+  const isThreatened = movesFrom(answer.after, step.from).includes(step.to) && answer.after[step.to]?.kind === step.captured;
+  return found.at <= SOON || isThreatened;
 }
 
 /** The first reason that explains the loss, from the simple ones to the tactics */
 function lossOf(view: View): Topic {
   const { played, move, answer, enemy, me, board } = view;
   if (!move || !answer) return 'lost-material';
-  if (has(played, 'trapped-piece')) return 'trapped-piece';
+  if (isComing(played, 'trapped-piece')) return 'trapped-piece';
   if (answer.to === move.to) {
     const isTakenForLess = bestExchange(move.after, move.to, enemy) > (move.captured ? VALUE[move.captured] : 0);
     if (isTakenForLess) return move.captured ? 'bad-trade' : 'unsafe-square';
@@ -113,8 +147,7 @@ function lossOf(view: View): Topic {
     if (wasSafe && reach(board, move.from).includes(answer.to) && !reach(move.after, move.to).includes(answer.to)) return 'left-post';
     if (isNewTaker) return 'opened-line';
   }
-  const tactic = (['fork', 'skewer', 'discovered-attack', 'pin', 'removes-defender', 'promotion'] as const).find((idea) => has(played, idea));
-  return tactic ?? 'lost-material';
+  return TACTICS.find((idea) => isComing(played, idea)) ?? 'lost-material';
 }
 
 /** Whether the piece that the answer takes is about what the pupil loses in the end */

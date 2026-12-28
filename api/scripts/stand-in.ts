@@ -117,7 +117,7 @@ export function createStandIn(mode: Mode = 'good', delay = mode === 'slow' ? SLO
       for await (const part of request) text += part;
       const { messages, tools = [] } = JSON.parse(text) as { messages: ChatMessage[]; tools?: { function: { name: string } }[] };
       await new Promise((resolve) => setTimeout(resolve, delay));
-      if (mode === 'used-up') return send(429, { errors: [{ code: 3036, message: 'You have used up your daily free allocation' }] });
+      if (mode === 'used-up') return send(429, { errors: [{ code: 4006, message: 'You have used up your daily free allocation' }] });
 
       const { name, args } = answerTo(messages, tools.map((tool) => tool.function.name), mode);
       const message = mode === 'text'

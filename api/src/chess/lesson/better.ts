@@ -1,10 +1,11 @@
 import { reach } from '../board';
 import { describeMove } from '../move-words';
-import { isPrevented, purposes } from '../purpose';
+import { isPrevented, purposes, tellMove } from '../purpose';
 import type { Step } from '../study';
 import { NAME, PIECE, list } from '../words';
-import { lastOf, mateStory, pick, standing, to, victim, type Sentences } from './phrases';
+import { lastOf, mateStory, pick, standing, to, victimOn, type Sentences } from './phrases';
 import { biggestCapture } from './problem';
+import { whyNotTakeBack } from './take-back';
 import type { Result, Topic, View } from './topic';
 
 const FRAMES = ['was better', 'was the move here', 'was stronger'];
@@ -33,6 +34,7 @@ function winStory(topic: Topic, { better, me }: View, best: Step, { newQueen, wo
   const gain = [newQueen && `get a new ${newQueen}`, won && `win ${won}`].filter(Boolean).join(' and ');
   return [
     best.captured && reason?.idea !== 'hanging-piece' && best.move.text,
+    whyNotTakeBack(best, better.study.steps.slice(1), me),
     !best.captured && !reason && (purposes(best, me)[0]?.text ?? best.move.text),
     later && `Later comes ${later}.`,
     reason ? reason.text : biggestCapture(better, me, 'the'),
@@ -49,14 +51,19 @@ function mateIsOver(best: Step, { answer, better }: View): string | undefined {
 }
 
 /** Why the move is good, at most two reasons, or how the game could go on */
-function reasonsFor(best: Step, { better, me, justLost, answer, move }: View): Sentences {
+function reasonsFor(best: Step, { better, me, enemy, justLost, answer, move }: View): Sentences {
   const { steps } = better.study;
-  const takesBack = best.captured && justLost?.on === to(best)
-    ? `It takes the ${victim(best)} on ${to(best)}, which has just taken your ${PIECE[justLost.piece]}.` : undefined;
-  const found = purposes(best, me, steps[1]).filter(({ text }) => !best.captured || text !== 'It gives check.');
-  const isTold = found.some(({ aim }) => aim === 'trades' || aim === 'stops-mate');
-  if (takesBack) return [takesBack];
-  const reasons = [best.captured && !isTold && best.move.text, ...found.map(({ text }) => text)].filter(Boolean).slice(0, 2);
+  if (best.captured && justLost?.on === to(best)) {
+    return [`It takes the ${victimOn(best)}, which has just taken your ${PIECE[justLost.piece]}.`];
+  }
+  // The piece in danger is lost here as well, so the point is what comes after that.
+  const [, reply, next] = steps;
+  if (next && reply?.captured && answer?.captured && reply.to === answer.to && next.to !== reply.to) {
+    const attack = purposes(next, me).find(({ aim }) => aim === 'attacks');
+    return [`If ${NAME[enemy]} takes your ${victimOn(reply)} with ${reply.move.san}, you answer ${next.move.san}.`, attack?.text];
+  }
+  const all = best.captured ? tellMove(best, me, steps[1]) : purposes(best, me, steps[1]).map(({ text }) => text);
+  const reasons = all.slice(0, 2);
   if (reasons.length > 0) return reasons;
   if (answer && move && answer.to !== move.to && isPrevented(answer, best.move.after)) return [`After it, ${answer.move.san} is not possible.`];
   return [steps.length > 2 && `A good line goes on with ${list(steps.slice(1, 3).map((step) => step.move.san))}.`];

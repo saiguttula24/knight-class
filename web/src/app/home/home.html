@@ -1,0 +1,48 @@
+<div class="now">
+  @if (visit.attempt(); as attempt) {
+    @if (isRecall()) {
+      <p class="says serif" aria-live="polite">
+        <app-words [text]="attempt.says()" [lines]="attempt.lines()" />
+      </p>
+      @if (help(); as text) {
+        <button type="button" class="button" (click)="attempt.help()">{{ text }}</button>
+      }
+    } @else {
+      <button type="button" class="button next" (click)="visit.start()">
+        {{ hasStoodUp() ? 'Win it again' : 'Save the king' }}
+      </button>
+    }
+  } @else if (visit.king()) {
+    <p class="says serif" role="status">
+      {{ visit.problem() ?? 'Looking for the moment that lost this game.' }}
+    </p>
+  } @else if (isIdle()) {
+    <a class="button next" href="#play">Play a game here</a>
+  }
+</div>
+
+<app-shelf [kings]="kings.shelf()" [chosen]="onTheBoard()" (choose)="visit.choose($event)" />
+
+<nav class="ways" aria-label="More">
+  @if (hasStoodUp()) {
+    <a class="quiet" [href]="'#game/' + onTheBoard()">Look at the whole game</a>
+  }
+  @if (!isIdle()) {
+    <a class="quiet" href="#play">Play a game here</a>
+  }
+  @if (visit.task()?.kind !== 'day') {
+    <a class="quiet" [href]="'#day/' + today()">King of the day</a>
+  }
+  <a class="quiet" href="#add">{{
+    kings.players().length > 0 ? 'More of my games' : 'Bring my own games'
+  }}</a>
+  <a class="quiet" href="#about">How it works</a>
+</nav>
+@if (habit(); as habit) {
+  <p>
+    What knocks your kings over most:
+    <strong>{{ habit.text.charAt(0).toLowerCase() + habit.text.slice(1) }}</strong>, in
+    {{ habit.count }} of {{ habit.of }} games.
+  </p>
+}
+<p class="search" role="status">{{ search() }}</p>

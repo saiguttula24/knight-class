@@ -1,11 +1,7 @@
 import { readGame } from '../../../../api/src/chess';
-import { examples, firstExample, loadExample } from './examples';
+import { examples, loadExample } from './examples';
 
 describe('the example games', () => {
-  it('have the first game of the list on the start page', () => {
-    expect(firstExample.id).toBe(examples[0].id);
-  });
-
   it('have a saved lesson for every game of the list', async () => {
     for (const { id } of examples) {
       const example = await loadExample(id);
@@ -20,7 +16,8 @@ describe('the example games', () => {
       const example = (await loadExample(id))!;
       const game = readGame(example.pgn);
 
-      for (const { facts } of example.lesson.moments) expect(game.moves[facts.ply - 1].color, `${id} ${facts.ply}`).toBe(example.side);
+      for (const { facts } of example.lesson.moments)
+        expect(game.moves[facts.ply - 1].color, `${id} ${facts.ply}`).toBe(example.side);
     }
   });
 

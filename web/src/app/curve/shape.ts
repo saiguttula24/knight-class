@@ -7,7 +7,9 @@ export function drawShare(shares: (number | undefined)[]): { path: string; reach
   const known = shares.findIndex((share) => share === undefined);
   const reached = known < 0 ? shares.length : known;
   if (reached === 0) return { path: '', reached };
-  const columns = shares.slice(0, reached).map((share, index) => `V${round(100 - share!)}H${index + 1}`);
+  const columns = shares
+    .slice(0, reached)
+    .map((share, index) => `V${round(100 - share!)}H${index + 1}`);
   return { path: `M0,100${columns.join('')}V100Z`, reached };
 }
 

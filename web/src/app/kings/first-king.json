@@ -1,0 +1,145 @@
+{
+  "id": "first",
+  "about": "Black took the queen, and White lost.",
+  "goal": 1,
+  "game": {
+    "id": "ours:first",
+    "from": "ours",
+    "side": "white",
+    "opponent": "",
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "g8f6",
+      "f3e5",
+      "d7d6",
+      "e5f3",
+      "f6e4",
+      "b1c3",
+      "e4c3",
+      "d2c3",
+      "f8e7",
+      "f1b5",
+      "b8d7",
+      "e1g1",
+      "c7c5",
+      "c1d2",
+      "e8g8",
+      "b5c4",
+      "d7f6",
+      "c4e2",
+      "f8e8",
+      "a2a4",
+      "c8g4",
+      "e2b5",
+      "g4d7",
+      "a1b1",
+      "d6d5",
+      "f3e5",
+      "d7b5",
+      "a4b5",
+      "e7d6",
+      "e5f3",
+      "d8b8",
+      "d2e1",
+      "b8c8",
+      "c3c4",
+      "d6f4",
+      "b2b3",
+      "d5c4",
+      "b3c4",
+      "a7a6",
+      "b5a6",
+      "b7a6",
+      "e1d2",
+      "c8f5",
+      "d2f4",
+      "f5f4",
+      "f1e1",
+      "e8e1",
+      "d1e1",
+      "f4c4",
+      "e1e5",
+      "a8e8",
+      "e5g5",
+      "f6e4",
+      "b1e1",
+      "e4g5",
+      "f3g5",
+      "e8e1"
+    ],
+    "result": "lost",
+    "ending": "mate"
+  },
+  "point": {
+    "ply": 59,
+    "kind": "winning",
+    "chanceBefore": 100,
+    "chanceAfter": 0,
+    "best": {
+      "score": {
+        "mate": 1
+      },
+      "line": [
+        "e1e8"
+      ],
+      "depth": 20
+    },
+    "facts": {
+      "ply": 59,
+      "mark": "??",
+      "chanceBefore": 100,
+      "chanceAfter": 0,
+      "balance": "Black is a queen and a pawn ahead.",
+      "dangers": [
+        "Black has just taken your queen, and you can take back on g5.",
+        "You can give checkmate in one move.",
+        "Your pawn on c2 is attacked by Black's queen on c4 and not protected.",
+        "Black's rook on e8 is attacked by your rook on e1 and not protected."
+      ],
+      "fen": "4r1k1/5ppp/p7/2p3n1/2q5/5N2/2P2PPP/4R1K1 w - - 0 30",
+      "played": {
+        "kind": "played",
+        "score": {
+          "mate": -1
+        },
+        "chance": 0,
+        "ideas": [
+          {
+            "idea": "mate",
+            "text": "Black's rook on e1 gives checkmate."
+          },
+          {
+            "idea": "back-rank",
+            "text": "White's king on g1 cannot leave its back row, because its own pieces stand in the way. That is a back-rank mate."
+          }
+        ],
+        "moves": [
+          "f3g5",
+          "e8e1"
+        ]
+      },
+      "better": {
+        "kind": "better",
+        "score": {
+          "mate": 1
+        },
+        "chance": 100,
+        "ideas": [
+          {
+            "idea": "mate",
+            "text": "White's rook on e8 gives checkmate."
+          },
+          {
+            "idea": "back-rank",
+            "text": "Black's king on g8 cannot leave its back row, because its own pieces stand in the way. That is a back-rank mate."
+          }
+        ],
+        "moves": [
+          "e1e8"
+        ]
+      }
+    }
+  }
+}

@@ -115,7 +115,7 @@ export interface Lesson {
   /** Whose mistakes these are */
   side: Color;
   moments: { facts: MomentFacts; explanation: Explanation }[];
-  /** Two or three sentences to the pupil about the whole game */
+  /** Two or three sentences to the pupil about these moments */
   summary: string;
   /** What to practice, one short sentence */
   practice: string;
@@ -143,7 +143,7 @@ export interface LessonRequest {
   /** UCI moves from the starting position, at most 300 */
   moves: string[];
   side: Color;
-  /** One to three plies, chosen by the browser with pickMoments */
+  /** One to three plies: the turning point of a king, or what the browser chose with pickMoments for a whole game */
   plies: number[];
 }
 

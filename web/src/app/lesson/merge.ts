@@ -6,10 +6,17 @@ type Explain = (facts: MomentFacts, index: number) => Explanation;
  * The server has asked its own engine. Its facts take the place of the browser's, because the coach will
  * write about them. A moment the pupil is already working on stays as it is until the coach is done.
  */
-export function takeFacts(lesson: Lesson, facts: MomentFacts[], isUntouched: (index: number) => boolean, explain: Explain): Lesson {
+export function takeFacts(
+  lesson: Lesson,
+  facts: MomentFacts[],
+  isUntouched: (index: number) => boolean,
+  explain: Explain,
+): Lesson {
   const moments = lesson.moments.map((moment, index) => {
     const fromServer = facts.find(({ ply }) => ply === moment.facts.ply);
-    return fromServer && isUntouched(index) ? { facts: fromServer, explanation: explain(fromServer, index) } : moment;
+    return fromServer && isUntouched(index)
+      ? { facts: fromServer, explanation: explain(fromServer, index) }
+      : moment;
   });
   return { ...lesson, moments };
 }

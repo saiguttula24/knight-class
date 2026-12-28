@@ -46,6 +46,8 @@ const NOW: Record<string, [you: string, others: string]> = {
 const PAST = new RegExp(`\\b(?<!\\b(?:is|are|was|were|be|been|being|get|gets|got|has|have|had|not|looks?|seems?|stays?|remains?)\\s(?:\\w+ly\\s)?)(?:${Object.keys(NOW).join('|')})\\b`, 'g');
 const SUBJECT = /\b(?:you|they|both|white|black|it|nothing|nobody|kings?|queens?|rooks?|bishops?|knights?|pawns?|pieces?)\b/gi;
 const OWN_MOVE = /^You (?:played|took|captured|moved|pushed|put|brought|castled|attacked|checked|gave)\b/;
+/** 'Before this move the game was about equal' is about the game, and stays as it is. */
+const BEFORE = /\bbefore\b[^,.:;]*$/i;
 
 /**
  * What follows after the pupil's move comes from the engine. It can happen, but it did not happen in the game:
@@ -54,7 +56,8 @@ const OWN_MOVE = /^You (?:played|took|captured|moved|pushed|put|brought|castled|
 export function tellAsPossible(text: string): string {
   const start = OWN_MOVE.exec(text)?.[0].length ?? 0;
   return text.slice(0, start) + text.slice(start).replace(PAST, (verb, at: number) => {
-    const subject = [...text.slice(0, start + at).matchAll(SUBJECT)].pop()?.[0].toLowerCase() ?? '';
+    const earlier = text.slice(0, start + at), subject = [...earlier.matchAll(SUBJECT)].pop()?.[0].toLowerCase() ?? '';
+    if (BEFORE.test(earlier)) return verb;
     const [you, others] = NOW[verb]!;
     return subject === 'you' || subject === 'they' || subject === 'both' || /[^s]s$/.test(subject) ? you : others;
   });

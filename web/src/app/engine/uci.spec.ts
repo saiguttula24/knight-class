@@ -1,4 +1,4 @@
-import { readInfo } from './uci';
+import { readInfo, readRank } from './uci';
 
 const WHITE_TO_MOVE = 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4';
 const BLACK_TO_MOVE = 'r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R b KQ - 0 8';
@@ -55,5 +55,14 @@ describe('readInfo', () => {
     ]) {
       expect(readInfo(line, WHITE_TO_MOVE)).toBeUndefined();
     }
+  });
+});
+
+describe('readRank', () => {
+  it('reads the place of a move when the engine compares several', () => {
+    const second =
+      'info depth 6 seldepth 8 multipv 2 score cp 0 nodes 4012 nps 401200 hashfull 1 time 10 pv c8e6 a2e6 f7e6';
+    expect(readRank(second)).toBe(2);
+    expect(readInfo(second, WHITE_TO_MOVE)?.line[0]).toBe('c8e6');
   });
 });

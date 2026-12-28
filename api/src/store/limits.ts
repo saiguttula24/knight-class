@@ -5,8 +5,8 @@ import type { Store } from './store';
 export type Left = Status['left'];
 export type Kind = keyof Left;
 
-export const PER_DAY: Left = { lessons: 3, questions: 10 };
-/** Cloudflare gives 10,000 free units a day to the whole account. A lesson uses about 80, so most is left to other projects. */
+export const PER_DAY: Left = { lessons: 6, questions: 10 };
+/** Cloudflare gives 10,000 free units a day to the whole account. A lesson about three moves uses about 80, so most is left to other projects. */
 const UNITS_PER_DAY = 1500;
 
 export interface Limits {

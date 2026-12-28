@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  container-type: size;
+  overflow: clip;
+}
+.square {
+  display: grid;
+  min-width: 0;
+  padding-block: 3cqw;
+  font: 800 9.9cqw / 1 var(--serif);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.light {
+  background: var(--light);
+  color: var(--dark);
+}
+.dark {
+  background: var(--dark);
+  color: var(--light);
+}
+/* The words meet at the edge of the two squares and read as one line. */
+.first {
+  place-items: end end;
+  padding-right: 1.4cqw;
+}
+.second {
+  place-items: end start;
+  padding-left: 1.4cqw;
+}
+app-king {
+  place-self: end center;
+  font-size: 41cqw;
+  letter-spacing: 0;
+}
+/* One word for every knock when the king lands */
+.first {
+  transition: color 60ms;
+}
+.second {
+  transition: color 60ms 146ms;
+}
+:host(.silent) .square {
+  color: transparent;
+}

@@ -1,0 +1,88 @@
+:host {
+  --body: var(--light);
+  --line: var(--ink);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  container-type: inline-size;
+}
+/* A light edge keeps the black king clear on a dark ground. */
+:host(.black) {
+  --body: var(--ink);
+  --line: color-mix(in srgb, var(--light) 80%, var(--ink));
+}
+
+/* The outline is measured in hundredths of the king. The smaller the king, the stronger it has to be. */
+svg {
+  --outline: 8;
+  position: absolute;
+  bottom: calc(var(--outline) * 0.005em);
+  left: 0;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  stroke: var(--line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+:host(.black) svg {
+  --outline: 7;
+}
+.outline {
+  fill: var(--body);
+  stroke-width: calc(var(--outline) * 1px);
+  paint-order: stroke;
+}
+.details {
+  display: none;
+  fill: none;
+  stroke-width: 2.4px;
+}
+@container (width >= 40px) {
+  svg {
+    --outline: 3;
+  }
+  :host(.black) svg {
+    --outline: 2.2;
+  }
+  .outline {
+    paint-order: normal;
+  }
+  .details {
+    display: inline;
+  }
+}
+@container (width >= 160px) {
+  svg {
+    --outline: 2.4;
+  }
+  :host(.black) svg {
+    --outline: 1.8;
+  }
+  .details {
+    stroke-width: 2px;
+  }
+}
+
+/* A king that stands for good has got a plinth. It grows out of the ground and lifts the king. */
+.plinth {
+  scale: 1 0;
+}
+:host(.firm) .plinth {
+  scale: 1;
+}
+:host(.firm) .body {
+  translate: 0 -0.09em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  svg {
+    transition: 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    transition-property: scale, translate;
+  }
+  :host(.firm) svg {
+    transition-delay: var(--landed);
+  }
+}

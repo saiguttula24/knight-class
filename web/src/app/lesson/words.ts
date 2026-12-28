@@ -1,10 +1,15 @@
-import type { Color, Game, GameMove, Line, Mark, MomentFacts, Status } from '../../../../api/src/contract';
+import { other } from '../../../../api/src/chess/board';
+import { NAME } from '../../../../api/src/chess/words';
+import type { Color, Game, GameMove, Line, Mark, MomentFacts } from '../../../../api/src/contract';
+import type { CoachState } from '../coach/coach';
 import { numberOf } from '../text/moves-in-text';
 import type { Try } from './steps';
 
-export const NAME: Record<Color, string> = { white: 'White', black: 'Black' };
-export const MARK_NAME: Record<Mark, string> = { '?!': 'an inaccuracy', '?': 'a mistake', '??': 'a blunder' };
-export const other = (color: Color): Color => (color === 'white' ? 'black' : 'white');
+export const MARK_NAME: Record<Mark, string> = {
+  '?!': 'an inaccuracy',
+  '?': 'a mistake',
+  '??': 'a blunder',
+};
 
 /** "Black's chance to win fell from 62 to 18 in 100." */
 export function sayLoss(facts: MomentFacts): string {
@@ -22,13 +27,18 @@ export function sayTry(tried: Try, facts: MomentFacts, wrongBefore: number): str
   const [own] = tried.line.moves;
   const best = facts.better.moves[0];
   if (tried.verdict === 'best') return `Yes. ${own.san} is the best move.`;
-  if (tried.verdict === 'good') return `Yes, ${own.san} is a good move. The engine likes ${best.san} a little more.`;
-  const opening = tried.verdict === 'game' ? `${own.san} is the move from the game.` : NOT_YET[Math.min(wrongBefore, NOT_YET.length - 1)];
+  if (tried.verdict === 'good')
+    return `Yes, ${own.san} is a good move. The engine likes ${best.san} a little more.`;
+  const opening =
+    tried.verdict === 'game'
+      ? `${own.san} is the move from the game.`
+      : NOT_YET[Math.min(wrongBefore, NOT_YET.length - 1)];
   return `${opening} ${sayAnswer(tried.line, facts)}`;
 }
 
 /** "What about Nxc7? Black answers Bxc7 and wins a knight for a pawn." A move that the coach tried with the engine. */
-export const sayTriedByCoach = (line: Line, facts: MomentFacts): string => `What about ${line.moves[0].san}? ${sayAnswer(line, facts)}`;
+export const sayTriedByCoach = (line: Line, facts: MomentFacts): string =>
+  `What about ${line.moves[0].san}? ${sayAnswer(line, facts)}`;
 
 /** One sentence about what the opponent does, and what the pupil is left with */
 function sayAnswer(line: Line, facts: MomentFacts): string {
@@ -45,7 +55,9 @@ function sayAnswer(line: Line, facts: MomentFacts): string {
 }
 
 function isMateFor(line: Line, color: Color): boolean {
-  return 'mate' in line.score && line.score.mate !== 0 && line.score.mate > 0 === (color === 'white');
+  return (
+    'mate' in line.score && line.score.mate !== 0 && line.score.mate > 0 === (color === 'white')
+  );
 }
 
 /** 'wins a bishop for a pawn.' if the code has proved that the opponent wins material */
@@ -55,7 +67,8 @@ function gainOf(line: Line, opponent: Color): string | undefined {
 }
 
 /** "The engine's move is Nf3." */
-export const sayShown = (facts: MomentFacts): string => `The engine plays ${facts.better.moves[0].san} here.`;
+export const sayShown = (facts: MomentFacts): string =>
+  `The engine plays ${facts.better.moves[0].san} here.`;
 
 /** Words for the share of White, 0 to 100 */
 export function sayWhoIsAhead(whiteChance: number): string {
@@ -75,7 +88,10 @@ export function sayStanding(game: Game, index: number, whiteChance?: number): st
 
 /** 'Looking at move 23 of 40', and 'Looking again at move 14' when the engine comes back for a deeper search */
 export function sayProgress(index: number, positions: number, again: boolean): string {
-  const [move, moves] = [Math.max(1, Math.ceil(index / 2)), Math.max(1, Math.ceil((positions - 1) / 2))];
+  const [move, moves] = [
+    Math.max(1, Math.ceil(index / 2)),
+    Math.max(1, Math.ceil((positions - 1) / 2)),
+  ];
   return again ? `Looking again at move ${move}` : `Looking at move ${move} of ${moves}`;
 }
 
@@ -85,41 +101,21 @@ export function sayPosition(game: Game, index: number): string {
   return move ? `After ${numberOf(move)} ${move.san}` : 'The starting position';
 }
 
-/** 'Anna against Ben, Club night 2024' with what the game says about itself, or 'Your game' */
-export function sayTitle(game: Game): string {
-  if (!game.white || !game.black) return 'Your game';
-  const where = [game.event, game.year].filter(Boolean).join(' ');
-  return `${game.white} against ${game.black}${where ? `, ${where}` : ''}`;
-}
-
-/** Why the texts of a lesson come from the code and not from the AI. Undefined if the coach can write. */
-export function sayWhyNoCoach(status: Status | undefined, plies: number): string | undefined {
-  if (!status) return 'The coach cannot be reached right now, so the texts of this lesson come from the code.';
-  if (!status.available) return 'The AI coach has used up its free amount for today, so the texts of this lesson come from the code.';
-  if (status.left.lessons <= 0) return 'You have used your live lessons for today, so the texts of this lesson come from the code.';
-  if (plies > 300) return 'This game is too long for the coach, so the texts of this lesson come from the code.';
-  return undefined;
-}
-
-export function sayWhyNoQuestions(status: Status | undefined): string | undefined {
-  if (!status) return 'Questions need the AI coach, and it cannot be reached right now.';
-  if (!status.available) return 'Questions need the AI coach, and it has used up its free amount for today.';
-  if (status.left.questions <= 0) return 'You have asked all your questions for today. Come back tomorrow for more.';
-  return undefined;
-}
-
 /** '14… Qxb2' */
 export const sayMove = (move: GameMove): string => `${numberOf(move)} ${move.san}`;
 
-/** Who wrote the words of a moment, in one sentence. `coach` is the state of the live agent. */
-export function sayWhoWrote(by: 'coach' | 'engine', coach: { state: 'saved' | 'writing' | 'ready' | 'off'; note: string }): string {
-  if (coach.state === 'writing') return 'These words come from the code. The coach is still writing, and its words will take their place.';
-  if (coach.state === 'off' && coach.note) return coach.note;
+/** Who wrote the words of a moment, in one sentence. `isSaved`: a famous game that brings its lesson along. */
+export function sayWhoWrote(
+  by: 'coach' | 'engine',
+  isSaved: boolean,
+  coach: CoachState,
+  note: string,
+): string {
+  if (isSaved && by === 'coach')
+    return 'The AI coach wrote these words when the example was saved, and the code checked every sentence. No AI runs now.';
+  if (coach === 'writing')
+    return 'These words come from the code. The coach is still writing, and its words will take their place.';
+  if (coach === 'off' && note) return `${note} These words come from the code.`;
   if (by === 'engine') return 'The code wrote these words from the lines of the engine.';
-  if (coach.state === 'saved') return 'The AI coach wrote these words when the example was saved, and the code checked every sentence. No AI runs now.';
   return 'The AI coach wrote these words, and the code checked every sentence.';
 }
-
-/** What to type if a move was not understood */
-export const sayNotAMove = (typed: string): string =>
-  `“${typed}” is not a move in this position. Write it like Nf3 or e2e4, or make the move on the board.`;

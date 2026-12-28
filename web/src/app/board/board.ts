@@ -28,7 +28,8 @@ export interface Arrow {
 }
 export interface SquareMark {
   square: string;
-  sign: Mark | '!';
+  /** '+' stands on a king in check, '!' on a good move */
+  sign: Mark | '!' | '+';
 }
 
 interface PromotionMove {
@@ -75,6 +76,8 @@ export class Board {
   readonly lastMove = input<string>();
   readonly arrows = input<Arrow[]>([]);
   readonly marks = input<SquareMark[]>([]);
+  /** Leads the hand: the square 'e2', or the move 'e2e4'. Then its target glows as soon as the piece is picked up. */
+  readonly guide = input<string>();
   readonly movable = input<Color | null>(null);
   readonly label = input('Chess board');
   readonly moved = output<string>();
@@ -222,8 +225,11 @@ export class Board {
 
   // ------------------------------------------------------------- keyboard
 
-  /** The one square that the Tab key reaches. From there the arrow keys walk. */
-  protected readonly focused = signal('e4');
+  /** The one square that the Tab key reaches. From there the arrow keys walk. If the board leads somewhere, it is there already. */
+  protected readonly focused = linkedSignal<string | undefined, string>({
+    source: this.guide,
+    computation: (guide, previous) => guide?.slice(0, 2) ?? previous?.value ?? 'e4',
+  });
 
   protected walk(event: KeyboardEvent): void {
     const step = STEPS[event.key];
@@ -266,6 +272,11 @@ export class Board {
 
   // ------------------------------------------------------------- drawing
 
+  private readonly glowing = computed(() => {
+    const [from, to] = [this.guide()?.slice(0, 2), this.guide()?.slice(2, 4)];
+    return this.held() === from ? to : from;
+  });
+
   protected readonly rows = computed(() => {
     const lastMove = this.lastMove();
     return rowsOf(this.orientation()).map((row, y) =>
@@ -278,6 +289,7 @@ export class Board {
           file: y === 7 ? square[0] : '',
           isLight: isLight(square),
           isLast: !!lastMove && [lastMove.slice(0, 2), lastMove.slice(2, 4)].includes(square),
+          isGlowing: square === this.glowing(),
           isOwn: this.canPickUp(square),
           target: target && (target.captured ? 'capture' : 'step'),
         };

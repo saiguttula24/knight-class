@@ -1,0 +1,42 @@
+@if (visit.attempt(); as attempt) {
+  <div class="text" aria-live="polite">
+    @if (attempt.story(); as story) {
+      <p class="story">{{ story }}</p>
+    }
+    <p class="says serif" [class.stopped]="attempt.state().stop">
+      <app-words [text]="attempt.says()" [lines]="attempt.lines()" />
+    </p>
+  </div>
+  <div class="bar">
+    @if (attempt.state().tooHard) {
+      <button type="button" class="button" (click)="visit.restart()">Start again</button>
+      <button type="button" class="button next" (click)="visit.next()">{{ next() }}</button>
+    } @else {
+      <app-steps
+        [style.--goal]="attempt.state().goal"
+        [good]="attempt.state().good"
+        [goal]="attempt.state().goal"
+        [color]="attempt.task.game.side"
+        [share]="attempt.closeness()"
+      />
+      @if (isStuck()) {
+        <button type="button" class="button" (click)="visit.restart()">Start again</button>
+      } @else {
+        <button
+          type="button"
+          class="button"
+          [class.away]="!help()"
+          [disabled]="!help()"
+          (click)="giveHelp($event)"
+        >
+          {{ help() ?? 'Help me' }}
+        </button>
+      }
+    }
+  </div>
+} @else if (visit.problem(); as problem) {
+  <p class="says serif" role="alert">{{ problem }}</p>
+  <a class="button next" href="#">{{ hasKings() ? 'To your kings' : 'Save another king' }}</a>
+} @else {
+  <p class="says serif" role="status">{{ waiting() }}</p>
+}

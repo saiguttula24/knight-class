@@ -16,6 +16,11 @@ export const mover = (step?: Step): string => PIECE[step?.piece.kind ?? 'p'];
 export const victim = (step?: Step): string => PIECE[step?.captured ?? 'p'];
 export const from = (step?: Step): string => nameOf(step?.from ?? 0);
 export const to = (step?: Step): string => nameOf(step?.to ?? 0);
+/** 'pawn on d4'. A pawn that is taken in passing did not stand where the other one goes. */
+export function victimOn(step?: Step): string {
+  const isInPassing = step?.captured && !step.before[step.to];
+  return `${victim(step)} on ${isInPassing ? to(step).charAt(0) + from(step).charAt(1) : to(step)}`;
+}
 
 /** What a chance to win means, in words */
 export function standing(chance: number, me: Color): string {

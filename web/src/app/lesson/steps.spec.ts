@@ -1,7 +1,26 @@
 import { facts, line } from './samples';
-import { addTry, dropCheck, fresh, isUntouched, knownTry, lastTry, showAnswer, startCheck, tryAgain, wrongTries, type Try } from './steps';
+import {
+  addTry,
+  dropCheck,
+  fresh,
+  isUntouched,
+  knownTry,
+  lastTry,
+  showAnswer,
+  startCheck,
+  tryAgain,
+  wrongTries,
+  type Try,
+} from './steps';
 
-const wrong: Try = { uci: 'h7h6', verdict: 'wrong', line: line('tried', 'black', [['h6', 'h7h6'], ['Qxf7#', 'h5f7']]) };
+const wrong: Try = {
+  uci: 'h7h6',
+  verdict: 'wrong',
+  line: line('tried', 'black', [
+    ['h6', 'h7h6'],
+    ['Qxf7#', 'h5f7'],
+  ]),
+};
 const good: Try = { uci: 'g8e7', verdict: 'good', line: line('tried', 'black', [['Ne7', 'g8e7']]) };
 
 describe('the steps of a moment', () => {
@@ -43,7 +62,10 @@ describe('the steps of a moment', () => {
   });
 
   it('opens the explanation after the best move', () => {
-    expect(addTry(fresh(), knownTry(facts(), 'g8f6')!)).toMatchObject({ step: 'answer', solved: 'found' });
+    expect(addTry(fresh(), knownTry(facts(), 'g8f6')!)).toMatchObject({
+      step: 'answer',
+      solved: 'found',
+    });
   });
 
   it('counts another good move as found', () => {
@@ -56,15 +78,25 @@ describe('the steps of a moment', () => {
 
   it('opens the explanation when the pupil asks for it, at any time', () => {
     expect(showAnswer(fresh())).toMatchObject({ step: 'answer', solved: 'shown' });
-    expect(showAnswer(addTry(fresh(), wrong))).toMatchObject({ step: 'answer', solved: 'shown', tries: [wrong] });
+    expect(showAnswer(addTry(fresh(), wrong))).toMatchObject({
+      step: 'answer',
+      solved: 'shown',
+      tries: [wrong],
+    });
   });
 
   it('goes back to the question if the engine does not answer', () => {
-    expect(dropCheck(startCheck(addTry(fresh(), wrong), 'a7a6'))).toEqual({ step: 'question', tries: [wrong] });
+    expect(dropCheck(startCheck(addTry(fresh(), wrong), 'a7a6'))).toEqual({
+      step: 'question',
+      tries: [wrong],
+    });
   });
 
   it('counts the tries that did not work', () => {
-    const progress = addTry(tryAgain(addTry(tryAgain(addTry(fresh(), wrong)), knownTry(facts(), 'b6b2')!)), good);
+    const progress = addTry(
+      tryAgain(addTry(tryAgain(addTry(fresh(), wrong)), knownTry(facts(), 'b6b2')!)),
+      good,
+    );
 
     expect(wrongTries(progress)).toBe(2);
   });

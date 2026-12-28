@@ -11,23 +11,59 @@ export const move = (san: string, uci: string, color: Color, number = 14): LineM
   after: `after ${san}`,
 });
 
-export function line(kind: Line['kind'], first: Color, moves: [san: string, uci: string][], more: Partial<Line> = {}): Line {
+export function line(
+  kind: Line['kind'],
+  first: Color,
+  moves: [san: string, uci: string][],
+  more: Partial<Line> = {},
+): Line {
   const colors: Color[] = first === 'white' ? ['white', 'black'] : ['black', 'white'];
-  return { kind, moves: moves.map(([san, uci], index) => move(san, uci, colors[index % 2])), score: { cp: 0 }, chance: 50, ideas: [], ...more };
+  return {
+    kind,
+    moves: moves.map(([san, uci], index) => move(san, uci, colors[index % 2])),
+    score: { cp: 0 },
+    chance: 50,
+    ideas: [],
+    ...more,
+  };
 }
 
 /** Black took a pawn with the queen on move 14 and lost the queen. Nf6 was better. */
 export function facts(more: Partial<MomentFacts> = {}): MomentFacts {
-  const played = line('played', 'black', [['Qxb2', 'b6b2'], ['Rb1', 'a1b1'], ['Qa3', 'b2a3']], { chance: 18, material: 'White wins a queen for a rook.' });
+  const played = line(
+    'played',
+    'black',
+    [
+      ['Qxb2', 'b6b2'],
+      ['Rb1', 'a1b1'],
+      ['Qa3', 'b2a3'],
+    ],
+    { chance: 18, material: 'White wins a queen for a rook.' },
+  );
   return {
     ply: 28,
     mark: '??',
     chanceBefore: 62.4,
     chanceAfter: 17.6,
-    move: { ply: 28, color: 'black', san: 'Qxb2', uci: 'b6b2', before: 'before-Qxb2 b - - 0 14', after: 'after Qxb2' },
+    move: {
+      ply: 28,
+      color: 'black',
+      san: 'Qxb2',
+      uci: 'b6b2',
+      before: 'before-Qxb2 b - - 0 14',
+      after: 'after Qxb2',
+    },
     balance: 'Both sides have the same material.',
     played,
-    better: line('better', 'black', [['Nf6', 'g8f6'], ['O-O', 'e1g1']], { chance: 62 }),
+    better: line(
+      'better',
+      'black',
+      [
+        ['Nf6', 'g8f6'],
+        ['O-O', 'e1g1'],
+      ],
+      { chance: 62 },
+    ),
     dangers: [],
     ...more,
   };
@@ -40,7 +76,16 @@ export function lesson(moments: MomentFacts[], by: 'coach' | 'engine' = 'engine'
     side: 'black',
     moments: moments.map((one) => ({
       facts: one,
-      explanation: { ply: one.ply, title: `${by} title`, hint: `${by} hint`, problem: '', better: '', remember: '', tried: [], by },
+      explanation: {
+        ply: one.ply,
+        title: `${by} title`,
+        hint: `${by} hint`,
+        problem: '',
+        better: '',
+        remember: '',
+        tried: [],
+        by,
+      },
     })),
     summary: `${by} summary`,
     practice: `${by} practice`,

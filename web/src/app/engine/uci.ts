@@ -14,4 +14,7 @@ export function readInfo(line: string, fen: string): Evaluation | undefined {
   };
 }
 
+/** The place of a line when the engine compares several moves, 1 for the best */
+export const readRank = (line: string): number => Number(/ multipv (\d+) /.exec(line)?.[1] ?? 1);
+
 const isWhiteToMove = (fen: string) => fen.split(' ')[1] === 'w';

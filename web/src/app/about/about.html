@@ -1,0 +1,102 @@
+<section>
+  <h2>You win back the games you lost</h2>
+  <p>
+    The chess engine Stockfish runs in your browser. It goes through a lost game from the end and
+    looks for the win that you gave away. If there was none, it takes the move that cost you the
+    most.
+  </p>
+  <p>
+    From there you play on. An opponent about as strong as the real one answers. After every move
+    the engine checks if it is good enough. A bad move is stopped at once, and you see why. A won
+    game ends with checkmate or when the other one gives up, and an open one is saved after six good
+    moves.
+  </p>
+</section>
+<section>
+  <h2>How the AI coach is checked</h2>
+  <p>
+    After a rescue, an AI coach explains what went wrong. It gets the facts from the engine, can try
+    moves with it, and writes. Then our code checks every sentence. A move must be in a line of the
+    engine, a piece must stand where the text says, and a fork may only be called a fork if the code
+    has found one.
+  </p>
+  <p>
+    A wrong sentence goes back to the coach once. If it is still wrong, our code puts a sentence of
+    its own there. The page shows what was thrown out. Here is
+    <a href="#opera-1858">a famous game that the coach has explained</a>.
+  </p>
+</section>
+<section>
+  <h2>Why a king wobbles</h2>
+  <p>
+    It helps to look at something again before you forget it. So a king that stands wobbles after
+    one day, and then again after three days, a week and three weeks. Show it the move that saved
+    it, and it stands. After four times it stands firm. Never more than three kings wobble on one
+    day.
+  </p>
+</section>
+<section>
+  <h2>What it cannot do</h2>
+  <p>
+    The engine is the small version of Stockfish and searches for a short time, so it can miss a
+    deep idea. The check catches wrong facts, but the coach can still explain a true fact badly.
+  </p>
+  <p>
+    The opponent plays like somebody with a rating of 2000 at most, also if the real one was
+    stronger.
+  </p>
+  <p>
+    The free AI has a daily limit. When it is used up, the words come from the code alone, and the
+    page says so.
+  </p>
+</section>
+<section>
+  <h2>Where your games come from</h2>
+  <p>
+    Your browser asks <a href="https://lichess.org/">Lichess</a> or
+    <a href="https://www.chess.com/">Chess.com</a> for the public games of the name you type. The
+    name goes directly to them and not to us. We look at the last 30 games of normal chess, at
+    Chess.com from the last six months. A new game from Chess.com can take up to twelve hours to
+    arrive, so you can also paste it.
+  </p>
+  <p>Knight Class is not affiliated with Chess.com or Lichess.</p>
+</section>
+<section>
+  <h2>What stays in your browser</h2>
+  <p>
+    Your name, your lost games and your kings are only in this browser. There is no account and no
+    tracking. When you begin to win a game back, its moves go to our server, so that the coach can
+    explain them. Names never do.
+  </p>
+  @if (names()) {
+    <p>
+      This browser looks for the games of {{ names() }}. If a name is wrong, delete everything and
+      start again.
+    </p>
+  }
+  @if (isSure()) {
+    <p>All your kings will be gone, and nobody can bring them back.</p>
+    <div class="ways">
+      <button type="button" class="button next" (click)="isSure.set(false)">Keep my kings</button>
+      <button type="button" class="button" (click)="forget()">Delete everything</button>
+    </div>
+  } @else {
+    <button type="button" class="button" (click)="isSure.set(true)">Delete everything</button>
+  }
+</section>
+<section>
+  <h2>Code and license</h2>
+  <p>
+    Knight Class is free software under the
+    <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>, like the engine that comes with
+    it, and it comes without warranty. Read the
+    <a href="https://github.com/saiguttula24/knight-class">source code of Knight Class</a> and the
+    <a href="https://github.com/nmrugg/stockfish.js">source code of Stockfish.js</a>.
+  </p>
+  <p>Built by Sai Guttula, an engineer who builds AI agents and once taught at a chess academy.</p>
+  <ul class="ways">
+    <li><a class="quiet" href="https://saiguttula24.github.io/">Portfolio</a></li>
+    <li><a class="quiet" href="https://github.com/saiguttula24">GitHub</a></li>
+    <li><a class="quiet" href="https://www.linkedin.com/in/sai-guttula">LinkedIn</a></li>
+  </ul>
+</section>

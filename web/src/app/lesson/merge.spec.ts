@@ -4,7 +4,16 @@ import { facts, lesson } from './samples';
 
 const first = facts({ ply: 28 });
 const second = facts({ ply: 40, mark: '?' });
-const explain = (one: MomentFacts): Explanation => ({ ply: one.ply, title: 'again', hint: 'again', problem: '', better: '', remember: '', tried: [], by: 'engine' });
+const explain = (one: MomentFacts): Explanation => ({
+  ply: one.ply,
+  title: 'again',
+  hint: 'again',
+  problem: '',
+  better: '',
+  remember: '',
+  tried: [],
+  by: 'engine',
+});
 
 describe('the lesson while the coach is writing', () => {
   it('takes the facts of the server for moments the pupil has not touched', () => {
@@ -20,7 +29,12 @@ describe('the lesson while the coach is writing', () => {
   it('leaves a moment alone that the pupil is working on', () => {
     const fromServer = facts({ ply: 28, balance: 'Seen by the server.' });
 
-    const merged = takeFacts(lesson([first, second]), [fromServer], (index) => index !== 0, explain);
+    const merged = takeFacts(
+      lesson([first, second]),
+      [fromServer],
+      (index) => index !== 0,
+      explain,
+    );
 
     expect(merged.moments[0].facts).toBe(first);
     expect(merged.moments[0].explanation.title).toBe('engine title');
@@ -30,7 +44,12 @@ describe('the lesson while the coach is writing', () => {
     const merged = takeLesson(lesson([first, second]), lesson([first, second], 'coach'));
 
     expect(merged.moments.map(({ explanation }) => explanation.by)).toEqual(['coach', 'coach']);
-    expect(merged).toMatchObject({ summary: 'coach summary', practice: 'coach practice', model: 'a-model', steps: ['Looked at the moments'] });
+    expect(merged).toMatchObject({
+      summary: 'coach summary',
+      practice: 'coach practice',
+      model: 'a-model',
+      steps: ['Looked at the moments'],
+    });
   });
 
   it("keeps the code's words for a moment that the coach left out", () => {

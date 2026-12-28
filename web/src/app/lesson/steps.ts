@@ -25,7 +25,8 @@ export interface Progress {
 
 export const fresh = (): Progress => ({ step: 'question', tries: [] });
 
-export const isUntouched = (progress: Progress): boolean => progress.step === 'question' && progress.tries.length === 0;
+export const isUntouched = (progress: Progress): boolean =>
+  progress.step === 'question' && progress.tries.length === 0;
 
 /** What is known about a try before the engine is asked */
 export function knownTry(facts: MomentFacts, uci: string): Try | undefined {
@@ -34,7 +35,11 @@ export function knownTry(facts: MomentFacts, uci: string): Try | undefined {
   return undefined;
 }
 
-export const startCheck = (progress: Progress, uci: string): Progress => ({ ...progress, step: 'checking', checking: uci });
+export const startCheck = (progress: Progress, uci: string): Progress => ({
+  ...progress,
+  step: 'checking',
+  checking: uci,
+});
 
 export function addTry(progress: Progress, tried: Try): Progress {
   const tries = [...progress.tries, tried];
@@ -43,11 +48,21 @@ export function addTry(progress: Progress, tried: Try): Progress {
 }
 
 /** The engine did not answer: the pupil gets the position back and loses nothing */
-export const dropCheck = (progress: Progress): Progress => ({ step: 'question', tries: progress.tries });
+export const dropCheck = (progress: Progress): Progress => ({
+  step: 'question',
+  tries: progress.tries,
+});
 
-export const tryAgain = (progress: Progress): Progress => ({ step: 'question', tries: progress.tries });
+export const tryAgain = (progress: Progress): Progress => ({
+  step: 'question',
+  tries: progress.tries,
+});
 
-export const showAnswer = (progress: Progress): Progress => ({ step: 'answer', tries: progress.tries, solved: 'shown' });
+export const showAnswer = (progress: Progress): Progress => ({
+  step: 'answer',
+  tries: progress.tries,
+  solved: 'shown',
+});
 
 export const lastTry = (progress: Progress): Try | undefined => progress.tries.at(-1);
 

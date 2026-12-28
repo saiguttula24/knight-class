@@ -233,7 +233,7 @@
         }
       }
     ],
-    "summary": "One move cost you the most: Nxe4 on move 8. On that move your king was in more danger than it looked.",
+    "summary": "One move stands out: Nxe4 on move 8. Before it White was a little better, and after it White is winning. Your king was in more danger than it looked.",
     "practice": "Solve ten puzzles with checkmate in two moves, and look at every check first.",
     "steps": [
       "Looking at 8… Nxe4",

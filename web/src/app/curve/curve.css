@@ -89,3 +89,9 @@ svg {
   padding: 0.3em var(--inset, 0);
   line-height: 1.4;
 }
+/* The strip says it already, and a small phone needs the room. */
+@media (max-height: 740px) and (max-aspect-ratio: 6/5) {
+  .words strong {
+    display: none;
+  }
+}

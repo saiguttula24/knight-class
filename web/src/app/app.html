@@ -1,120 +1,89 @@
-<div class="page" [class]="store.page()">
+<div class="page" [attr.data-screen]="screen()" [class.reading]="visit.isReviewing()">
   <header class="top">
-    <a class="wordmark serif" href="#" [attr.aria-label]="store.page() === 'start' ? null : 'Knight Class, back to the start page'">
-      <app-piece piece="n" />
-      Knight Class
-    </a>
-    @if (store.page() !== 'start') {
-      <a class="leave" href="#">Another game</a>
-    } @else if (!store.isOpening()) {
-      <button type="button" class="quiet to-own" (click)="goToOwnGame()">Paste your game</button>
+    @if (isInside()) {
+      <a class="back" href="#" (click)="leave($event)">
+        <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" /></svg>
+        {{ back() }}
+      </a>
+    } @else {
+      <a class="wordmark serif" href="#"><app-piece piece="n" />Knight Class</a>
     }
+    <app-sound-button />
   </header>
 
   <main>
-    @if (store.page() === 'start' && !store.isOpening()) {
-      <div class="intro">
-        <h1>Which move lost the game?</h1>
-        <p>
-          A chess engine finds the moves that decided your game. An AI coach explains them like a teacher: a question, your own try, then
-          the answer.
-        </p>
-      </div>
-    }
-
-    <div #board class="board">
-      <app-board
-        [fen]="store.board().fen"
-        [orientation]="store.orientation()"
-        [lastMove]="store.board().lastMove"
-        [arrows]="store.board().arrows"
-        [marks]="store.board().marks"
-        [movable]="store.board().movable"
-        [label]="store.board().label"
-        (moved)="play($event)"
-      />
-    </div>
-
-    <div #panel class="panel">
-      @switch (store.page()) {
-        @case ('start') {
-          @if (store.isOpening()) {
-            <p class="serif reading" role="status">Opening the game</p>
-          } @else {
-            <app-start />
-          }
-        }
-        @case ('analysis') {
-          <h1 id="moment" tabindex="-1">{{ store.title() }}</h1>
-          <p class="serif reading">{{ store.reading() }}</p>
-          <p>
-            The engine runs in your browser and looks at every position. Then it picks the moves of {{ pupil() }} that lost the most, and the
-            lesson starts.
-          </p>
-          @if (store.engineProblem()) {
-            <p class="problem" role="alert">{{ store.engineProblem() }}</p>
-          }
-          <a class="button" href="#">Stop and go back</a>
-        }
-        @case ('lesson') {
-          <div class="stops">
-            <div class="where">
-              <h1>{{ store.title() }}</h1>
-              @if (store.moments().length > 0) {
-                <p class="serif" aria-live="polite">{{ where() }}</p>
-              }
-            </div>
-            @if (store.moments().length > 0) {
-              <nav aria-label="The moments of the lesson">
-                <button type="button" class="stop" aria-label="One step back" [disabled]="store.current() === 0" (click)="store.goTo(store.current() - 1)">
-                  <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1 2 5l5 4z" /></svg>
-                </button>
-                <button type="button" class="stop" aria-label="One step on" [disabled]="store.isLookingBack()" (click)="store.goTo(store.current() + 1)">
-                  <svg viewBox="0 0 10 10" aria-hidden="true"><path d="m3 1 5 4-5 4z" /></svg>
-                </button>
-              </nav>
-            }
-          </div>
-          @if (store.moment()) {
-            <app-moment />
-          } @else {
-            <app-recap />
-          }
-        }
+    <div class="above">
+      <h1 #title tabindex="-1">{{ scene.words().title }}</h1>
+      @if (scene.words().line; as line) {
+        <p>{{ line }}</p>
       }
     </div>
 
-    <div class="under">
-      @if (store.page() !== 'start') {
-        <app-curve
-          [game]="store.game()!"
-          [shares]="store.shares()"
-          [moments]="facts()"
-          [index]="store.gameIndex()"
-          [current]="store.current()"
-          [usable]="store.page() === 'lesson'"
-          (indexChange)="store.showGame($event)"
-          (momentChosen)="store.goTo($event)"
+    <div #stage class="stage" [class.close]="isClose()" (click)="ceremony.skip()">
+      <app-board
+        [attr.inert]="duel() ? '' : null"
+        [fen]="scene.board().fen"
+        [orientation]="scene.side()"
+        [lastMove]="scene.board().lastMove"
+        [arrows]="scene.board().arrows"
+        [marks]="scene.board().marks"
+        [guide]="scene.board().guide"
+        [movable]="scene.board().movable"
+        [label]="scene.board().label"
+        (moved)="play($event)"
+      />
+      @if (duel(); as duel) {
+        <app-duel
+          [words]="duel.words"
+          [side]="duel.side"
+          [isSaid]="duel.isSaid"
+          [mine]="duel.mine"
+          [theirs]="duel.theirs"
+          [class.growing]="act() === 'closer'"
         />
-        @if (store.view().kind === 'game') {
-          <button type="button" class="quiet back" (click)="store.showLesson()">Back to the lesson</button>
+      }
+    </div>
+
+    @if (screen() === 'lesson' && lesson.game().moves.length > 0) {
+      <app-curve
+        [game]="lesson.game()"
+        [shares]="lesson.shares()"
+        [moments]="moments()"
+        [index]="lesson.gameIndex()"
+        [current]="lesson.current()"
+        [usable]="lesson.page() === 'lesson'"
+        (indexChange)="lesson.showGame($event)"
+        (momentChosen)="lesson.goTo($event)"
+      />
+    }
+
+    <div class="below">
+      @switch (screen()) {
+        @case ('first') {
+          <app-first />
         }
-      } @else if (!store.isOpening()) {
-        <nav class="examples" aria-labelledby="examples">
-          <h2 id="examples">Or open a game that has its lesson ready</h2>
-          <ul>
-            @for (example of store.examples; track example.id) {
-              <li>
-                <a [href]="'#' + example.id" (pointerenter)="store.prepare(example.id)" (focus)="store.prepare(example.id)" (touchstart)="store.prepare(example.id)">
-                  <strong class="serif">{{ example.title }}</strong>
-                  <span>{{ example.about }}</span>
-                </a>
-              </li>
-            }
-          </ul>
-        </nav>
+        @case ('home') {
+          <app-home />
+        }
+        @case ('rescue') {
+          <app-save />
+        }
+        @case ('finale') {
+          <app-finale />
+        }
+        @case ('join') {
+          <app-join />
+        }
+        @case ('match') {
+          <app-match />
+        }
+        @case ('lesson') {
+          <app-lesson />
+        }
+        @case ('about') {
+          <app-about />
+        }
       }
     </div>
   </main>
 </div>
-<app-about />

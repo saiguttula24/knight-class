@@ -18,6 +18,8 @@ const HEADER = /\[\s*(\w+)\s*"((?:[^"\\]|\\.)*)"\s*\]/y;
 /** '(2... Nf6' and not the end of 'I lost :(' */
 const VARIATION = /^\(\s*(\d+\.|[KQRBNO]|[a-h][1-8x])/;
 const POSITION = /(?:[pnbrqk1-8]+\/){7}[pnbrqk1-8]+/i;
+/** Names and places are shorter. Whoever sends more wants to keep the page busy. */
+const LONGEST_HEADER = 200;
 
 interface Pasted {
   headers: Map<string, string>;
@@ -26,13 +28,14 @@ interface Pasted {
   /** The number in front of the first move */
   start?: number;
   hasLink: boolean;
+  hasPosition: boolean;
 }
 
 export function readGame(text: string): Game {
   const plain = simplify(text);
   const pasted = split(plain);
   refuseOtherStarts(pasted);
-  if (pasted.moves.length === 0) throw new GameError(noMoves(plain, pasted.hasLink));
+  if (pasted.moves.length === 0) throw new GameError(noMoves(plain, pasted));
 
   const toEnglish = translator(pasted.moves);
   const moves = replay(pasted.moves, (chess, written, name) => {
@@ -113,10 +116,10 @@ const simplify = (text: string): string => text
   .replace(/[♔♚]/g, 'K').replace(/[♕♛]/g, 'Q').replace(/[♖♜]/g, 'R').replace(/[♗♝]/g, 'B').replace(/[♘♞]/g, 'N').replace(/[♙♟]/g, '');
 
 function split(text: string): Pasted {
-  const pasted: Pasted = { headers: new Map(), moves: [], hasLink: false };
+  const pasted: Pasted = { headers: new Map(), moves: [], hasLink: false, hasPosition: false };
   const lastClosing = text.lastIndexOf(')');
   let at = 0;
-  while (at < text.length) {
+  while (at < text.length && pasted.moves.length <= MOST_PLIES) {
     const sign = text.charAt(at);
     if (sign === '[') {
       if (pasted.moves.length > 0) break;
@@ -162,8 +165,11 @@ function takeWord(pasted: Pasted, word: string): boolean {
     pasted.hasLink = true;
     return true;
   }
-  // After a position come its fields, and 'e3' is a square there and no move.
-  if (POSITION.test(word)) return false;
+  if (POSITION.test(word)) {
+    // Its other fields follow, and 'e3' is a square there and no move.
+    pasted.hasPosition = true;
+    return false;
+  }
   if (/^(1-0|0-1|1\/2-1\/2|\*)$/.test(word)) {
     pasted.result = word;
     return pasted.moves.length === 0;
@@ -193,8 +199,8 @@ function refuseOtherStarts({ headers }: Pasted): void {
   }
 }
 
-function noMoves(text: string, hasLink: boolean): string {
-  if (POSITION.test(text)) return 'This is a single position. Paste the moves of a whole game, from move 1 on.';
+function noMoves(text: string, { hasLink, hasPosition }: Pasted): string {
+  if (hasPosition) return 'This is a single position. Paste the moves of a whole game, from move 1 on.';
   if (hasLink) return 'This is only a link. Open the game there, copy its PGN and paste it here.';
   if (text.trim() === '') return 'Paste the moves of a game first, for example 1. e4 e5 2. Nf3 Nc6.';
   return 'There are no moves in this text. Paste the moves of a game, for example 1. e4 e5 2. Nf3 Nc6.';
@@ -211,6 +217,7 @@ function translator(moves: string[]): (move: string) => string {
 /** Names come from strangers and are shown on the page. */
 function showable(value: string | undefined): string | undefined {
   const clean = (value ?? '')
+    .slice(0, LONGEST_HEADER)
     .replace(/<[^>]*>/g, '')
     .replace(/\S+:\/\/\S*/g, '')
     .replace(/[^\p{L}\p{M}\p{N} .,'’()#&_-]/gu, '')

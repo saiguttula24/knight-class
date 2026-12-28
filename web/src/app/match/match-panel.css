@@ -1,0 +1,45 @@
+/* In a flexbox, and also as a grid itself, Safari counts the legend of a fieldset twice. */
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.story {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  min-height: 2.5em;
+  font-size: var(--m);
+}
+.story p {
+  align-self: flex-start;
+  font-weight: 600;
+  line-height: 1.25;
+}
+app-king {
+  font-size: 4rem;
+}
+.quiet {
+  justify-self: start;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0 0 0.4rem;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
+  gap: 0.5rem;
+}
+.levels .button {
+  padding-inline: 0.25em;
+}
+.chosen {
+  background: var(--light);
+  color: var(--ink);
+}

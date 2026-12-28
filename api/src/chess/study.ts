@@ -47,6 +47,8 @@ const SURE_OF_A_PAWN = 6;
 const SURE = 10;
 /** So much more than the pieces on the board say, and something is about to happen */
 const PROMISING = 1.5;
+/** From this score on, in hundredths of a pawn, nobody doubts that the side that wins material is really winning */
+const FAR_AHEAD = 500;
 
 /** `earlier` are captures of the game right before the line, if the line starts in the middle of an exchange. */
 export function studyLine(fen: string, uci: string[], score: Score, earlier: Step[] = []): Study {
@@ -228,10 +230,12 @@ function firstTaken(won: Kind[], taken: Kind[]): Kind[] {
   return [...won.filter((kind) => !isMinor(kind)), ...minors];
 }
 
-/** A win of material that the engine does not believe in is no win. */
+/** A win of material that the engine does not believe in is no win. With a big lead, its score grows more slowly than the count. */
 function isBelieved(board: Board, gain: number, score: Score): boolean {
+  if (gain === 0) return Math.abs(surplus(board, score)) < 2.5;
+  const winner = Math.sign(gain);
   const doubt = Math.min(2.5, Math.max(1, Math.abs(gain) * 0.75));
-  return gain === 0 ? Math.abs(surplus(board, score)) < 2.5 : Math.sign(gain) * surplus(board, score) > -doubt;
+  return winner * surplus(board, score) > -doubt || ('cp' in score && winner * score.cp >= FAR_AHEAD);
 }
 
 /** How much better for White the engine finds the position than the pieces on the board say, in pawns */

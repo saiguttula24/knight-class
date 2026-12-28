@@ -1,88 +1,163 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, untracked, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  ApplicationRef,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { About } from './about/about';
+import { Address } from './address';
 import { Board } from './board/board';
-import { About } from './about';
 import { Curve } from './curve/curve';
-import { MomentPanel } from './lesson/moment';
-import { Recap } from './lesson/recap';
+import { Duel } from './duel/duel';
+import { Ceremony } from './finale/ceremony';
+import { Finale } from './finale/finale';
+import { First } from './first/first';
+import { Ears } from './hear/ears';
+import { Home } from './home/home';
+import { Join } from './join/join';
+import { Kings } from './kings/kings';
+import { LessonPanel } from './lesson/lesson';
 import { LessonStore } from './lesson/store';
-import { NAME } from './lesson/words';
+import { MatchPanel } from './match/match-panel';
+import { Playing } from './match/playing';
 import { Piece } from './pieces/piece';
-import { Start } from './start/start';
+import { Save } from './save/save';
+import { Scene } from './scene';
+import { SoundButton } from './sound/sound-button';
+import { Shown } from './text/shown';
+import { Visit } from './visit/visit';
 
 const TITLE = document.title;
-
 /** Keys that belong to the thing that has the focus, not to the game on the board */
 const HAS_OWN_ARROWS = 'input, textarea, select, [role="slider"], app-board, app-line';
 
+/** One board that never moves. Every page changes only what it shows and the words around it. */
 @Component({
   selector: 'app-root',
-  imports: [About, Board, Curve, MomentPanel, Piece, Recap, Start],
+  imports: [
+    About,
+    Board,
+    Curve,
+    Duel,
+    Finale,
+    First,
+    Home,
+    Join,
+    LessonPanel,
+    MatchPanel,
+    Piece,
+    Save,
+    SoundButton,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   styleUrl: './app.css',
   host: {
-    '(window:hashchange)': 'followAddress()',
     '(document:keydown.arrowLeft)': 'walk($event, -1)',
     '(document:keydown.arrowRight)': 'walk($event, 1)',
-    '(document:keydown.escape)': 'store.showLesson()',
+    '(document:keydown.escape)': 'shown.clear()',
   },
 })
 export class App {
-  protected readonly store = inject(LessonStore);
-  private readonly board = viewChild.required<ElementRef<HTMLElement>>('board');
-  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+  protected readonly visit = inject(Visit);
+  protected readonly scene = inject(Scene);
+  protected readonly lesson = inject(LessonStore);
+  protected readonly ceremony = inject(Ceremony);
+  protected readonly shown = inject(Shown);
+  private readonly playing = inject(Playing);
+  private readonly kings = inject(Kings);
+  private readonly address = inject(Address);
+  private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
 
-  protected readonly pupil = computed(() => NAME[this.store.side()]);
-  protected readonly facts = computed(() => this.store.moments().map((moment) => moment.facts));
-  protected readonly where = computed(() => {
-    const [current, moments] = [this.store.current(), this.store.moments().length];
-    return current < moments ? `Moment ${current + 1} of ${moments}` : 'Looking back';
-  });
+  protected readonly screen = this.visit.screen;
+  protected readonly act = this.ceremony.act;
+  protected readonly isInside = computed(() => !['first', 'home'].includes(this.screen()));
+  protected readonly moments = computed(() => this.lesson.moments().map(({ facts }) => facts));
+  protected readonly duel = this.scene.duel;
+  /** On the way into the board, until the two kings fill it */
+  protected readonly isClose = computed(
+    () => this.screen() === 'finale' && this.duel() !== undefined,
+  );
+
+  protected readonly back = computed(() => (this.kings.shelf().length > 0 ? 'Your kings' : 'Back'));
 
   constructor() {
-    void this.store.load();
-    this.followAddress();
+    inject(Ears);
+    this.listenBeforeTheBoard();
+    let last = this.screen();
     effect(() => {
-      const place = `${this.store.page()} ${this.store.current()}`;
-      untracked(() => this.arrive(place));
+      const screen = this.screen();
+      if (screen === last) return;
+      last = screen;
+      untracked(() => this.arrive());
     });
     effect(() => {
-      document.title = this.store.page() === 'start' ? TITLE : `${this.store.title()} · Knight Class`;
+      document.title = this.isInside()
+        ? `${this.scene.words().title.replace(/\.$/, '')} · Knight Class`
+        : TITLE;
     });
-  }
-
-  protected followAddress(): void {
-    void this.store.follow(decodeURIComponent(location.hash.slice(1)));
   }
 
   protected play(uci: string): void {
-    if (this.store.page() === 'start') this.store.startWithTry(uci);
-    else void this.store.tryMove(uci);
+    const isNewGame = this.screen() === 'home' && !this.visit.attempt();
+    if (isNewGame) {
+      this.playing.begin('easy', 'white');
+      this.address.go({ page: 'match' });
+    }
+    if (this.screen() === 'match') void this.playing.play(uci);
+    else if (this.screen() === 'lesson') void this.lesson.tryMove(uci);
+    else this.visit.play(uci);
   }
 
-  /** On a phone the field for the visitor's own game is below the board. */
-  protected goToOwnGame(): void {
-    this.panel().nativeElement.querySelector<HTMLElement>('#pgn')?.focus();
+  /** The address can be the one of the shelf already, for example after the very first king. */
+  protected leave(event: Event): void {
+    event.preventDefault();
+    this.visit.goHome();
   }
 
   protected walk(event: Event, by: 1 | -1): void {
-    if (this.store.page() !== 'lesson' || (event.target as HTMLElement).closest(HAS_OWN_ARROWS)) return;
+    if (this.lesson.page() !== 'lesson' || (event.target as HTMLElement).closest(HAS_OWN_ARROWS))
+      return;
     event.preventDefault();
-    this.store.walk(by);
+    this.lesson.walk(by);
   }
 
-  private lastPlace = 'start 0';
+  /** A hand on the board stops everything that moves there by itself, and the same touch can already pick up a piece. */
+  private listenBeforeTheBoard(): void {
+    const page = inject(ApplicationRef);
+    const end = new AbortController();
+    inject(DestroyRef).onDestroy(() => end.abort());
+    const touch = () => {
+      this.shown.clear();
+      this.visit.touch();
+      // The board has to know the new position before it hears of this touch.
+      page.tick();
+    };
+    afterNextRender(() => {
+      const options = { capture: true, signal: end.signal };
+      this.stage().nativeElement.addEventListener('pointerdown', touch, options);
+      this.stage().nativeElement.addEventListener('keydown', touch, options);
+    });
+  }
 
-  /** A new page or a new moment starts at its top, with the board in view and the focus on its heading. */
-  private arrive(place: string): void {
-    if (place === this.lastPlace) return;
-    this.lastPlace = place;
+  /** A new page starts at its top, with the focus on its heading. Only somebody who is playing keeps it on the board. */
+  private arrive(): void {
+    this.shown.clear();
+    const isAfterAGame = this.screen() === 'match' && this.playing.state().phase === 'over';
+    if (isAfterAGame) this.playing.again();
     requestAnimationFrame(() => {
-      const [board, panel] = [this.board().nativeElement, this.panel().nativeElement];
-      const isBeside = board.getBoundingClientRect().right <= panel.getBoundingClientRect().left;
-      const top = isBeside || place.startsWith('start') ? 0 : panel.offsetTop - board.offsetHeight;
-      window.scrollTo({ top, behavior: 'instant' });
-      if (!place.startsWith('start')) panel.querySelector<HTMLElement>('#moment')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const isPlaying =
+        this.screen() === 'rescue' && this.stage().nativeElement.contains(document.activeElement);
+      if (!isPlaying) this.title().nativeElement.focus({ preventScroll: true });
     });
   }
 }

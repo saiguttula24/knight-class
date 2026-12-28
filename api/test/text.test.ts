@@ -29,6 +29,7 @@ describe('what can follow is not told as if it had happened', () => {
     ['You lost a queen and two pawns for a bishop.', 'You lose a queen and two pawns for a bishop.'],
     ['You missed a chance to win a queen.', 'You missed a chance to win a queen.'],
     ['Your knight looks pinned, but it took the pawn.', 'Your knight looks pinned, but it takes the pawn.'],
+    ['Before this move you were better, and then White won a pawn.', 'Before this move you were better, and then White wins a pawn.'],
   ];
   for (const [written, told] of rows) test(written, () => assert.equal(tellAsPossible(written), told));
 });
