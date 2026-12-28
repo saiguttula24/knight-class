@@ -1,0 +1,161 @@
+<div
+  #frame
+  class="frame"
+  [class.ready]="isReady()"
+  [class.solid-view]="isSolid()"
+  [class.flat-view]="isFlat()"
+  (pointerdown)="grab($event)"
+  (click)="click($event)"
+  (mousedown)="$event.preventDefault()"
+>
+  <p class="unseen" [id]="descriptionId">{{ description() }}</p>
+  <p class="unseen" aria-live="polite">{{ announcement() }}</p>
+
+  <img
+    class="ground"
+    alt=""
+    draggable="false"
+    [src]="grounds['3d']"
+    [style.opacity]="blend().ground"
+  />
+
+  <div class="below" [style.opacity]="blend().below"></div>
+
+  <div class="plane" [style.transform]="layout()">
+    <img
+      class="slab"
+      alt=""
+      draggable="false"
+      [src]="grounds['2d']"
+      [style.opacity]="blend().slab"
+    />
+    <div
+      class="squares"
+      role="grid"
+      [attr.aria-label]="label()"
+      [attr.aria-describedby]="descriptionId"
+      (keydown)="walk($event)"
+    >
+      @for (row of rows(); track $index) {
+        <div role="row">
+          @for (square of row; track square.name) {
+            <div role="gridcell">
+              <button
+                type="button"
+                class="square"
+                [class]="square.target"
+                [class.last]="square.isLast"
+                [class.glow]="square.isGlowing"
+                [class.held]="square.name === held()"
+                [class.over]="square.target && square.name === drag()?.over"
+                [attr.data-square]="square.name"
+                [attr.aria-label]="square.label"
+                [attr.aria-pressed]="square.name === held() || null"
+                [tabindex]="square.name === focused() ? 0 : -1"
+                (focus)="focused.set(square.name)"
+              ></button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div
+    class="plane shadows"
+    aria-hidden="true"
+    [style.transform]="layout()"
+    [style.opacity]="blend().shadows"
+  >
+    @for (piece of drawnPieces(); track piece.id) {
+      @if (piece.shadow) {
+        <img
+          class="shadow"
+          alt=""
+          decoding="sync"
+          [class.raised]="piece.isHeld"
+          [class.dragged]="piece.isDragged"
+          [src]="piece.shadow"
+          [style.translate]="piece.shadowPlace"
+          animate.leave="taken"
+        />
+      }
+    }
+  </div>
+
+  <div class="pieces" aria-hidden="true">
+    @for (piece of drawnPieces(); track piece.id) {
+      <div
+        class="piece"
+        [class]="piece.kind"
+        [class.own]="piece.isOwn"
+        [class.nearer]="piece.comesNearer"
+        [class.raised]="piece.isHeld"
+        [class.dragged]="piece.isDragged"
+        [class.touched]="piece.isTouched"
+        [class.target]="piece.isTarget"
+        [style.translate]="piece.place"
+        [style.scale]="piece.size"
+        [style.z-index]="piece.row"
+        animate.leave="taken"
+      >
+        @if (piece.solid) {
+          <div class="solid" [style.opacity]="blend().solid" [style.scale]="blend().solidHeight">
+            <img alt="" decoding="sync" draggable="false" [src]="piece.solid" />
+            <div
+              class="shade"
+              [class.white]="piece.isWhite"
+              [class.shaded]="piece.shade"
+              [style.--reach]="piece.shade"
+              [style.--picture]="'url(' + piece.solid + ')'"
+            ></div>
+          </div>
+        }
+        @if (piece.icon) {
+          <img
+            class="icon"
+            alt=""
+            decoding="sync"
+            draggable="false"
+            [src]="piece.icon"
+            [style.opacity]="blend().icon"
+            [style.scale]="blend().iconHeight"
+          />
+        }
+      </div>
+    }
+  </div>
+
+  <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">
+    @for (plan of drawnPlans(); track $index) {
+      <g class="plan">
+        <path class="shaft edge" [attr.d]="plan.shaft" />
+        <path class="shaft" [attr.d]="plan.shaft" />
+        <path class="head" [attr.d]="plan.head" />
+      </g>
+    }
+    @if (drawnLinks(); as links) {
+      @for (edge of links.rings.length ? [true, false] : []; track edge) {
+        <g class="links" [class.edge]="edge">
+          @for (spoke of links.spokes; track $index) {
+            <path [attr.d]="spoke" />
+          }
+          @for (place of links.rings; track $index) {
+            <circle [attr.cx]="place.x" [attr.cy]="place.y" [attr.r]="ring" />
+          }
+        </g>
+      }
+    }
+  </svg>
+</div>
+
+@if (drawnPromotion(); as promotion) {
+  <div class="behind-promotion" (click)="putBack()"></div>
+  <app-promotion
+    color="white"
+    [style.--x]="promotion.x"
+    [style.--y]="promotion.y"
+    [takesFocus]="promotion.byKeyboard"
+    (chosen)="choose($event)"
+  />
+}

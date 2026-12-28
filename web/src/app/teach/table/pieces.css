@@ -1,0 +1,167 @@
+.solid-view .icon,
+.flat-view :is(.shadow, .solid) {
+  visibility: hidden;
+}
+/* On the dark frame the blue of the shadows would look like light. */
+.shadows {
+  clip-path: inset(var(--corner));
+}
+/* The picture of a shadow begins 1.3 squares left of the foot and 1.3 squares behind it. */
+.shadow {
+  position: absolute;
+  top: calc(var(--corner) - 1.3 * var(--square));
+  left: calc(var(--corner) - 1.3 * var(--square));
+  width: calc(4.9 * var(--square));
+  height: calc(3.2 * var(--square));
+  transition:
+    translate var(--glide),
+    transform 120ms ease-out;
+}
+.pieces {
+  isolation: isolate;
+}
+/* The foot is at 0 0, and one square is 10cqi before the piece gets its size. */
+.piece {
+  position: absolute;
+  transition:
+    translate var(--glide),
+    scale var(--glide),
+    z-index 250ms step-end;
+}
+.nearer {
+  transition:
+    translate var(--glide),
+    scale var(--glide);
+}
+.own {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.own:active {
+  cursor: grabbing;
+}
+.solid,
+.icon {
+  position: absolute;
+  transform-origin: 50% var(--foot);
+  transition: transform 120ms ease-out;
+}
+/* How far the picture of a piece reaches around its foot, in squares */
+.solid {
+  top: calc(var(--up) * -10cqi);
+  left: calc(var(--side) * -10cqi);
+  width: calc(var(--side) * 20cqi);
+  height: calc((var(--up) + var(--down)) * 10cqi);
+  --foot: calc(var(--up) * 10cqi);
+}
+.solid > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The shadow of the piece on the left. The right side of a piece is dark anyway. */
+.shade {
+  --near: rgb(5 8 20 / 0.45);
+  --far: rgb(5 8 20 / 0.15);
+  --top: calc((var(--down) + 0.58 * var(--reach)) / (var(--up) + var(--down)) * 100%);
+  background: linear-gradient(to right, var(--near) 20%, var(--far) 80%);
+  mask:
+    var(--picture) 0 0 / 100% 100%,
+    linear-gradient(to top, #000 calc(var(--top) - 7%), transparent calc(var(--top) + 7%));
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.shade.white {
+  --near: rgb(0 35 118 / 0.32);
+  --far: rgb(0 35 118 / 0.1);
+}
+.shaded {
+  opacity: 1;
+}
+.p {
+  --side: 0.375;
+  --up: 0.76;
+  --down: 0.315;
+}
+.r {
+  --side: 0.435;
+  --up: 1.015;
+  --down: 0.35;
+}
+.n {
+  --side: 0.415;
+  --up: 1.02;
+  --down: 0.35;
+}
+.b {
+  --side: 0.415;
+  --up: 1.09;
+  --down: 0.35;
+}
+.q {
+  --side: 0.485;
+  --up: 1.325;
+  --down: 0.372;
+}
+.k {
+  --side: 0.462;
+  --up: 1.455;
+  --down: 0.378;
+}
+.icon {
+  top: -6.03cqi;
+  left: -5.6cqi;
+  width: 11.2cqi;
+  height: 11.2cqi;
+  --foot: 95%;
+}
+
+/* What is picked up floats a little above the board, and its shadow goes away from it. */
+.raised :is(.solid, .icon) {
+  transform: translateY(-1.4cqi);
+}
+.shadow.raised {
+  transform: translate(calc(0.34 * var(--square)), calc(0.08 * var(--square)));
+}
+.piece.dragged {
+  z-index: 8 !important;
+  transition: none;
+}
+.shadow.dragged {
+  transition: transform 120ms ease-out;
+}
+/* The finger must not hide the piece. */
+.touched :is(.solid, .icon) {
+  transform: translateY(-6cqi) scale(1.35);
+}
+.target {
+  opacity: 0.35;
+}
+.taken {
+  animation: taken 220ms 60ms ease-in both;
+}
+@keyframes taken {
+  to {
+    opacity: 0;
+  }
+}
+/* On the way from one view to the other, the camera says where everything is. */
+.frame:not(.solid-view, .flat-view) :is(.piece, .shadow) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .shadow,
+  .solid,
+  .shade,
+  .icon {
+    transition: none;
+  }
+  .taken {
+    animation: none;
+  }
+}

@@ -1,0 +1,200 @@
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+/* The page of the opponent that teaches. It sets the names that the global styles already use, so nothing has to be undone. */
+html[data-light] {
+  --night: #07080b;
+  --dawn: #2e2b30;
+  --ivory: #f6efe5;
+  --soft: #beb6aa;
+  --lit: #ffc98f;
+  --on-lit: #1b130a;
+  --wrong: #e2542f;
+
+  --ground: var(--night);
+  --dark: var(--ground);
+  --light: var(--ivory);
+  --ink: var(--on-lit);
+  --signal: var(--lit);
+  --sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: var(--sans);
+  --text: 18px;
+  --side: 5vw;
+}
+html[data-light='dawn'] {
+  --ground: var(--dawn);
+}
+html[data-light],
+html[data-light] body {
+  background: var(--ground);
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  color: var(--ivory);
+
+  &.waiting-for-letters {
+    visibility: hidden;
+  }
+  h1,
+  h2 {
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  h1 {
+    font-size: clamp(44px, 5.9vw, 84px);
+    text-wrap: balance;
+  }
+  p {
+    max-width: 34em;
+  }
+  button {
+    font-weight: 600;
+  }
+  :focus-visible {
+    box-shadow: none;
+  }
+  h1:focus-visible {
+    outline: none;
+  }
+}
+
+.head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 22px var(--side) 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+  }
+}
+.more {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 17px;
+}
+
+/* One lit button on every screen: the thing to do next */
+.lit,
+.plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 1.5px solid var(--ivory);
+  border-radius: 27px;
+  background: none;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.lit {
+  border-color: var(--lit);
+  background: var(--lit);
+  color: var(--on-lit);
+}
+.lit:hover {
+  border-color: var(--ivory);
+  background: var(--ivory);
+}
+.plain:hover {
+  border-color: var(--lit);
+  color: var(--lit);
+}
+.lit:disabled {
+  border-color: transparent;
+  background: rgb(246 239 229 / 0.14);
+  color: var(--ivory);
+  cursor: default;
+}
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 5px;
+}
+.link:hover {
+  color: var(--lit);
+}
+.head .link {
+  text-decoration: none;
+}
+.problem {
+  padding-left: 16px;
+  border-left: 4px solid var(--wrong);
+  font-weight: 500;
+}
+.problem:empty {
+  display: none;
+}
+
+/* The line that says which seal belongs to the note */
+.number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px), (max-height: 500px) {
+  html[data-light] {
+    --text: 17px;
+    --side: 24px;
+  }
+  .head {
+    gap: 6px;
+    padding: 8px 14px 0 20px;
+  }
+  .brand {
+    font-size: 17px;
+
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .head .link {
+    display: none;
+  }
+}
+/* Where the board needs all the room, its switch moves into the head. */
+.in-head {
+  display: none;
+}
+@media (max-width: 900px) and (orientation: portrait), (max-height: 500px) {
+  .in-head {
+    display: block;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 520ms;
+}

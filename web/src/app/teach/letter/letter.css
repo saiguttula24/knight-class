@@ -1,0 +1,280 @@
+/*
+  One cqw is a hundredth of the width, so the letter is the same object at every size. The envelope is 90 wide and 60
+  high. It lies closer while it is sealed, and further away and lower while it is open: then its lid needs the room above.
+*/
+:host {
+  display: block;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 5 / 4;
+  color: #1d1b18;
+  font-family: 'Instrument Sans Variable', sans-serif;
+  --far: translateY(15cqw) scale(0.8);
+  --shut: rotateX(-176deg);
+  --folded: translate(-1cqw, 6cqw) rotate(-4deg) scale(1.06);
+  --above: translateY(-45cqw);
+  --read: translateY(-20.4cqw) scale(1.25);
+}
+.scene,
+.scene :is(div, span) {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+.scene {
+  inset: 0;
+}
+/* A little of the light falls on the ground. Without it, nothing could cast a shadow in the dark. */
+.light {
+  inset: -15cqw;
+  background-image: radial-gradient(closest-side, rgb(255 214 170 / 0.07), transparent);
+}
+.envelope {
+  left: 5cqw;
+  top: 10cqw;
+  width: 90cqw;
+  height: 60cqw;
+  perspective: 240cqw;
+}
+:host(:not([data-pose='sealed'])) .envelope {
+  transform: var(--far);
+}
+
+/* The shadow is a picture in nine parts, so it fits every sheet. A blurred box-shadow is too slow while things move. */
+.ground {
+  box-sizing: border-box;
+  inset: -9cqw;
+  border: 20cqw solid transparent;
+  border-image: url('/teach/letter/sheet-shadow.webp') 120 / 20cqw;
+}
+.lining,
+.pocket,
+.cast {
+  inset: 0;
+}
+.lining {
+  height: 32cqw;
+  background-image: url('/teach/letter/lining.webp');
+}
+.pocket {
+  z-index: 4;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background-image: url('/teach/letter/pocket.webp');
+}
+.cast {
+  z-index: 5;
+  background-image: url('/teach/letter/cast.webp');
+}
+.number {
+  right: 0;
+  bottom: 3cqw;
+  left: 0;
+  font-size: max(9px, 2.3cqw);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/*
+  The lid has two sides. Both turn by the same angle around the upper edge of the envelope: 0 is closed. The inner side
+  looks the other way, so only one of them can be seen.
+*/
+.lid {
+  width: 90cqw;
+  height: 33cqw;
+  backface-visibility: hidden;
+}
+.outer {
+  z-index: 6;
+  transform-origin: 50% 0;
+  background-image: url('/teach/letter/lid.webp');
+}
+.inner {
+  z-index: 2;
+  bottom: 100%;
+  rotate: x -180deg;
+  transform-origin: 50% 100%;
+  background-image: url('/teach/letter/lid-inner.webp');
+}
+:host(:not([data-pose='sealed'])) :is(.lid, .above) {
+  transform: rotateX(180deg);
+}
+
+/* The seal and its two halves are three pictures of the same size at the same place. */
+.wax {
+  z-index: 7;
+  left: 33.5cqw;
+  top: 22cqw;
+  width: 24cqw;
+  height: 24cqw;
+}
+.whole {
+  background-image: url('/teach/letter/seal.webp');
+}
+.drop {
+  background-image: url('/teach/letter/seal-shadow.webp');
+}
+.below {
+  background-image: url('/teach/letter/seal-below.webp');
+  opacity: 0;
+}
+.above {
+  transform-origin: 50% -22cqw;
+  background-image: url('/teach/letter/seal-above.webp');
+  opacity: 0;
+}
+:host(:not([data-pose='sealed'])) :is(.cast, .whole, .drop) {
+  opacity: 0;
+}
+:host([data-pose='open']) .below {
+  transform: translate(0.1cqw, 0.4cqw) rotate(1.2deg);
+  opacity: 1;
+}
+:host([data-pose='open']) .above {
+  z-index: 1;
+  opacity: 1;
+}
+
+/*
+  The note is folded a little above its middle, as people do it: folded, the edge of the lower half looks out.
+  The upper half turns, the lower one never does.
+*/
+.note {
+  z-index: 3;
+  left: 4cqw;
+  top: -5.8cqw;
+  width: 82cqw;
+  height: 52.8cqw;
+  perspective: 240cqw;
+  perspective-origin: 50% 25.8cqw;
+  transform-origin: 50% 39.3cqw;
+}
+.note .ground {
+  top: 17cqw;
+}
+.note .ground.top {
+  top: -9cqw;
+  bottom: 17cqw;
+  opacity: 0;
+}
+.half {
+  width: 100%;
+}
+.lower {
+  top: 25.8cqw;
+  height: 27cqw;
+  overflow: hidden;
+}
+/* It reaches a hair over the fold, so that the ground never shines through there. */
+.upper {
+  height: 25.95cqw;
+  transform: var(--shut);
+  transform-origin: 50% 25.8cqw;
+  transform-style: preserve-3d;
+}
+/* Firefox only hides the back of something that has a transform of its own. */
+.face {
+  inset: 0;
+  overflow: hidden;
+  transform: rotateX(0);
+  backface-visibility: hidden;
+}
+/* The side with the words turns away from the light while it stands up. */
+.dim {
+  background: #1b1412;
+  opacity: 0;
+}
+.blank {
+  overflow: visible;
+  transform: rotateX(180deg);
+  background-image: url('/teach/letter/note-folded.webp');
+}
+.blank::after {
+  content: '';
+  position: absolute;
+  inset: 100% -0.2cqw -0.8cqw 0.3cqw;
+  background: linear-gradient(rgb(29 27 24 / 0.45), transparent);
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 82cqw;
+  height: 52.8cqw;
+  box-sizing: border-box;
+  padding: 5.6cqw 6.6cqw 4.8cqw;
+  background-image: url('/teach/letter/note.webp');
+  background-position: 0 100%;
+}
+.lower .page {
+  top: -25.8cqw;
+}
+.page p {
+  margin: 0;
+}
+.page .first {
+  font-size: 6cqw;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.page .long {
+  font-size: 4.9cqw;
+}
+.page .rest {
+  margin-top: 2.2cqw;
+  font-size: calc(3px + 2.95cqw);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.page .signed {
+  margin-top: auto;
+  font-size: calc(3px + 1.9cqw);
+}
+:host([data-pose='hidden']) .note {
+  z-index: 8;
+  transform: var(--folded);
+}
+:host([data-pose='open']) .note {
+  z-index: 8;
+  transform: var(--read);
+}
+:host([data-pose='open']) .top {
+  opacity: 1;
+}
+:host([data-pose='open']) .upper {
+  transform: none;
+}
+/* When nothing moves any more, the note is one piece again, without a gap in the fold. */
+:host([data-pose='open']:not([data-movement])) .lower {
+  overflow: visible;
+}
+:host([data-pose='open']:not([data-movement])) .upper {
+  visibility: hidden;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container (width < 460px) {
+  .note {
+    --read: translateY(-17.7cqw) scale(1.37);
+  }
+}
+@container (width < 300px) {
+  .light {
+    display: none;
+  }
+}
+@container (width < 130px) {
+  .number {
+    display: none;
+  }
+}

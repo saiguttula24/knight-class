@@ -1,0 +1,74 @@
+<picture>
+  <source media="(max-width: 760px)" srcset="/teach/night-phone.jpg" width="780" height="1040" />
+  <img
+    src="/teach/night.jpg"
+    width="1600"
+    height="1000"
+    alt="A white king of porcelain lies on a chess board of stone, in a strip of warm light. The black pieces stand in the dark behind it."
+    fetchpriority="high"
+    [class.lit-up]="hasLight()"
+    (load)="hasLight.set(true)"
+  />
+</picture>
+
+<main>
+  <h1 tabindex="-1">Every chess computer plays to win. <span>This one plays to teach.</span></h1>
+  <p class="idea">
+    It reads your games and finds out what you often overlook. Then it leads you to exactly that
+    chance. Before the game, it writes down whether you will see it.
+  </p>
+
+  @if (teacher.choices(); as players) {
+    @if (players.length > 0) {
+      <div class="choice">
+        <h2 #question tabindex="-1">Which one is you?</h2>
+        @for (player of players; track player.site) {
+          <button type="button" class="plain" (click)="choose(player)">
+            {{ sayPlayer(player, now) }}
+          </button>
+        }
+        <button type="button" class="link none" (click)="askAgain()">None of them</button>
+      </div>
+    } @else {
+      <form (submit)="read($event)">
+        <label for="pupil">Your name on Lichess or Chess.com</label>
+        <div class="row">
+          <input
+            #field
+            id="pupil"
+            name="pupil"
+            placeholder="your-name"
+            autocomplete="username"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="go"
+            aria-describedby="pupil-problem"
+            [value]="typed()"
+            (input)="typed.set($any($event.target).value)"
+            (focus)="teacher.wakeEngine()"
+          />
+          <button type="submit" class="lit" [attr.aria-disabled]="teacher.isLooking()">
+            @if (teacher.isLooking()) {
+              Looking
+            } @else {
+              Read<span class="more-words">&nbsp;my games</span>
+            }
+          </button>
+        </div>
+        <p class="problem" id="pupil-problem" role="alert">{{ teacher.problem() }}</p>
+      </form>
+      <div class="practice">
+        <p>
+          <strong>No account?&nbsp;</strong>
+          <button type="button" class="link" (click)="teacher.practice()">
+            Take our practice player
+          </button>
+        </p>
+        <p class="honest">
+          It is simulated. A computer played these 12 games like a beginner. We chose games in which
+          it often overlooks forks.
+        </p>
+      </div>
+    }
+  }
+</main>

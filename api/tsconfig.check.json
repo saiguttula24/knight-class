@@ -12,6 +12,7 @@
   ],
   "exclude": [
     "node_modules",
-    "scripts/kings"
+    "scripts/kings",
+    "scripts/teach"
   ]
 }

@@ -1,0 +1,35 @@
+<header class="head">
+  <a class="brand" href="#/teach" (click)="$event.preventDefault(); teacher.restart()">
+    <svg viewBox="20 8 60 88" aria-hidden="true">
+      <path
+        d="M65.2 81.6C65.8 78.9 68.6 73.4 70.1 64.5C71.5 58.4 72.4 53.7 72.1 53.7C71.7 42.8 70 37 67.8 33.1C65.4 28.6 60.1 23 56.9 20.3C54.6 17.9 52 14.1 51 14.1C49.8 14.1 47.8 17.6 46.3 20.1C44.8 22.6 44.6 22 41.8 23.7C38.9 25.8 34.4 32.2 31.5 35.4C28.7 38.6 25.8 43.6 24.1 45.7C22.6 48.5 23.4 51.3 26.2 53.4C28.6 54.7 32.7 54.4 36.8 53.6C40.6 52.9 44.6 55.8 45.4 57.1C45.9 59.7 43.2 64.7 40.8 66.8C37.6 70.3 36 75.2 35.5 81.6ZM29 84h42v6H29z"
+      />
+    </svg>
+    Knight Class
+  </a>
+  @if (hasBoard()) {
+    <app-switch class="in-head" [(view)]="view" />
+  }
+  <div class="more">
+    @if (shown().step === 'playing' || shown().step === 'look-again') {
+      <button type="button" class="link" (click)="teacher.restart()">Leave the game</button>
+    }
+    <app-speaker />
+  </div>
+</header>
+
+@let course = shown();
+@switch (course.step) {
+  @case ('start') {
+    <app-start />
+  }
+  @case ('reading') {
+    <app-reading [course]="course" />
+  }
+  @case ('written') {
+    <app-written [course]="course" [view]="view()" />
+  }
+  @default {
+    <app-game [course]="course" [(view)]="view" />
+  }
+}

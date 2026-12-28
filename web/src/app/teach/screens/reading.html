@@ -1,0 +1,79 @@
+<main>
+  <div class="words">
+    <h1 tabindex="-1">
+      @if (count(); as count) {
+        {{ count[0] }} <span>{{ count[1] }}</span>
+      } @else {
+        {{ title() }}
+      }
+    </h1>
+    <p>
+      @if (isDone()) {
+        @if (course().pupil === 'practice') {
+          It is our simulated practice player.
+        }
+        {{ others() }}
+      } @else {
+        {{ course().read.length }} of {{ course().games.length }} games.
+        <span aria-hidden="true">{{ teacher.live().looked() }} positions so far.</span>
+        @if (columns() === 2) {
+          <span class="current" aria-hidden="true">{{ current() }}</span>
+        }
+      }
+    </p>
+    @if (canStop()) {
+      <button type="button" class="link" (click)="teacher.readNoMore()">That is enough</button>
+    }
+  </div>
+  <div class="next" [class.waiting]="!isDone()">
+    <p>{{ goal() }}</p>
+    <button type="button" class="lit" [disabled]="!isDone()" (click)="teacher.write()">
+      Write it down
+    </button>
+  </div>
+
+  <div class="trouble">
+    <p class="problem" role="alert">{{ teacher.problem() }}</p>
+    @if (teacher.problem()) {
+      <button type="button" class="plain" (click)="teacher.retry()">Try once more</button>
+    }
+  </div>
+
+  <ol [class.many]="columns() === 2" [style.--rows]="perColumn()">
+    @for (row of rows(); track row.id) {
+      <li>
+        <span class="name">{{ row.name }}</span>
+        <span class="spoken">{{ row.spoken }}</span>
+        <div class="line">
+          <svg
+            [attr.viewBox]="'0 0 ' + width() + ' 100'"
+            [class.sudden]="row.isSudden"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path [attr.d]="row.path" />
+          </svg>
+          @if (row.tip; as tip) {
+            <i class="tip" [style.left.%]="tip.x" [style.top.%]="tip.y"></i>
+          }
+          @for (dot of row.dots; track $index) {
+            <i
+              class="dot"
+              [class.seen]="dot.wasSeen"
+              [class.aside]="dot.isAside"
+              [style.left.%]="dot.x"
+              [style.top.%]="dot.y"
+            ></i>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+  <p class="key">
+    <span>Every line is a game. Up means winning.</span>
+    <span><i class="dot seen"></i>a chance that was seen</span>
+    <span><i class="dot"></i>a chance that was overlooked</span>
+  </p>
+</main>
+<!-- Its pictures arrive now, so that the note is there at once. -->
+<app-letter class="ahead" state="hidden" inert />

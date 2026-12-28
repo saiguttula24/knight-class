@@ -8,6 +8,8 @@ No account and nothing to install. Without an account at a chess site there is a
 
 ![Four squares of a chess board. On the left the white king lies on the ground next to the black one: Lost a game? On the right it stands, and the black king lies: Win it back.](web/public/preview.jpg)
 
+There is also a demo of something new: [an opponent that plays to teach](#the-opponent-that-plays-to-teach).
+
 - `web/`: website with the board, the shelf and the chess engine (Angular)
 - `api/`: the AI coach, the chess knowledge and the API (Express, TypeScript, MongoDB)
 
@@ -29,6 +31,29 @@ Everything about a player stays in the browser: the name, the games and the king
 - The check knows moves, pieces, squares and tactics. It cannot tell whether a sentence is good advice.
 - How strong the opponent plays is measured against Stockfish and other levels, not against people.
 - New games from Chess.com can take up to twelve hours to arrive. Pasting a game always works.
+
+## The opponent that plays to teach
+
+**[Try the demo: knight-class.vercel.app/#/teach](https://knight-class.vercel.app/#/teach)**
+
+Every chess computer plays to win. This one finds out what a player often overlooks, and then plays so that exactly this chance comes up in the game.
+
+![A chess board in 3D. A white knight attacks the black queen and a black rook at the same time. Next to it: Fork. It wins a rook for a knight.](web/public/teach/preview.jpg)
+
+1. **Read.** It goes through up to 30 of the last games and counts the chances for a fork, a pin and a discovered attack, and how many of them the player saw. Without an account there is a simulated practice player.
+2. **Guess.** Before the game it writes down whether the player will see the next chance, and seals the note. The page shows a number that was made from the note (SHA-256). After the game everybody can check that no word was changed.
+3. **Lead.** It keeps the game level and looks for a square where a piece of the player would attack two others. Then it plays normal moves that bring this closer. If the player does something else, it makes a new plan. Stockfish calculates in the browser, and our own code makes the plan. No language model decides a move.
+4. **Explain.** After the game it opens the note, and shows for every move what it was planning and how likely the chance seemed.
+
+Does the chance really come? Simulated players of three strengths played 180 games against it. From the same openings they also played 180 games against an opponent that is as strong as they are, but has no plan:
+
+| Chance within 14 moves | Plays to teach | Without a plan |
+| --- | --- | --- |
+| Fork | 59 of 60 games | 3 of 60 |
+| Pin | 47 of 60 | 0 of 60 |
+| Discovered attack | 53 of 60 | 1 of 60 |
+
+What this does not show: no real player was part of it, so nobody knows yet whether people learn more this way. The games begin with openings in which the plan works well. After most others it finds a chance in only one or two games out of three. The chance for a discovered attack mostly comes right after the player's first move, so there is little to plan.
 
 ## Run it on your computer
 
@@ -73,6 +98,7 @@ On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API,
 - `npm test` in `web/` checks the board, loading games, the turning point, the rescue, the shelf and the pages.
 - `npm run evals` in `api/` lets the real AI teach two lessons and answer four questions, and grades the result. With `-- --all --save`, lessons without a mistake become the examples on the website.
 - `npx tsx scripts/kings/make.ts` in `api/` makes the kings of the day again: weak engines play hundreds of games against each other, and the best thrown-away wins are kept. That takes about two hours.
+- `npx tsx scripts/teach/measure.ts` in `api/` tells how to play the games against the opponent that teaches again, and those without a plan.
 
 To work without any AI, start the stand-in with `npx tsx scripts/stand-in.ts` and the API with `AI_API_URL=http://localhost:8790/v1 AI_MODEL=stand-in npm run dev`. The stand-in can also lie, skip its tools or obey strangers, to see whether the check notices.
 

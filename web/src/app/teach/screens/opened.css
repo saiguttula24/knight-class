@@ -1,0 +1,126 @@
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px 6%;
+  padding: clamp(20px, 9svh, 110px) var(--side) 48px;
+}
+app-letter {
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  view-transition-name: letter;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+h1 {
+  font-size: clamp(44px, 5.2vw, 76px);
+}
+.waiting {
+  visibility: hidden;
+}
+.proof {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 10px 24px;
+  margin: 0;
+}
+dt {
+  color: var(--soft);
+}
+dd {
+  margin: 0;
+}
+.number {
+  color: var(--soft);
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  white-space: pre;
+}
+.now {
+  color: var(--lit);
+}
+pre {
+  margin: 12px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--soft);
+  font:
+    400 15px/1.5 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words {
+    transition: opacity 0.5s;
+  }
+  .waiting {
+    opacity: 0;
+  }
+  .number span {
+    animation: fit 0.35s ease-out backwards;
+  }
+}
+@keyframes fit {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-block: 0 24px;
+  }
+  app-letter {
+    align-self: center;
+    max-width: min(100%, 52svh);
+  }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .words {
+    align-items: stretch;
+    gap: 14px;
+  }
+  .lit {
+    width: 100%;
+  }
+}
+@media (max-height: 720px) and (orientation: portrait) {
+  app-letter {
+    max-width: 44svh;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  .words {
+    gap: 10px;
+  }
+  .proof {
+    gap: 8px;
+  }
+  dl {
+    gap: 4px 16px;
+  }
+  .number {
+    font-size: 26px;
+  }
+}

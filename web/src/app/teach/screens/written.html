@@ -1,0 +1,36 @@
+<main>
+  <app-letter
+    [state]="state()"
+    [number]="number()"
+    [words]="course().sealed.note.text"
+    [signedAt]="sayWhen(course().sealed.note.writtenAt)"
+    (settled)="settle()"
+  />
+  <div class="words">
+    <h1 tabindex="-1">I have written something down.</h1>
+    <p class="lead">
+      @if (course().report.pupil === 'practice') {
+        From now on you play for the simulated player. The note says whether it will see its chance.
+      } @else {
+        It says whether you will see your chance in this game.
+      }
+      We open it afterwards.
+    </p>
+    <div class="proof" [class.waiting]="!isSealed()">
+      <p class="number">{{ number() }}</p>
+      <p>This number was made from the note. If I changed one word, it would no longer fit.</p>
+    </div>
+    <button type="button" class="lit" [class.waiting]="!isSealed()" (click)="teacher.startGame()">
+      Start the game
+    </button>
+    <app-fold label="Show the whole number" [class.waiting]="!isSealed()">
+      <p>
+        The number has 64 digits, and I only show the first eight. If you want to be sure, take a
+        photo of all of them now.
+      </p>
+      <app-whole-number [seal]="course().sealed.seal" />
+    </app-fold>
+  </div>
+</main>
+<!-- Its pictures arrive now, so that the game can begin at once. -->
+<app-table class="ahead" [fen]="course().start.fen" [view]="view()" inert />

@@ -1,0 +1,47 @@
+<section>
+  <app-letter
+    [state]="state()"
+    [number]="number()"
+    [words]="sealed().note.text"
+    [signedAt]="sayWhen(sealed().note.writtenAt)"
+    (settled)="settle()"
+  />
+  <div class="words" [class.waiting]="fits() === undefined">
+    <h1 #title tabindex="-1">{{ ending() }}</h1>
+    <div class="proof" role="status">
+      @if (fits() === true) {
+        <dl>
+          <dt>Before the game</dt>
+          <dd class="number">{{ number() }}</dd>
+          <dt>Calculated again</dt>
+          <dd class="number now" [attr.aria-label]="number()">
+            @for (sign of number(); track $index) {
+              <span aria-hidden="true" [style.animation-delay.ms]="500 + $index * 90">{{
+                sign
+              }}</span>
+            }
+          </dd>
+        </dl>
+        <p>The number still fits, so nobody has changed a word.</p>
+      } @else if (fits() === false) {
+        <p class="problem">The number does not fit any more. Do not trust this note.</p>
+      }
+    </div>
+    <p>{{ score() }}</p>
+    <div class="row">
+      <button type="button" class="lit" (click)="teacher.explain()">Show me how you did it</button>
+    </div>
+    <app-fold label="Check it yourself">
+      <p>
+        This is the exact text behind the number. Put it into any program for SHA-256, without a new
+        line at the end.
+      </p>
+      <pre>{{ text() }}</pre>
+      <button type="button" class="link" (click)="copy()">
+        {{ isCopied() ? 'Copied' : 'Copy the text' }}
+      </button>
+      <p>The result has to be this number, with all of its 64 digits.</p>
+      <app-whole-number [seal]="sealed().seal" />
+    </app-fold>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+@let now = course();
+<main [attr.data-step]="now.step">
+  <!-- The board only hides while the note lies there, so it is back at once with all of its pictures. -->
+  <div class="stage" [hidden]="now.step === 'opened'">
+    <app-switch class="above" [(view)]="view" />
+    <app-table
+      [fen]="fen()"
+      [view]="view()"
+      [movable]="isPupilToMove()"
+      [lastMove]="lastMove()"
+      [guide]="guide()"
+      [links]="links()"
+      [arrows]="arrows()"
+      [label]="label()"
+      (moved)="teacher.play($event)"
+    />
+  </div>
+  @if (now.step === 'opened') {
+    <app-opened [course]="now" />
+  } @else {
+    <div class="words">
+      @switch (now.step) {
+        @case ('playing') {
+          <h1 tabindex="-1" class="calm">{{ isPupilToMove() ? 'Your move.' : 'My move.' }}</h1>
+          <p class="lead">
+            {{ place() }}<br /><span class="soft">{{ news() }}</span>
+          </p>
+        }
+        @case ('look-again') {
+          <h1 tabindex="-1" class="mid">Look again.</h1>
+          <div class="said" aria-live="polite">
+            <p class="lead">
+              @if (now.remark; as remark) {
+                {{ remark }} Your piece is back.
+              } @else {
+                My last move gave you a chance, and your move lets it go. I have put your piece
+                back.
+              }
+            </p>
+            @if (now.help > 0) {
+              <p class="hint">{{ now.chance.hints[0] }}</p>
+            }
+            @if (now.help > 1) {
+              <p class="hint">{{ now.chance.hints[1] }}</p>
+            }
+            @if (now.help > 2) {
+              <p class="hint">
+                It is <strong>{{ now.chance.san }}</strong>. Play it on the board.
+              </p>
+            }
+          </div>
+          @if (now.help < 3) {
+            <button type="button" class="plain" (click)="help(now.help)">
+              {{ ['Give me a hint', 'One more hint', 'Show me the move'][now.help] }}
+            </button>
+          }
+        }
+        @case ('seen') {
+          <div class="said" role="status">
+            <h1
+              tabindex="-1"
+              class="huge"
+              [class.long]="now.chance.pattern === 'discovered-attack'"
+            >
+              {{ sayPattern(now.chance.pattern) }}
+            </h1>
+            <p class="lead">{{ now.remark ?? now.chance.text }}</p>
+            @if (!now.remark && now.chance.prize) {
+              <p class="prize">{{ now.chance.prize }}</p>
+            }
+          </div>
+          <button type="button" class="lit" (click)="teacher.openNote()">Open the note</button>
+        }
+        @case ('no-chance') {
+          <h1 tabindex="-1" class="mid">No {{ PATTERN[now.sealed.note.pattern] }} this time.</h1>
+          <p class="lead">I tried and did not get you there. The note does not count.</p>
+          <div class="row">
+            <button type="button" class="lit" (click)="teacher.playAgain()">Try again</button>
+            <button type="button" class="plain" (click)="teacher.explain()">
+              Show me what you tried
+            </button>
+          </div>
+        }
+        @case ('explained') {
+          <app-explained [course]="now" />
+        }
+      }
+      <p class="problem" role="alert">{{ teacher.problem() }}</p>
+      @if (teacher.problem()) {
+        <button type="button" class="plain" (click)="teacher.retry()">Try once more</button>
+      }
+      @if (now.step === 'playing' || now.step === 'look-again' || now.step === 'seen') {
+        <div class="sealed">
+          <app-letter state="sealed" [number]="number()" />
+          <p>
+            My note about this game
+            <span class="number">{{ number() }}</span>
+          </p>
+        </div>
+      }
+    </div>
+  }
+</main>

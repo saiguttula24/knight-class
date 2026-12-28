@@ -1,0 +1,196 @@
+:host {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+picture {
+  position: absolute;
+  z-index: -1;
+  /* It begins above the head of the page, so the night has no edge. */
+  inset: -66px 0 0;
+  overflow: clip;
+}
+img {
+  position: absolute;
+  bottom: -6%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 100%;
+}
+/* The light comes on when the picture is there. */
+img {
+  opacity: 0;
+}
+.lit-up {
+  opacity: 1;
+  transition: opacity 1.1s ease-out;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 34px var(--side) 40px;
+}
+h1 {
+  max-width: 11em;
+}
+h1 span {
+  display: block;
+  color: var(--lit);
+}
+.idea {
+  max-width: 560px;
+  font-size: 20px;
+}
+form,
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+}
+/* The way back stands beside the question, but the keyboard comes to the players first. */
+.choice {
+  position: relative;
+}
+.none {
+  position: absolute;
+  top: -8px;
+  right: 0;
+}
+label {
+  font-size: 17px;
+  font-weight: 500;
+}
+.row {
+  display: flex;
+  gap: 10px;
+}
+input {
+  flex: 1 1 210px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 1.5px solid rgb(246 239 229 / 0.55);
+  border-radius: 27px;
+  background: rgb(7 8 11 / 0.72);
+  font-size: 18px;
+  font-weight: 500;
+}
+input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.row .lit {
+  flex: none;
+}
+/* The words stand on the picture. */
+.practice {
+  text-shadow:
+    0 0 3px var(--night),
+    0 0 12px var(--night);
+}
+.practice .link {
+  color: var(--lit);
+  font-weight: 600;
+}
+.practice strong {
+  font-weight: 600;
+}
+.honest {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.choice h2 {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.choice .plain {
+  background: rgb(7 8 11 / 0.72);
+}
+/* It points at the king that has fallen: whoever has no games can help somebody else. */
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .practice {
+    position: absolute;
+    left: 59.6%;
+    bottom: calc(20% + 88px);
+    width: 208px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .practice .link {
+    display: block;
+    min-height: 40px;
+  }
+  .practice::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: calc(100% + 12px);
+    width: 1.5px;
+    height: 76px;
+    background: var(--ivory);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1150px) {
+  form,
+  .choice {
+    max-width: 48vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit-up {
+    transition: none;
+  }
+}
+@media (min-width: 761px) {
+  h1 span {
+    white-space: nowrap;
+  }
+}
+/* On a high screen only a part of the picture fits, and that is the king. */
+@media (max-aspect-ratio: 1/1) {
+  img {
+    object-position: 97% 100%;
+  }
+}
+@media (max-width: 760px) {
+  /* The words are there for a screen reader. */
+  .more-words {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  /* The upper half of the picture is dark, and the words stand on it. The light begins below them, however long they are. */
+  :host {
+    display: grid;
+    grid-template: auto minmax(190px, 1fr) / minmax(0, 1fr);
+  }
+  main {
+    grid-row: 1;
+  }
+  picture {
+    position: relative;
+    inset: 0;
+    grid-row: 2;
+    overflow: visible;
+  }
+  img {
+    top: -250px;
+    bottom: auto;
+    height: calc(100% + 250px);
+    object-position: 50% 0;
+  }
+  main {
+    gap: 14px;
+    padding-block: 12px 0;
+  }
+  .idea {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+}

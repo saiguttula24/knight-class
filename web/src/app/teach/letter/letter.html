@@ -1,0 +1,45 @@
+<!-- Both halves of the note are windows onto the same page, so the words run on over the fold. -->
+<ng-template #page>
+  <div class="page">
+    @if (pose() === 'open') {
+      <p class="first" [class.long]="parts().first.length > 70">{{ parts().first }}</p>
+      <p class="rest">{{ parts().rest }}</p>
+      <p class="signed">{{ signedAt() }}</p>
+    }
+  </div>
+</ng-template>
+
+<div class="scene" role="img" [attr.aria-label]="name()">
+  <span class="light"></span>
+  <div class="envelope">
+    <span class="ground"></span>
+    <span class="lining"></span>
+    <span class="lid inner"></span>
+    <div class="note">
+      <span class="ground"></span>
+      <span class="ground top"></span>
+      <div class="half lower"><ng-container [ngTemplateOutlet]="page" /></div>
+      <div class="half upper">
+        <div class="face"><ng-container [ngTemplateOutlet]="page" /></div>
+        <div class="face dim"></div>
+        <div class="face blank"></div>
+      </div>
+    </div>
+    <div class="pocket">
+      @if (pose() !== 'hidden') {
+        <span class="number">{{ number() }}</span>
+      }
+    </div>
+    <span class="cast"></span>
+    <span class="lid outer"></span>
+    <span class="wax drop"></span>
+    <span class="wax whole"></span>
+    <span class="wax below"></span>
+    <span class="wax above"></span>
+  </div>
+</div>
+<p class="spoken" aria-live="polite">
+  @if (pose() === 'open' && isStill()) {
+    {{ words() }} {{ signedAt() }}
+  }
+</p>

@@ -1,0 +1,53 @@
+<h1 tabindex="-1">{{ course().chance ? 'How I led you there.' : 'What I tried.' }}</h1>
+
+@if (picture(); as picture) {
+  <div class="thought" aria-live="polite">
+    @if (picture.thought; as thought) {
+      <h2>{{ thought.number }}… {{ thought.san }}</h2>
+      <p>{{ thought.text }}</p>
+    } @else {
+      <h2>{{ picture.move.san }}</h2>
+      <p>{{ idea() }}</p>
+    }
+  </div>
+
+  <dl>
+    @if (picture.thought; as thought) {
+      <div class="lit-number">
+        <dt>My guess that your chance comes within three moves</dt>
+        <dd>{{ thought.hope }}%</dd>
+      </div>
+      <div class="aside">
+        <dt>Positions I looked at for this move</dt>
+        <dd>{{ thought.looked.toLocaleString('en') }}</dd>
+      </div>
+    } @else {
+      <div class="lit-number">
+        <dt>Positions I looked at in this game</dt>
+        <dd>{{ looked().toLocaleString('en') }}</dd>
+      </div>
+      <div>
+        <dt>Moves that a language model has decided</dt>
+        <dd>0</dd>
+      </div>
+    }
+  </dl>
+  <app-hope-line [class.over]="!picture.thought" [values]="hopes()" [index]="course().index" />
+}
+
+@if (isLast()) {
+  <p class="real">
+    The chess engine Stockfish counts, and our own program makes the plan. The next game is about a
+    {{ next() }}.
+  </p>
+}
+<div class="row">
+  <button type="button" class="plain" [disabled]="course().index === 0" (click)="teacher.walk(-1)">
+    Back
+  </button>
+  @if (isLast()) {
+    <button type="button" class="lit" (click)="teacher.playAgain()">Play again</button>
+  } @else {
+    <button type="button" class="lit" (click)="teacher.walk(1)">Next move</button>
+  }
+</div>
