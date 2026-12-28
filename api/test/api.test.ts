@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { createServer } from 'node:http';
 import { afterEach, beforeEach, describe, mock, test } from 'node:test';
 import { createStandIn, type Mode } from '../scripts/stand-in';
 import { createModel, FreeUsageUsedUp, isModelAvailable, type AskModel, type ChatMessage } from '../src/agent/model';
@@ -224,6 +225,21 @@ describe('the AI', () => {
   test('says when the free amount is used up', async () => {
     await use('used-up');
     await assert.rejects(createModel(['stand-in'])(messages, []), FreeUsageUsedUp);
+  });
+
+  test('knows every way in which Cloudflare says that nothing is left, and names a gateway if one is set', async () => {
+    const gateways: unknown[] = [], codes = [2045, 3036, 4006];
+    const { url, server } = await listen(createServer((request, response) => {
+      gateways.push(request.headers['cf-aig-gateway-id']);
+      response.writeHead(429).end(JSON.stringify({ errors: [{ message: 'Nothing left', code: codes[gateways.length - 1] }] }));
+    }));
+    servers.push(server);
+    process.env.AI_API_URL = `${url}/v1`;
+    for (const code of codes) {
+      if (code === 4006) process.env.CLOUDFLARE_GATEWAY = 'my-gateway';
+      await assert.rejects(createModel(['one'])(messages, []), FreeUsageUsedUp, `code ${code}`);
+    }
+    assert.deepEqual(gateways, [undefined, undefined, 'my-gateway']);
   });
 
   test('gives the question to the second model if the first is slow', async () => {
