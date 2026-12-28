@@ -35,7 +35,7 @@ describe('the book of notes', () => {
     expect(book.score()).toEqual({ right: 1, wrong: 0 });
   });
 
-  it('keeps the practice player apart', () => {
+  it('keeps the practice player apart, and begins with it anew every time', () => {
     const [mine, practice] = [new NoteBook('you'), new NoteBook('practice')];
     mine.add(sealed(true), false);
     practice.add(sealed(false, 'fork', 'practice'), false);
@@ -44,6 +44,8 @@ describe('the book of notes', () => {
       { right: 1, wrong: 0 },
     ]);
     expect(new NoteBook('you').score()).toEqual({ right: 0, wrong: 1 });
+    expect(new NoteBook('practice').score()).toEqual({ right: 0, wrong: 0 });
+    expect(new NoteBook('practice').last('fork')).toBeUndefined();
   });
 
   it('knows the last game about a pattern, and how long ago it was', () => {

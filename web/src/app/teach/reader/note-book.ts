@@ -17,7 +17,8 @@ interface Entry {
 
 /**
  * Which notes about one pupil were right, on this device. If the browser forbids to keep them, they last as long as the
- * page is open.
+ * page is open. The practice player begins anew every time, because whoever shows the page to somebody wants to begin at
+ * the beginning.
  */
 export class NoteBook {
   private readonly entries = signal<Entry[]>([]);
@@ -31,7 +32,10 @@ export class NoteBook {
   /** False if the last attempt to write failed. Then this page knows more than the browser. */
   private isWritten = true;
 
+  private readonly isKept: boolean;
+
   constructor(private readonly pupil: Pupil) {
+    this.isKept = pupil !== 'practice';
     this.look();
   }
 
@@ -41,6 +45,7 @@ export class NoteBook {
     if (this.entries().some((entry) => entry.seal === seal)) return;
     const { pupil, pattern, willSee } = note;
     this.entries.update((entries) => [...entries, { seal, pupil, pattern, willSee, wasSeen }]);
+    if (!this.isKept) return;
     this.isWritten = attempt(() => {
       localStorage.setItem(KEY, JSON.stringify(this.entries()));
       return true;
@@ -56,7 +61,7 @@ export class NoteBook {
 
   /** Another tab can have written something in the meantime. */
   private look(): void {
-    if (this.isWritten) this.entries.update((known) => attempt(read, known));
+    if (this.isKept && this.isWritten) this.entries.update((known) => attempt(read, known));
   }
 }
 
