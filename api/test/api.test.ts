@@ -227,10 +227,11 @@ describe('the AI', () => {
     await assert.rejects(createModel(['stand-in'])(messages, []), FreeUsageUsedUp);
   });
 
-  test('knows every way in which Cloudflare says that nothing is left, and names a gateway if one is set', async () => {
-    const gateways: unknown[] = [], codes = [2045, 3036, 4006];
+  test('knows every way in which Cloudflare says that nothing is left, and names a gateway and the price if one is set', async () => {
+    const gateways: unknown[] = [], prices: unknown[] = [], codes = [2045, 3036, 4006];
     const { url, server } = await listen(createServer((request, response) => {
       gateways.push(request.headers['cf-aig-gateway-id']);
+      prices.push(request.headers['cf-aig-custom-cost']);
       response.writeHead(429).end(JSON.stringify({ errors: [{ message: 'Nothing left', code: codes[gateways.length - 1] }] }));
     }));
     servers.push(server);
@@ -240,6 +241,10 @@ describe('the AI', () => {
       await assert.rejects(createModel(['one'])(messages, []), FreeUsageUsedUp, `code ${code}`);
     }
     assert.deepEqual(gateways, [undefined, undefined, 'my-gateway']);
+    assert.deepEqual(prices.slice(0, 2), [undefined, undefined]);
+    // The gateway does not know every model, so an unknown one counts as expensive.
+    const price = JSON.parse(String(prices[2])) as Record<string, number>;
+    assert.deepEqual([price.per_token_in, price.per_token_out].map((dollars) => (dollars! * 1e6).toFixed(2)), ['0.44', '1.32']);
   });
 
   test('gives the question to the second model if the first is slow', async () => {
