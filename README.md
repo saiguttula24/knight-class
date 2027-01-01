@@ -85,7 +85,7 @@ Without an AI model everything works, and the code writes the explanations. To l
 
 ## Put it online
 
-On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API, everything else to the website. The project needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONGODB_URI` as environment variables. If the Vercel project is connected to your GitHub repository, every push to `main` deploys it.
+On Vercel, `vercel.json` runs both parts as one project: `/api` goes to the API, everything else to the website. It also sends the security headers. If the page has to reach a new address, add it to the `Content-Security-Policy` there, and try the feature itself: what a worker is not allowed to load fails without a message on the page. The project needs `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONGODB_URI` as environment variables. If the Vercel project is connected to your GitHub repository, every push to `main` deploys it.
 
 ## Limits
 

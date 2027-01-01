@@ -27,9 +27,7 @@
     <!-- Everybody needs the chess engine after the first king, so it comes while they look at that one. -->
     <link rel="prefetch" href="engine/stockfish-19-lite-single.wasm" as="fetch" crossorigin />
     <!-- The page of the opponent that teaches begins at night. It must not flash up in the color of the other page. -->
-    <script>
-      if (/^#\/teach\b/.test(location.hash)) document.documentElement.dataset.light = 'night';
-    </script>
+    <script src="night.js"></script>
     <style>
       html[data-light],
       html[data-light] body {
