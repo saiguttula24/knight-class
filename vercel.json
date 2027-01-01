@@ -30,33 +30,6 @@
               "value": "camera=(), geolocation=(), microphone=()"
             }
           ]
-        },
-        {
-          "source": "/(main|chunk|styles|worker)-(.*)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "public, max-age=31536000, immutable"
-            }
-          ]
-        },
-        {
-          "source": "/media/(.*)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "public, max-age=31536000, immutable"
-            }
-          ]
-        },
-        {
-          "source": "/(engine|fonts)/(.*)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "public, max-age=2592000"
-            }
-          ]
         }
       ]
     },
